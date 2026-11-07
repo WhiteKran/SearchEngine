@@ -1,0 +1,223 @@
+{
+  "case": {
+    "id": "unsuccessful_dragon_coronation",
+    "question": "Where is the dragon coronation?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence because the vault has no coronation fact",
+    "kind": "unsuccessful"
+  },
+  "command": "python lore.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-unsuccessful_dragon_coronation.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "Where is the dragon coronation?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "coronation",
+        "dragon"
+      ],
+      "seed_limit": 1,
+      "result_limit": 2,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "line": 2,
+            "passage": "There are many diseases that plague the inhabitants of this continent. A few of the most well known diseases across [[Falyimoar]] are [[Cackle Fever]], [[The Blue Death]], [[Wirdholz]], and [[Dragon Madness]]. These diseases are the most well known because they are known to affect most if not all humanoid races, and have decimated populations extremely quickly if not contained.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 0,
+        "query_term_count": 2,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+            "line": 1,
+            "passage": "This disease targets humanoids, although\u00a0[[Gnomes]]\u00a0are strangely immune. While in the grips of this disease, victims frequently succumb to fits of mad laughter, giving the disease its common name and its morbid nickname: \u201cthe shrieks.\u201d",
+            "overlap": 0,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 0,
+        "query_term_count": 2,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Races/Humanoids/Mammals/Gnomes.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Races/Humanoids/Mammals/Gnomes.md"
+        ],
+        "passages": [
+          {
+            "file": "Races/Humanoids/Mammals/Gnomes.md",
+            "line": 1,
+            "passage": "In the lands of [[Falyimoar]] [[gnomes]] are a peculiar race with one of the longer life spans of any humanoids on the continent surpassing the [[Dwarves]], and just falling short of the elves by a few hundred years. [[Gnomes]] take pride in enjoying their lives to the fullest. They tend to form into closely bonded communities amongst themselves, often living hundreds of years within the same group of [[gnomes]]. [[Gnomes]] tend to be light-hearted and kind, but to the dismay of those around them, they quite enjoy getting up to mischief and mayhem. Many [[gnomes]] will secretly pull small pranks on those around them, be it taking half of someone's socks, or loosening someone's shoe laces or belt as they walk by. Most [[gnomes]] wont cause you any lasting harm with their pranks, though there will always be exceptions to this rule.",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 0,
+        "query_term_count": 2,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+      "Races/Humanoids/Mammals/Gnomes.md"
+    ],
+    "results": [],
+    "indexed_documents": 676,
+    "elapsed_ms": 316.51,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Where is the dragon coronation?",
+        "query_terms": [
+          "coronation",
+          "dragon"
+        ],
+        "indexed_documents": 676,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "coronation",
+            "dragon"
+          ],
+          "seed_limit": 1,
+          "result_limit": 2,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Silver.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Red Dragons.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+          "Races/Humanoids/Reptilians/Kobolds.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Levantte.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Dragon Aging.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Emberstead.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Races/Humanoids/Mammals/Gnomes.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md": 1,
+          "Races/Humanoids/Mammals/Gnomes.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Rules/Conditions/Exhaustion.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/The Blue Death.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Wirdholz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Magic/Spells/2nd Level/Lesser Restoration.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Rules/Conditions/Exhaustion.md"
+          ],
+          "Races/Humanoids/Mammals/Gnomes.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Duranal.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Magic/Spells/5th Level/Reincarnate.md",
+            "Races/Humanoids/Mammals/Clans/The Dwarven Cities/Dwarves.md",
+            "Races/Race RNG.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-unsuccessful_dragon_coronation.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Races/Humanoids/Mammals/Gnomes.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

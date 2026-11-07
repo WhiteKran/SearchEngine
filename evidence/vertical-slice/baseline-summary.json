@@ -1,0 +1,67 @@
+{
+  "generated_at_utc": "20261119T153528Z",
+  "cases": [
+    {
+      "case_id": "supported_phoenix_crown",
+      "kind": "supported",
+      "question": "Where was the Phoenix Crown lost?",
+      "command": "python lore.py \"Where was the Phoenix Crown lost?\" --corpus sample --map baseline/scratch-supported_phoenix_crown.json --rebuild",
+      "expected_status": "found",
+      "observed_status": "found",
+      "success_condition": "status=found and a returned passage mentions Phaedra or War of the Stars",
+      "success_condition_met": true,
+      "elapsed_ms": 364.45,
+      "graph_visits": 2,
+      "indexed_documents": 676,
+      "result_count": 2,
+      "answer_mode": "compiled",
+      "terminal_decisions": [
+        "follow_wikilink",
+        "return_full_term_match"
+      ]
+    },
+    {
+      "case_id": "unsuccessful_dragon_coronation",
+      "kind": "unsuccessful",
+      "question": "Where is the dragon coronation?",
+      "command": "python lore.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-unsuccessful_dragon_coronation.json --rebuild",
+      "expected_status": "no_evidence",
+      "observed_status": "no_evidence",
+      "success_condition": "status=no_evidence because the vault has no coronation fact",
+      "success_condition_met": true,
+      "elapsed_ms": 316.51,
+      "graph_visits": 3,
+      "indexed_documents": 676,
+      "result_count": 0,
+      "answer_mode": "compiled",
+      "terminal_decisions": [
+        "follow_wikilink",
+        "follow_wikilink",
+        "return_round_limit"
+      ]
+    },
+    {
+      "case_id": "unsupported_stopwords",
+      "kind": "unsupported",
+      "question": "the the the",
+      "command": "python lore.py \"the the the\" --corpus sample --map baseline/scratch-unsupported_stopwords.json --rebuild",
+      "expected_status": "unsupported",
+      "observed_status": "unsupported",
+      "success_condition": "status=unsupported for a stopword-only query",
+      "success_condition_met": true,
+      "elapsed_ms": 285.99,
+      "graph_visits": 0,
+      "indexed_documents": 676,
+      "result_count": 0,
+      "answer_mode": "compiled",
+      "terminal_decisions": []
+    }
+  ],
+  "metrics": {
+    "median_elapsed_ms": 316.51,
+    "max_elapsed_ms": 364.45,
+    "mean_graph_visits": 1.67,
+    "success_rate": 1.0
+  },
+  "design_change_supported_by_results": "On the full vault, lexical no-evidence search still spends graph visits on weak partial overlaps (dragon coronation visited distractors). Next checkpoint: add an explicit partial-support / low-confidence terminal status when best overlap stays below the acceptance threshold after the round budget, and prefer subject-title seeds more strongly before expanding disease/list distractors."
+}
