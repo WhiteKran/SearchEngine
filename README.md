@@ -1,8 +1,21 @@
 # Lore-file retrieval agent
 
-Deterministic lexical retrieval with bounded graph exploration over a local Markdown vault. Design: `HW-10.md`. Vertical-slice report: `werner-daniel-vertical-slice.pdf`.
+Deterministic lexical retrieval with bounded graph exploration over a local Markdown vault.
 
-Requires Python 3.10+. Standard library only for the agent path. Optional local Ollama answer composition is isolated behind `--model` and is not used by tests or the baseline runner.
+## Layout
+
+- `main.py` — CLI entry point only
+- `lore/` — agent package
+  - `terms.py` — query/passage tokenization
+  - `planner.py` — search plan and explore loop
+  - `explorer.py` — corpus index, graph, map I/O
+  - `composer.py` — cited answers (optional local Ollama)
+  - `agent.py` — `run_agent()` wiring and inspectable state
+- `tests/` — automated unit/integration tests plus manual scoring
+- `fixtures/corpus/` — tiny linked corpus for repeatable tests
+- `sample/` — full vault used for baseline runs
+
+Requires Python 3.10+. Standard library only for the agent path. Optional local Ollama is isolated behind `--model`.
 
 ## Setup
 
@@ -11,33 +24,35 @@ cd D:\Senior_Year\CS-4300\Final
 python --version
 ```
 
-## Automated tests (fixture corpus, no network)
+## Automated tests
 
 ```powershell
-python -m unittest test_lore.py -v
+python -m unittest discover -s tests -v
 ```
 
-## Vertical-slice baseline (three retained cases on `sample/`)
+## Manual quality scoring
+
+Rates correctness, accuracy, and depth (how much useful evidence was retrieved):
+
+```powershell
+python tests/score_manual.py
+python tests/score_manual.py --question "Where was the Phoenix Crown lost?"
+```
+
+Scores append to `evidence/manual-scores.jsonl`.
+
+## Baseline measurement
 
 ```powershell
 python baseline/run_baseline.py
 ```
 
-Evidence is written under `evidence/vertical-slice/`:
-
-- `supported_phoenix_crown.json`
-- `unsuccessful_dragon_coronation.json`
-- `unsupported_stopwords.json`
-- `baseline-summary.json`
-
-## Representative single runs
+## Representative runs
 
 ```powershell
-python lore.py "Where was the Phoenix Crown lost?" --rebuild --map baseline/scratch-demo.json
-python lore.py "Where is the dragon coronation?" --rebuild --map baseline/scratch-demo.json
-python lore.py "the the the" --rebuild --map baseline/scratch-demo.json
+python main.py "Where was the Phoenix Crown lost?" --rebuild --map baseline/scratch-demo.json
+python main.py "Where is the dragon coronation?" --rebuild --map baseline/scratch-demo.json
+python main.py "the the the" --rebuild --map baseline/scratch-demo.json
 ```
 
-Each JSON result includes the plan, search rounds, decisions, inspected files, citations, elapsed milliseconds, graph visits, and an `inspection` block covering percepts, available actions, relevant state, and environment effects.
-
-Keep the map path outside the corpus. Use `--unweighted` with a separate map to disable visit/neighbor ranking bonuses. Use `--rebuild` to reset visit history. Do not commit `.env` files or credentials.
+Keep the map path outside the corpus. Do not commit `.env` files or credentials.

@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from lore import run_agent  # noqa: E402
+from lore.agent import run_agent  # noqa: E402
 
 CASES = [
     {
@@ -66,7 +66,7 @@ def main() -> None:
         if map_path.exists():
             map_path.unlink()
         command = (
-            f'python lore.py "{case["question"]}" --corpus sample '
+            f'python main.py "{case["question"]}" --corpus sample '
             f'--map baseline/scratch-{case["id"]}.json --rebuild'
         )
         payload = run_agent(

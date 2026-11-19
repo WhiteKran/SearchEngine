@@ -13,6 +13,7 @@ vault-map.json
 *.tmp
 .env
 .env.*
+evidence/manual-scores.jsonl
 sample/
 pdfs/
 instructions/

@@ -7,7 +7,7 @@
     "success_condition": "status=found and a returned passage mentions Phaedra or War of the Stars",
     "kind": "supported"
   },
-  "command": "python lore.py \"Where was the Phoenix Crown lost?\" --corpus sample --map baseline/scratch-supported_phoenix_crown.json --rebuild",
+  "command": "python main.py \"Where was the Phoenix Crown lost?\" --corpus sample --map baseline/scratch-supported_phoenix_crown.json --rebuild",
   "payload": {
     "answer": "Retrieved lore passages\n\n- The Phoenix Crown is a divine relic gifted to Solaris by a mighty Phoenix, as a symbol of his dominion over it. The Phoenix Crown is said to have been lost somewhere on Phaedra during the War of the Stars, The Phoenix Crown is an ornate crown which is adorned with fiery gemstones that seem to flicker like the flames of a phoenix while radiating divine power which leaves behind a trail for expert mages. This trail has lead countless generations of mages and explores all across the continent, believing the one who claims the crown for themselves will be able to transcend the boundaries between life and death, and come all powerful. (Items/Divine Relics/The Phoenix Crown.md, line 3)\n- When attuned to The Phoenix Crown, the wearer gains the following abilities: (Items/Divine Relics/The Phoenix Crown.md, line 7)",
     "answer_mode": "compiled",
@@ -147,7 +147,7 @@
       }
     ],
     "indexed_documents": 676,
-    "elapsed_ms": 364.45,
+    "elapsed_ms": 356.73,
     "graph_visits": 2,
     "inspection": {
       "percepts": {
