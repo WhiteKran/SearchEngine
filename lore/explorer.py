@@ -26,26 +26,22 @@ class Explorer:
 
         Purpose:
             Prepare docs, folders, edges, and wikilink targets for search.
-
-        Pseudocode:
-            load previous map unless rebuild
-            reject map if it belongs to a different corpus root
-            for each *.md under root:
-                store folder, links, wiki links, searchable lines, visits
-            build undirected edges from markdown links and wikilinks
-            keep wiki_targets for planner follow-wikilink decisions
         """
         self.root = root.resolve()
         self.map_path = map_path
+        # load previous map unless rebuild
         previous = (
             json.loads(map_path.read_text(encoding="utf-8"))
             if map_path.exists() and not rebuild
             else {}
         )
+        # reject map if it belongs to a different corpus root
         if previous and previous.get("corpus") != str(self.root):
             raise ValueError("Map belongs to a different corpus. Use a different map or --rebuild.")
         self.docs = {}
         self.folders = {}
+        # for each *.md under root:
+        #     store folder, links, wiki links, searchable lines, visits
         for path in sorted(self.root.rglob("*.md")):
             if not path.is_file() or not path.resolve().is_relative_to(self.root):
                 continue
@@ -68,12 +64,16 @@ class Explorer:
             self.folders[folder] = previous.get("folders", {}).get(folder, 0)
         self.edges = {name: set() for name in self.docs}
         self.hyperlinks = []
+
+        # keep wiki_targets for planner follow-wikilink decisions
         self.wiki_targets = {name: set() for name in self.docs}
         by_stem = defaultdict(list)
         by_path = defaultdict(list)
         for name in self.docs:
             by_stem[Path(name).stem.casefold()].append(name)
             by_path[name.casefold()].append(name)
+
+        # build undirected edges from wikilinks
         for name, doc in self.docs.items():
             for link in doc["wiki"]:
                 href, _, alias = link.partition("|")
@@ -100,6 +100,8 @@ class Explorer:
                     self.wiki_targets[name].add(target)
                     self.edges[name].add(target)
                     self.edges[target].add(name)
+                    
+        # build undirected edges from markdown links
         for name, doc in self.docs.items():
             for label, href in doc["links"]:
                 try:
@@ -129,22 +131,19 @@ class Explorer:
 
         Purpose:
             Provide overlap and optional history/connectivity bonus for ordering.
-
-        Pseudocode:
-            best_line = line in doc with most shared tokens
-            overlap = |tokens ∩ terms(best_line)|
-            if weighted:
-                bonus = (capped visits + capped neighbors + capped folder visits) / 60
-            else:
-                bonus = 0
-            return {file, line, passage, overlap, weight_bonus}
         """
         doc = self.docs[name]
+        # best_line = line in doc with most shared tokens
         number, passage = max(
             doc["lines"],
             key=lambda row: len(tokens & terms(row[1])),
             default=(None, ""),
         )
+        # overlap = |tokens ∩ terms(best_line)|
+        # if weighted:
+        #     bonus = (capped visits + capped neighbors + capped folder visits) / 60
+        # else:
+        #     bonus = 0
         bonus = (
             (
                 min(doc["visits"], 5)
@@ -155,6 +154,7 @@ class Explorer:
             if weighted
             else 0
         )
+        # return {file, line, passage, overlap, weight_bonus}
         return {
             "file": name,
             "line": number,
@@ -168,26 +168,23 @@ class Explorer:
 
         Purpose:
             Produce the percepts the planner evaluates after each command.
-
-        Pseudocode:
-            rows = []
-            for each selected file:
-                best = rank(file)
-                if normal lore search and filename is not a subject match:
-                    append best only
-                else:  # identity, rules, or subject-titled note
-                    collect matching lines (optionally top-4 for rules)
-                    append those matches
-            return rows
         """
+        # rows = []
         rows = []
+        # for each selected file:
         for name in files:
+            #     best = rank(file)
             best = self.rank(name, tokens, weighted)
             title = terms(Path(name).stem)
             subject_note = bool(title) and title <= tokens
+            #     if normal lore search and filename is not a subject match:
+            #         append best only
             if not identity and not rules and not subject_note:
                 rows.append(best)
                 continue
+            #     else:  # identity, rules, or subject-titled note
+            #         collect matching lines (optionally top-4 for rules)
+            #         append those matches
             lines = self.docs[name]["lines"]
             matches = [
                 {
@@ -204,6 +201,7 @@ class Explorer:
                 if not rules
                 else sorted(matches, key=lambda row: -row["overlap"])[:4]
             )
+        # return rows
         return rows
 
     def record_visits(self, inspected):
@@ -211,15 +209,13 @@ class Explorer:
 
         Purpose:
             Persist exploration history used by weighted ranking on later queries.
-
-        Pseudocode:
-            for each inspected file:
-                visits[file] += 1
-            for each unique folder among those files:
-                folder_visits[folder] += 1
         """
+        # for each inspected file:
+        #     visits[file] += 1
         for name in inspected:
             self.docs[name]["visits"] += 1
+        # for each unique folder among those files:
+        #     folder_visits[folder] += 1
         for folder in {self.docs[name]["folder"] for name in inspected}:
             self.folders[folder] += 1
 
@@ -228,12 +224,8 @@ class Explorer:
 
         Purpose:
             Persist corpus path, visits, neighbors, and hyperlink records.
-
-        Pseudocode:
-            state = {corpus, folders, documents, hyperlinks}
-            write state to map_path.tmp
-            replace map_path with the temp file
         """
+        # state = {corpus, folders, documents, hyperlinks}
         state = {
             "corpus": str(self.root),
             "folders": self.folders,
@@ -247,6 +239,8 @@ class Explorer:
             },
             "hyperlinks": self.hyperlinks,
         }
+        # write state to map_path.tmp
         temporary = self.map_path.with_suffix(self.map_path.suffix + ".tmp")
         temporary.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        # replace map_path with the temp file
         temporary.replace(self.map_path)

@@ -11,11 +11,14 @@ Deterministic lexical retrieval with bounded graph exploration over a local Mark
   - `explorer.py` — corpus index, graph, map I/O
   - `composer.py` — cited answers (optional local Ollama)
   - `agent.py` — `run_agent()` wiring and inspectable state
+- `pdf_extractor/` — tool-using agent that turns a PDF into a wikilinked Markdown vault
 - `tests/` — automated unit/integration tests plus manual scoring
 - `fixtures/corpus/` — tiny linked corpus for repeatable tests
+- `fixtures/pdfs/` — sample PDF for extractor tests
 - `sample/` — full vault used for baseline runs
+- `extracted/<pdf_stem>/` — default output of the PDF extractor
 
-Requires Python 3.10+. Standard library only for the agent path. Optional local Ollama is isolated behind `--model`.
+Requires Python 3.10+. Standard library only for the lore agent path. Optional local Ollama is isolated behind `--model`. The PDF extractor needs `pypdf` (`pip install -r requirements-extractor.txt`) and an OpenAI-compatible chat API.
 
 ## Setup
 
@@ -54,5 +57,19 @@ python main.py "Where was the Phoenix Crown lost?" --rebuild --map baseline/scra
 python main.py "Where is the dragon coronation?" --rebuild --map baseline/scratch-demo.json
 python main.py "the the the" --rebuild --map baseline/scratch-demo.json
 ```
+
+## PDF extractor
+
+Tool-using agent that reads a PDF **one page at a time**, decides relatedness against a ready buffer (`keep_related` / `archive_partial` / `archive_unrelated`), and writes notes under `extracted/<pdf_stem>/`. **Credits.md** and **Preface.md** stay at vault root and unconnected. Folders are created only from the **Contents** page via `register_contents`. After a mid-page split, the leftover text stays ready for the next page. Chapter hubs live under TOC folders (e.g. `Races/Race.md`).
+
+```powershell
+pip install -r requirements-extractor.txt
+python -m pdf_extractor fixtures/pdfs/sample_rules.pdf --model gpt-4o-mini
+python -m pdf_extractor path\to\book.pdf --base-url http://127.0.0.1:11434/v1 --model qwen2.5 --reader pypdf
+python -m pdf_extractor ".\Player's_Handbook.pdf" --base-url http://127.0.0.1:11434/v1 --model qwen2.5 --reader ocr
+python main.py "What is a race?" --corpus extracted/sample_rules --map extracted-map.json --rebuild
+```
+
+`--reader pypdf` (default) uses embedded PDF text. `--reader ocr` renders each page and runs Tesseract (install the Tesseract app separately; slower, usually better spelling on broken font PDFs). Live round/tool debug lines print to stderr by default (`--quiet` to hide them). Each run overwrites `_extraction.json`. Set `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL` as needed.
 
 Keep the map path outside the corpus. Do not commit `.env` files or credentials.
