@@ -2,6 +2,10 @@
 
 Uses the production vault corpus with a dedicated scratch map.
 Does not call Ollama.
+
+NOTE: evidence/vertical-slice/ is the frozen U0-HW-11 comparison baseline.
+Prefer python baseline/run_evaluation.py for revised-agent measurement so this
+directory is not overwritten accidentally.
 """
 
 from __future__ import annotations

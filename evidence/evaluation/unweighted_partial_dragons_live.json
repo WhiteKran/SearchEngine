@@ -1,0 +1,261 @@
+{
+  "case": {
+    "id": "partial_dragons_live",
+    "kind": "ordinary_success",
+    "question": "Where do dragons live?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage mentions a dragon nest or living location",
+    "gold_terms": [
+      "dragon",
+      "nest"
+    ],
+    "notes": "Sample vault now states an ancient dragon nests in Galmoer mountains; previously this was a partial_support Dragons-note case."
+  },
+  "command": "python main.py \"Where do dragons live?\" --corpus sample --map baseline/scratch-eval-unweighted-partial_dragons_live.json --rebuild --unweighted",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- However, behind Dispater's sophisticated posturing and soft finery was nonetheless a tyrant's iron fist, much to the chagrin of predatory members of his court.13(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-GTH-p30.40-13)\u00a0He was a malicious manipulator whose gentle words were laced with deceit and his acts of supposed charity were always political in nature.4(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-DMG5e-p64-4)14(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FoEp30-14)\u00a0Among the archdevils, he was notable for rarely trying to force others to do his bidding, preferring to twist them into unwittingly carrying out his will.15(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp12-15)\u00a0Even when committing acts of unspeakable evil his chivalrous fa\u00e7ade never wavered, and if someone did manage to break his iron-clad stoicism he'd sooner destroy them than leave them alive to potentially expose his folly.8(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FC2-p4-5.27.41-45-8)2(https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp14-2) (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md, line 29)",
+    "answer_mode": "compiled",
+    "question": "Where do dragons live?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "alive",
+        "alives",
+        "dragon",
+        "dragons",
+        "live",
+        "lives",
+        "living"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+            "line": 29,
+            "passage": "However, behind Dispater's sophisticated posturing and soft finery was nonetheless a tyrant's iron fist, much to the chagrin of predatory members of his court.[[13]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-GTH-p30.40-13)\u00a0He was a malicious manipulator whose gentle words were laced with deceit and his acts of supposed charity were always political in nature.[[4]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-DMG5e-p64-4)[[14]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FoEp30-14)\u00a0Among the archdevils, he was notable for rarely trying to force others to do his bidding, preferring to twist them into unwittingly carrying out his will.[[15]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp12-15)\u00a0Even when committing acts of unspeakable evil his chivalrous fa\u00e7ade never wavered, and if someone did manage to break his iron-clad stoicism he'd sooner destroy them than leave them alive to potentially expose his folly.[[8]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FC2-p4-5.27.41-45-8)[[2]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp14-2)",
+            "overlap": 2,
+            "weight_bonus": 0
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Magic/Spells/7th Level/Plane Shift.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Magic/Spells/7th Level/Plane Shift.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Spells/7th Level/Plane Shift.md",
+            "line": -1,
+            "passage": "Plane Shift",
+            "overlap": 0,
+            "weight_bonus": 0
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+            "line": 14,
+            "passage": "If they succeed on their sanity check they will gain 10d4 temp hp and have [[Advantage]] on attack rolls for the duration of the eclipse. On a failed save they are thrown in a mindless fury and will attack any living being within sight.",
+            "overlap": 1,
+            "weight_bonus": 0
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+      "Magic/Spells/7th Level/Plane Shift.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+        "line": 29,
+        "passage": "However, behind Dispater's sophisticated posturing and soft finery was nonetheless a tyrant's iron fist, much to the chagrin of predatory members of his court.[[13]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-GTH-p30.40-13)\u00a0He was a malicious manipulator whose gentle words were laced with deceit and his acts of supposed charity were always political in nature.[[4]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-DMG5e-p64-4)[[14]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FoEp30-14)\u00a0Among the archdevils, he was notable for rarely trying to force others to do his bidding, preferring to twist them into unwittingly carrying out his will.[[15]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp12-15)\u00a0Even when committing acts of unspeakable evil his chivalrous fa\u00e7ade never wavered, and if someone did manage to break his iron-clad stoicism he'd sooner destroy them than leave them alive to potentially expose his folly.[[8]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-FC2-p4-5.27.41-45-8)[[2]](https://forgottenrealms.fandom.com/wiki/Dispater#cite_note-Dragon-223-pp14-2)",
+        "overlap": 2,
+        "weight_bonus": 0
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 778.09,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Where do dragons live?",
+        "query_terms": [
+          "alive",
+          "alives",
+          "dragon",
+          "dragons",
+          "live",
+          "lives",
+          "living"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": false
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "alive",
+            "alives",
+            "dragon",
+            "dragons",
+            "live",
+            "lives",
+            "living"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Levantte.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Herbs/Phoenix Grass.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+          "Magic/Spells/7th Level/Plane Shift.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md": 1,
+          "Magic/Spells/7th Level/Plane Shift.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md": [
+            "Magic/Spells/7th Level/Plane Shift.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Queens/Empress Jizzmean Borinmor Delair Eagra Falymos.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/Mistheli.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Institute of Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+            "Locations/Planes/Material Plane.md",
+            "Locations/Planes/Outer Planes/Upper Planes/Upper Planes.md",
+            "Magic/Spells/7th Level/Plane Shift.md",
+            "Races/Gods/Alive/Solaris.md",
+            "Rules/Ability Scores/Intelligence.md",
+            "Rules/Advantage/Advantage.md",
+            "Rules/Advantage/Disadvantage.md",
+            "Rules/Conditions/Insanity.md",
+            "Rules/Shorthand Terms/DC.md"
+          ],
+          "Magic/Spells/7th Level/Plane Shift.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Businesses/Large Businesses/Nozama.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+            "Locations/Planes/Inner Planes/Cities/City of Brass.md",
+            "Locations/Planes/Inner Planes/Elemental Plane of Fire.md",
+            "Locations/Planes/Outer Planes/Lower Planes/The Nine Hells/Nine Hells.md",
+            "Magic/Schools/Conjuration.md",
+            "Rules/Ability Scores/Charisma.md",
+            "Rules/Ability Scores/Saving Throws.md",
+            "Rules/Shorthand Terms/Money/GP.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-unweighted-partial_dragons_live.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+          "Magic/Spells/7th Level/Plane Shift.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

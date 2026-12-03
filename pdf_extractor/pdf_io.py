@@ -5,7 +5,9 @@ from __future__ import annotations
 from collections import defaultdict
 from pathlib import Path
 
-READERS = ("pypdf", "ocr")
+from pdf_extractor.vault_ops import choose_better_text, looks_garbled
+
+READERS = ("pypdf", "ocr", "hybrid")
 
 
 def reflow_ocr_data(data: dict) -> str:
@@ -209,13 +211,40 @@ class OcrSource(PdfSource):
         return text
 
 
+class HybridSource(PdfSource):
+    """Prefer OCR spelling, fall back to pypdf when a page looks garbled."""
+
+    def __init__(self, path: Path, dpi: int = 200):
+        super().__init__(path, "hybrid")
+        self._ocr = OcrSource(path, dpi=dpi)
+        self._pypdf = PypdfSource(path)
+        self.page_count = self._ocr.page_count
+        self._cache = {}
+
+    def page_text(self, index: int) -> str:
+        if index < 0 or index >= self.page_count:
+            raise IndexError(f"Page {index} out of range (0..{self.page_count - 1})")
+        if index in self._cache:
+            return self._cache[index]
+        ocr_text = self._ocr.page_text(index)
+        if not looks_garbled(ocr_text):
+            self._cache[index] = ocr_text
+            return ocr_text
+        pypdf_text = self._pypdf.page_text(index)
+        text, _which = choose_better_text(ocr_text, pypdf_text)
+        self._cache[index] = text
+        return text
+
+
 def open_pdf(path, method: str = "pypdf", dpi: int = 200) -> PdfSource:
-    """Open a PDF with the chosen reader (`pypdf` or `ocr`)."""
+    """Open a PDF with the chosen reader (`pypdf`, `ocr`, or `hybrid`)."""
     chosen = (method or "pypdf").strip().lower()
     if chosen not in READERS:
         raise ValueError(f"Unknown PDF reader {method!r}. Choose one of: {', '.join(READERS)}")
     if chosen == "ocr":
         return OcrSource(path, dpi=dpi)
+    if chosen == "hybrid":
+        return HybridSource(path, dpi=dpi)
     return PypdfSource(path)
 
 

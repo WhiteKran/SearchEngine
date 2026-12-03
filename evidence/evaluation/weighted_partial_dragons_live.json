@@ -1,0 +1,270 @@
+{
+  "case": {
+    "id": "partial_dragons_live",
+    "kind": "ordinary_success",
+    "question": "Where do dragons live?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage mentions a dragon nest or living location",
+    "gold_terms": [
+      "dragon",
+      "nest"
+    ],
+    "notes": "Sample vault now states an ancient dragon nests in Galmoer mountains; previously this was a partial_support Dragons-note case."
+  },
+  "command": "python main.py \"Where do dragons live?\" --corpus sample --map baseline/scratch-eval-weighted-partial_dragons_live.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Founded in the year 516 and ruled by King Phillip the 2nd, The Kingdom of Galmoer is a vassal state of Empire of Burgalin and has been for the past 671 years, since it came under empirical rule in 705. The Kingdom of Galmoer resides in the south eastern reaches of Falyimoar, and serves as a major trade route between Devlutte and the rest of the continent. It's capital, Bunda, is in the northern flatlands, and resides in the center of the countries grain production. In its south western border resides a a large river that flows up into the central plains of the continent, allowing ships to travel up its banks and deliver commodities to and from Devlutte.  The Kingdom of Galmoer's landscape is comprised of three main biomes, the northern flatlands, the central forests and the southern mountains. The forests and mountains are largely unsettled due to harsh wildlife and living conditions, especially near the mountains where an ancient dragon nests. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md, line 5)",
+    "answer_mode": "compiled",
+    "question": "Where do dragons live?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "alive",
+        "alives",
+        "dragon",
+        "dragons",
+        "live",
+        "lives",
+        "living"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+            "line": 5,
+            "passage": "Founded in the year 516 and ruled by [[King Phillip Delair Phries Enfer|King Phillip the 2nd]], [[The Kingdom of Galmoer]] is a vassal state of [[Burgdalin|Empire of Burgalin]] and has been for the past 671 years, since it came under empirical rule in 705. [[The Kingdom of Galmoer]] resides in the south eastern reaches of [[Falyimoar]], and serves as a major trade route between [[Devlutte]] and the rest of the continent. It's capital, [[Bunda]], is in the northern flatlands, and resides in the center of the countries grain production. In its south western border resides a a large river that flows up into the central plains of the continent, allowing ships to travel up its banks and deliver commodities to and from [[Devlutte]].  [[The Kingdom of Galmoer]]'s landscape is comprised of three main biomes, the northern flatlands, the central forests and the southern mountains. The forests and mountains are largely unsettled due to harsh wildlife and living conditions, especially near the mountains where an ancient dragon nests.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md",
+            "line": 1,
+            "passage": "A small town in central [[The Kingdom of Galmoer|Galmoer]] south of [[Bunda]]. This town is home to a population of gnomes who make their livings trading craft goods with traders that are making their way to [[Bunda]] to offload their goods in the markets. The buildings of this town are not often very large due to being inhabited by gnomes, consequently travelers do not often stay in town for very long because of how cramped they find it. However because of their forestry there is ample clear ground around the town to camp out in that even has burn pits and some wooden cabins available for rent.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+            "line": -1,
+            "passage": "Towns List",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 2,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+        "line": 5,
+        "passage": "Founded in the year 516 and ruled by [[King Phillip Delair Phries Enfer|King Phillip the 2nd]], [[The Kingdom of Galmoer]] is a vassal state of [[Burgdalin|Empire of Burgalin]] and has been for the past 671 years, since it came under empirical rule in 705. [[The Kingdom of Galmoer]] resides in the south eastern reaches of [[Falyimoar]], and serves as a major trade route between [[Devlutte]] and the rest of the continent. It's capital, [[Bunda]], is in the northern flatlands, and resides in the center of the countries grain production. In its south western border resides a a large river that flows up into the central plains of the continent, allowing ships to travel up its banks and deliver commodities to and from [[Devlutte]].  [[The Kingdom of Galmoer]]'s landscape is comprised of three main biomes, the northern flatlands, the central forests and the southern mountains. The forests and mountains are largely unsettled due to harsh wildlife and living conditions, especially near the mountains where an ancient dragon nests.",
+        "overlap": 2,
+        "weight_bonus": 0.08333333333333333
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 906.29,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Where do dragons live?",
+        "query_terms": [
+          "alive",
+          "alives",
+          "dragon",
+          "dragons",
+          "live",
+          "lives",
+          "living"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "alive",
+            "alives",
+            "dragon",
+            "dragons",
+            "live",
+            "lives",
+            "living"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Herbs/Phoenix Grass.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Levantte.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Belvenia.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Neuscheirenstein.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Strirhover.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Sadrust/Bell.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Sadrust/Tumlburry.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Charlie/Emperor Charles.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Kings/King Phillip Delair Phries Enfer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Princess'/Princess Cosmin/Companions/Briar Grithail.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Princess'/Princess Cosmin/Princess Cosmin Delair Phries Enfer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Mystical Mutes.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Bunda.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Palace Phrienfer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Shops/Smithies/The Gilded Dwarf.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Eagris/The Royal Wedding of Prince Emerce of Burgdalin and Princess Cosmin of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Phantonis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/Plague of 1302.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Downfall of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Thorillking Archipelago.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/9 30 2023.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Princess'/Princess Cosmin/Princess Cosmin Delair Phries Enfer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Bunda.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/Notes/Session Notes 4 4 2024.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-partial_dragons_live.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

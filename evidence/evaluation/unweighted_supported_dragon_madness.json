@@ -1,0 +1,334 @@
+{
+  "case": {
+    "id": "supported_dragon_madness",
+    "kind": "ordinary_success",
+    "question": "What is Dragon Madness?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage is from the Dragon Madness note or defines the disease",
+    "gold_terms": [
+      "dragon madness",
+      "disease",
+      "obsess"
+    ]
+  },
+  "command": "python main.py \"What is Dragon Madness?\" --corpus sample --map baseline/scratch-eval-unweighted-supported_dragon_madness.json --rebuild --unweighted",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Dragon Madness (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md (filename))\n- Dragon madness, despite what its name suggests, can be contracted by nearly all sufficiently intelligent creatures. This disease causes the victim to obsessively collect a type of object that is valuable to the victim. The disease stems from a curse laid upon a greedy dragon, who sought to hoard all the worlds riches and hide them away. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md, line 1)\n- There are only two known ways to cure someone of Dragon Madness, the first you have to kill them and cast reincarnation on them. And the second you have to destroy what it is they value most. This can be accomplished by someone else or by the person with the disease. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md, line 9)\n- This disease is most commonly found in dragons because with their long life spans and immense power, there are not many who could stand to steal from their hoard. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md, line 7)\n- This disease spreads when a someone touches what a carrier of the disease values most in their collection. They become overwhelmed with in insatiable desire to collect and gather previous objects, and become paranoid that someone might steal them at a rate proportional to the size of their hoard. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md, line 3)",
+    "answer_mode": "compiled",
+    "question": "What is Dragon Madness?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "dragon",
+        "dragons",
+        "madness"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": -1,
+            "passage": "Dragon Madness",
+            "overlap": 2,
+            "weight_bonus": 0,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 1,
+            "passage": "Dragon madness, despite what its name suggests, can be contracted by nearly all sufficiently intelligent creatures. This disease causes the victim to obsessively collect a type of object that is valuable to the victim. The disease stems from a curse laid upon a greedy dragon, who sought to hoard all the worlds riches and hide them away.",
+            "overlap": 2,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 9,
+            "passage": "There are only two known ways to cure someone of Dragon Madness, the first you have to kill them and cast reincarnation on them. And the second you have to destroy what it is they value most. This can be accomplished by someone else or by the person with the disease.",
+            "overlap": 2,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 7,
+            "passage": "This disease is most commonly found in dragons because with their long life spans and immense power, there are not many who could stand to steal from their hoard.",
+            "overlap": 1,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 3,
+            "passage": "This disease spreads when a someone touches what a carrier of the disease values most in their collection. They become overwhelmed with in insatiable desire to collect and gather previous objects, and become paranoid that someone might steal them at a rate proportional to the size of their hoard.",
+            "overlap": 0,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 5,
+            "passage": "Symptoms begin to manifest minutes after infection, notably marked by sudden nausea, dizziness, and headache that subside after about an hour.",
+            "overlap": 0,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 11,
+            "passage": "Day 63",
+            "overlap": 0,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 13,
+            "passage": "Disease",
+            "overlap": 0,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 14,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 3,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "line": 2,
+            "passage": "There are many diseases that plague the inhabitants of this continent. A few of the most well known diseases across [[Falyimoar]] are [[Cackle Fever]], [[The Blue Death]], [[Wirdholz]], and [[Dragon Madness]]. These diseases are the most well known because they are known to affect most if not all humanoid races, and have decimated populations extremely quickly if not contained.",
+            "overlap": 2,
+            "weight_bonus": 0
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 3,
+        "query_concept_count": 2,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md",
+            "line": 5,
+            "passage": "has [[Dragon Madness]]",
+            "overlap": 2,
+            "weight_bonus": 0
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 3,
+        "query_concept_count": 2,
+        "decision": "return_full_term_match",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+        "line": -1,
+        "passage": "Dragon Madness",
+        "overlap": 2,
+        "weight_bonus": 0,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+        "line": 1,
+        "passage": "Dragon madness, despite what its name suggests, can be contracted by nearly all sufficiently intelligent creatures. This disease causes the victim to obsessively collect a type of object that is valuable to the victim. The disease stems from a curse laid upon a greedy dragon, who sought to hoard all the worlds riches and hide them away.",
+        "overlap": 2,
+        "weight_bonus": 0,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+        "line": 9,
+        "passage": "There are only two known ways to cure someone of Dragon Madness, the first you have to kill them and cast reincarnation on them. And the second you have to destroy what it is they value most. This can be accomplished by someone else or by the person with the disease.",
+        "overlap": 2,
+        "weight_bonus": 0,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+        "line": 7,
+        "passage": "This disease is most commonly found in dragons because with their long life spans and immense power, there are not many who could stand to steal from their hoard.",
+        "overlap": 1,
+        "weight_bonus": 0,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+        "line": 3,
+        "passage": "This disease spreads when a someone touches what a carrier of the disease values most in their collection. They become overwhelmed with in insatiable desire to collect and gather previous objects, and become paranoid that someone might steal them at a rate proportional to the size of their hoard.",
+        "overlap": 0,
+        "weight_bonus": 0,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 762.22,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What is Dragon Madness?",
+        "query_terms": [
+          "dragon",
+          "dragons",
+          "madness"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": false
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "dragon",
+            "dragons",
+            "madness"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/The Blue Death.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Wirdholz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Magic/Spells/2nd Level/Lesser Restoration.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Rules/Conditions/Exhaustion.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Stat Blocks/Sudim Stat Block.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Misc Lore/Ceremony of Endless Night.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-unweighted-supported_dragon_madness.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

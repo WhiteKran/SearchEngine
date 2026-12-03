@@ -67,6 +67,7 @@ def run_agent(
     mode="auto",
     model=None,
     compose_answer=True,
+    llm_timeout=300,
 ):
     """Run one complete planner-explorer loop for a question.
 
@@ -101,7 +102,14 @@ def run_agent(
     if compose_answer:
         if model and result["results"]:
             answer = composer.compose_with_model(
-                model, question, result["results"], rules=plan["rules_lookup"]
+                model,
+                question,
+                result["results"],
+                rules=plan["rules_lookup"],
+                evaluate=bool(plan.get("evaluate_lookup")),
+                catalog=bool(plan.get("catalog_lookup")),
+                count=bool(plan.get("count_lookup")),
+                timeout=llm_timeout,
             )
             answer_mode = "llm"
         else:

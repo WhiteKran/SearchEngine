@@ -1,0 +1,74 @@
+{
+  "case": {
+    "id": "unsupported_stopwords",
+    "kind": "unsupported",
+    "question": "the the the",
+    "corpus": "sample",
+    "expected_status": "unsupported",
+    "success_condition": "status=unsupported for a stopword-only query",
+    "baseline_case_id": "unsupported_stopwords"
+  },
+  "command": "python main.py \"the the the\" --corpus sample --map baseline/scratch-eval-weighted-unsupported_stopwords.json --rebuild",
+  "payload": {
+    "answer": "Ask a question that names a person, place, event, or other lore detail.",
+    "answer_mode": "compiled",
+    "question": "the the the",
+    "plan": {
+      "action": "unsupported",
+      "terms": [],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "unsupported",
+    "rounds": [],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 477.16,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "the the the",
+        "query_terms": [],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "reject_unsupported_query"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "unsupported",
+          "terms": [],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-unsupported_stopwords.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "unsupported"
+    }
+  }
+}

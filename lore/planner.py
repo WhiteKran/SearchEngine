@@ -3,7 +3,8 @@
 import re
 from pathlib import Path
 
-from lore.terms import terms
+from lore.structure import normalize_question
+from lore.terms import concept_overlap, concepts, terms
 
 
 class Planner:
@@ -33,21 +34,83 @@ class Planner:
                 action = search
             return plan with seed/result/round limits
         """
+        question = normalize_question(question)
         tokens = sorted(terms(question))
-        rules = mode == "rules" or (mode == "auto" and bool(
-            terms(question) & {"rule", "rules", "ruling", "mechanic", "mechanics", "roll", "modifier"}
+        how_works = bool(
+            re.search(
+                r"\bhow\s+(?:does|do|is|are)\b[\s\w'/-]{0,48}\bworks?\b"
+                r"|\brules?\s+for\b"
+                r"|\bmechanic(?:s)?\s+(?:for|of)\b",
+                question,
+                re.I,
+            )
+        )
+        # "87th outcome of a panic attack" / "row 12 on the panic table"
+        table_row_ask = bool(
+            re.search(
+                r"\b\d+(?:st|nd|rd|th)?\b[\s\w']{0,24}\b(?:outcome|entry|result|row|effect)s?\b"
+                r"|\b(?:outcome|entry|result|row|effect)s?\s+(?:number\s+|#\s*)?\d+\b",
+                question,
+                re.I,
+            )
+        )
+        rules = mode == "rules" or (mode == "auto" and (
+            how_works
+            or table_row_ask
+            or bool(
+                terms(question)
+                & {"rule", "rules", "ruling", "mechanic", "mechanics", "roll", "modifier"}
+            )
         ))
         if rules:
             tokens = sorted(set(tokens) - {"rule", "rules", "ruling", "mechanic", "mechanics"})
         identity = not rules and bool(re.match(r"^\s*who\s+(?:is|was|are|were)\b", question, re.I))
+        count = (not rules and not identity) and bool(
+            re.search(r"\bhow\s*many\b|\bnumber of\b|\bcount of\b|\bcount\b", question, re.I)
+        )
+        # Catalog = list/count a category. Do not treat yes/no "is X the name of Y"
+        # or incidental "name" as a vault-wide Names-folder dump.
+        yes_no = bool(
+            re.match(r"^\s*(?:is|are|was|were|does|do|did|can|could)\b", question, re.I)
+        )
+        name_list = bool(
+            re.search(
+                r"\b(?:what|which)\b[\s\w']{0,48}\bnames?\b"
+                r"|\bnames?\s+of\b"
+                r"|\blist\b[\s\w']{0,24}\bnames?\b",
+                question,
+                re.I,
+            )
+        )
+        catalog = (not rules and not identity) and (
+            count
+            or bool(set(tokens) & {"list", "lists"})
+            or (name_list and not yes_no)
+        )
+        # Yes/no / judgment questions: retrieve evidence, let the LLM pick
+        # how to evaluate (path structure vs explicit claim vs insufficient).
+        evaluate = (not rules and not catalog) and (
+            yes_no
+            or bool(
+                re.search(
+                    r"\b(?:true or false|yes or no|confirm whether)\b",
+                    question,
+                    re.I,
+                )
+            )
+        )
         return {
             "action": "search" if tokens else "unsupported",
             "terms": tokens,
             "seed_limit": 1,
-            "result_limit": None if identity else (4 if rules else 2),
+            # Rules/how-it-works need the full subject note, not a 4–5 line clip.
+            "result_limit": None if (identity or catalog or rules) else 5,
             "round_limit": 8 if identity else 3,
             "identity_lookup": identity,
             "rules_lookup": rules,
+            "catalog_lookup": catalog,
+            "count_lookup": count,
+            "evaluate_lookup": evaluate,
         }
 
     def available_actions(self, plan, inspected, seeds, explorer):
@@ -75,7 +138,12 @@ class Planner:
         pending_wiki = sorted(
             {target for name in inspected for target in explorer.wiki_targets[name]} - inspected
         )
-        actions = ["search_selected_files", "return_evidence", "return_no_evidence"]
+        actions = [
+            "search_selected_files",
+            "return_evidence",
+            "return_partial_support",
+            "return_no_evidence",
+        ]
         if pending_wiki:
             actions.append("follow_wikilink")
         if neighbors:
@@ -108,7 +176,7 @@ class Planner:
                 stop if decision starts with return_
                 else files = next_files
             record visits for inspected files
-            return found or no_evidence with results and trace
+            return found, partial_support, or no_evidence with results and trace
         """
         tokens = set(plan["terms"])
         if not tokens:
@@ -121,20 +189,120 @@ class Planner:
                 "seeds": [],
             }
 
+        query_concepts = concepts(tokens)
+        accept = min(2, len(query_concepts))
+
+        # Absent distinctive concepts (e.g. "coronation" with 0 vault hits) should
+        # not return a related subject page as a successful answer.
+        if not plan.get("identity_lookup") and not plan.get("catalog_lookup"):
+            present = explorer.corpus_concepts(tokens)
+            absent = sorted(query_concepts - present)
+            if absent:
+                return {
+                    "status": "no_evidence",
+                    "rounds": [
+                        {
+                            "round": 1,
+                            "searched": [],
+                            "passages": [],
+                            "best_overlap": 0,
+                            "query_term_count": len(tokens),
+                            "query_concept_count": len(query_concepts),
+                            "absent_concepts": absent,
+                            "decision": "return_absent_query_concepts",
+                            "next_files": [],
+                            "available_actions": ["return_no_evidence"],
+                        }
+                    ],
+                    "inspected": [],
+                    "results": [],
+                    "available_actions": ["return_no_evidence"],
+                    "seeds": [],
+                }
+
+        if plan.get("catalog_lookup"):
+            catalog = explorer.catalog(tokens)
+            if catalog:
+                inspected = sorted({row["file"] for row in catalog})
+                explorer.record_visits(inspected)
+                return {
+                    "status": "found",
+                    "rounds": [
+                        {
+                            "round": 1,
+                            "searched": inspected[:12],
+                            "passages": catalog[:12],
+                            "best_overlap": max(row["overlap"] for row in catalog),
+                            "query_term_count": len(tokens),
+                            "decision": "return_catalog",
+                            "next_files": [],
+                            "available_actions": ["return_evidence"],
+                        }
+                    ],
+                    "inspected": inspected,
+                    "results": catalog,
+                    "available_actions": ["return_evidence"],
+                    "seeds": inspected[:12],
+                }
+
         def named(name):
-            # True when the filename's content words are all present in the query.
-            return bool(terms(Path(name).stem)) and terms(Path(name).stem) <= tokens
+            # Filename stem or Obsidian front-matter alias covered by the query.
+            return explorer.subject_match(name, tokens)
+
+        def strong_subject(name):
+            """Subject seed only when the title covers enough query concepts."""
+            if not named(name):
+                return False
+            # Rules/identity asks are about the titled subject; light verbs like
+            # "work" should not block Exhaustion.md / Schmebulock.md seeds.
+            if plan.get("rules_lookup") or plan.get("identity_lookup"):
+                return True
+            title = terms(Path(name).stem)
+            covered = concept_overlap(title, tokens)
+            return covered >= accept or concepts(title) >= query_concepts
 
         def order(row):
-            # Prefer subject-titled files, then higher overlap, then bonus, then path.
-            subject = named(row["file"])
-            return -subject, -row["overlap"], -row["weight_bonus"], row["file"]
+            # City-folder notes win city queries; then alias/title, overlap, bonus.
+            return (
+                -explorer.path_rank(row["file"], tokens),
+                -explorer.subject_rank(row["file"], tokens),
+                -row["overlap"],
+                -row["weight_bonus"],
+                row["file"],
+            )
 
         ranked = sorted(
             (explorer.rank(name, tokens, weighted) for name in explorer.docs),
             key=order,
         )
-        seeds = [row["file"] for row in ranked if row["overlap"] or named(row["file"])]
+        # Only explore seeds that meet concept acceptance or a strong subject
+        # title/alias. Weak one-term distractors are skipped so absent-fact
+        # queries do not burn the round budget on lists.
+        seeds = [
+            row["file"]
+            for row in ranked
+            if row["overlap"] >= accept or strong_subject(row["file"])
+        ]
+        if not seeds:
+            return {
+                "status": "no_evidence",
+                "rounds": [
+                    {
+                        "round": 1,
+                        "searched": [],
+                        "passages": [],
+                        "best_overlap": 0,
+                        "query_term_count": len(tokens),
+                        "decision": "return_no_viable_seeds",
+                        "next_files": [],
+                        "available_actions": ["return_no_evidence"],
+                    }
+                ],
+                "inspected": [],
+                "results": [],
+                "available_actions": ["return_no_evidence"],
+                "seeds": [],
+            }
         files = seeds[: plan["seed_limit"]]
         inspected = set()
         evidence = []
@@ -148,24 +316,72 @@ class Planner:
                 row
                 for row in rows
                 if row["line"] is not None
-                and (row["overlap"] >= min(2, len(tokens)) or named(row["file"]))
+                and (row["overlap"] >= accept or named(row["file"]))
             )
             evidence.sort(key=order)
             best = evidence[0]["overlap"] if evidence else 0
-            neighbors = sorted(
-                {target for name in inspected for target in explorer.edges[name]} - inspected
-            )
+            neighbors = {
+                target for name in inspected for target in explorer.edges[name]
+            } - inspected
             remaining = [name for name in seeds if name not in inspected]
-            next_files = (neighbors or remaining)[: plan["seed_limit"]]
-            pending_wiki = sorted(
-                {target for name in files for target in explorer.wiki_targets[name]} - inspected,
-                key=lambda name: (not named(name), name),
-            )
-            if pending_wiki:
-                next_files = pending_wiki[: plan["seed_limit"]]
-            if (
-                best == len(tokens)
-                and not pending_wiki
+            pending_wiki = {
+                target for name in files for target in explorer.wiki_targets[name]
+            } - inspected
+            named_wiki = [name for name in pending_wiki if strong_subject(name)]
+
+            def frontier_key(name):
+                row = explorer.rank(name, tokens, weighted)
+                return (
+                    -explorer.path_rank(name, tokens),
+                    -explorer.subject_rank(name, tokens),
+                    -row["overlap"],
+                    -row["weight_bonus"],
+                    name,
+                )
+
+            def label_for(name):
+                if name in pending_wiki:
+                    return "follow_wikilink"
+                if name in neighbors:
+                    return "search_neighbors"
+                return "search_next_seed"
+
+            # Prefer strong subject wikilinks; otherwise pick the strongest linked
+            # note or unused seed by concept overlap so city pages like Belvenia
+            # beat generic continent hops from a race overview.
+            if named_wiki:
+                next_files = sorted(named_wiki, key=frontier_key)[: plan["seed_limit"]]
+                frontier = "follow_wikilink"
+            elif best < accept and remaining:
+                next_files = remaining[: plan["seed_limit"]]
+                frontier = "search_next_seed"
+            else:
+                linked = sorted(pending_wiki | neighbors, key=frontier_key)
+                strong_linked = [
+                    name
+                    for name in linked
+                    if explorer.rank(name, tokens, weighted)["overlap"] >= accept
+                    or strong_subject(name)
+                ]
+                pool = strong_linked or linked or remaining
+                next_files = pool[: plan["seed_limit"]]
+                frontier = label_for(next_files[0]) if next_files else None
+
+            strong_unvisited = [
+                name
+                for name in set(pending_wiki) | neighbors | set(remaining)
+                if explorer.rank(name, tokens, weighted)["overlap"] >= accept
+                or strong_subject(name)
+            ]
+            subject_hit = any(named(name) for name in inspected)
+            if plan["rules_lookup"] and subject_hit:
+                # How-it-works answers should stay on the subject rules note
+                # instead of wandering into incidental exhaustion mentions.
+                decision = "return_rules_subject"
+            elif (
+                best >= len(query_concepts)
+                and not named_wiki
+                and not strong_unvisited
                 and not (plan["identity_lookup"] or plan["rules_lookup"])
             ):
                 decision = "return_full_term_match"
@@ -174,13 +390,7 @@ class Planner:
             elif number == plan["round_limit"]:
                 decision = "return_round_limit"
             else:
-                decision = (
-                    "follow_wikilink"
-                    if pending_wiki
-                    else "search_neighbors"
-                    if neighbors
-                    else "search_next_seed"
-                )
+                decision = frontier
             continuing = not decision.startswith("return_")
             rounds.append(
                 {
@@ -189,6 +399,7 @@ class Planner:
                     "passages": rows,
                     "best_overlap": best,
                     "query_term_count": len(tokens),
+                    "query_concept_count": len(query_concepts),
                     "decision": decision,
                     "next_files": next_files if continuing else [],
                     "available_actions": self.available_actions(
@@ -200,11 +411,43 @@ class Planner:
                 break
             files = next_files
         explorer.record_visits(inspected)
+
+        def evidence_concepts():
+            covered = set()
+            for row in evidence:
+                covered |= concepts(terms(row["passage"]))
+                covered |= concepts(terms(Path(row["file"]).stem))
+            return covered & query_concepts
+
+        covered = evidence_concepts() if evidence else set()
+        if not evidence:
+            status = "no_evidence"
+        elif plan["identity_lookup"] and any(named(row["file"]) for row in evidence):
+            # Identity stub notes count as found even when the body is sparse.
+            status = "found"
+        elif covered >= query_concepts:
+            status = "found"
+        elif plan["identity_lookup"]:
+            status = "found"
+        else:
+            status = "partial_support"
+        results = evidence if plan["result_limit"] is None else evidence[: plan["result_limit"]]
+        if plan.get("rules_lookup"):
+            # Exact table-row hits first, then subject note in reading order.
+            results = sorted(
+                results,
+                key=lambda row: (
+                    0 if row.get("overlap", 0) >= 100 else 1,
+                    0 if named(row["file"]) else 1,
+                    row["file"],
+                    row["line"] if isinstance(row["line"], int) else 10**9,
+                ),
+            )
         return {
-            "status": "found" if evidence else "no_evidence",
+            "status": status,
             "rounds": rounds,
             "inspected": sorted(inspected),
-            "results": evidence[: plan["result_limit"]],
+            "results": results,
             "available_actions": self.available_actions(plan, inspected, seeds, explorer),
             "seeds": seeds[:12],
         }

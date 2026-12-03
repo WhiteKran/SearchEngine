@@ -8,6 +8,13 @@ from pathlib import Path
 
 from pdf_extractor.llm import LLMError, chat_completion, parse_tool_calls
 from pdf_extractor.tools import TOOL_SCHEMAS, ToolEnvironment, format_tool_result
+from pdf_extractor.vault_ops import (
+    clean_vault,
+    front_matter_phase,
+    load_checkpoint,
+    required_front_matter_path,
+    save_checkpoint,
+)
 
 
 def _debug(enabled, message, file=sys.stderr):
@@ -25,6 +32,7 @@ def _brief(value, limit=240):
         return text
     return text[: limit - 1] + "…"
 
+
 SYSTEM_PROMPT = """You are a PDF-to-Markdown extraction agent for a lore/rules vault.
 
 You MUST use tools every turn until you call finish. Do not ask the user questions.
@@ -33,49 +41,84 @@ Do not chat. Decide which tool to call next.
 CRITICAL: Markdown files are ONLY created by archive_unrelated, archive_partial,
 archive_buffer, or write_hub. keep_related alone writes NOTHING to disk.
 The ready buffer holds at most 3 pages — when it is full you MUST archive.
-For archive_unrelated / archive_buffer, path + title are enough; body is optional and
-defaults to the stored buffer text.
+For archive_unrelated / archive_buffer, path + title are enough; OMIT body so the
+stored buffer text is written automatically.
+Paths must be vault-relative only, e.g. Credits.md or Races/Dwarves.md — never
+absolute Windows paths. read_next_page takes NO arguments: call read_next_page({}).
+If the buffer has pages and there is no current page, use archive_buffer (not
+archive_unrelated).
 
-Vault structure rules (required):
-1. Credits → Credits.md at vault root. Its own page. No hub links. Unconnected.
-2. Preface → Preface.md at vault root. Its own page. No hub links. Unconnected.
-3. Contents / Table of Contents → Contents.md at vault root, then call register_contents
-   with the folder names taken from that contents page (chapters/parts/sections).
-4. ONLY create folders that appear in Contents. Do not invent folders like Lore/ or Guides/
-   unless the Contents page lists them.
-5. Later pages go under those TOC folders, e.g. Races/Dwarves.md, Classes/Ranger.md,
-   Spells/Fireball.md, Introduction/How_to_Play.md.
-6. Hubs also live under TOC folders: Races/Race.md, Classes/Class.md — never Credits/Preface hubs.
+Required front-matter recipe (in order) — ONE FILE PER SECTION:
+1. Cover.md (optional) then Credits.md at vault root (unconnected).
+2. Contents.md at vault root, then suggest_folders_from_contents, then register_contents.
+3. Preface.md at vault root (unconnected).
+4. ONLY THEN chapter notes under registered folders
+   (e.g. Step-by-Step_Characters/Overview.md, Races/Dwarves.md).
 
-Front-matter order tip: Cover (optional) → Credits.md → Contents.md + register_contents
-→ Preface.md → then chapter content under registered folders.
+HARD RULES:
+- Never reuse Credits.md / Contents.md / Preface.md after they are written.
+- When page_kind is contents/preface/chapter, archive the previous section first.
+- Paths are vault-relative only (Credits.md), never absolute Windows paths.
+- Prefer archive path+title only; omit body.
 
-Page-by-page relatedness workflow (required):
-1. Call read_next_page to load exactly one page (blank pages are skipped).
-2. Compare that page to the ready buffer / comparison_context.
-3. Decide keep_related / archive_partial / archive_unrelated.
-4. Repeat until EOF. Archive remainder, write hubs under TOC folders, finish.
+Vault structure rules:
+- ONLY create folders returned by register_contents / Contents page.
+- Do not invent Lore/ or Guides/ unless Contents lists them.
+- Use toc_plan start_page/end_page from suggest/register to know when a chapter ends.
+- Chapter hubs live under TOC folders: Races/Race.md, Classes/Class.md.
 
-Write concrete content taken from the PDF. Do not invent rules or lore that are not in the source.
+Page-by-page relatedness workflow:
+1. read_next_page
+2. Compare to ready buffer / comparison_context
+3. keep_related / archive_partial / archive_unrelated
+4. At EOF: archive_buffer remainder, write hubs, finish.
+
+Write concrete content taken from the PDF. Do not invent rules or lore.
 Only use the provided tool names.
 """
 
 NUDGE_PROMPT = (
     "Continue by calling a tool now. Do not ask clarifying questions. "
-    "If the buffer is full or the topic changed, archive_unrelated or archive_partial "
-    "so a .md file is written. Use Credits.md / Preface.md / Contents.md at root; "
-    "after Contents, call register_contents before any chapter folders. "
-    "Otherwise read_next_page or keep_related. At EOF, archive_buffer then finish."
+    "Follow front-matter order: Credits.md → Contents.md → suggest_folders_from_contents "
+    "→ register_contents → Preface.md → chapter folders. "
+    "If the buffer is full, archive_unrelated/archive_buffer with path+title only. "
+    "At EOF, archive_buffer then finish."
 )
 
 ARCHIVE_NUDGE = (
-    "The ready buffer is full or no Markdown has been written yet. "
-    "Call archive_unrelated or archive_buffer NOW with path and title "
-    "(body is optional — buffer text is used automatically). "
-    "Front matter: Credits.md, Contents.md, Preface.md at root and unconnected. "
-    "Chapter pages only under folders from register_contents. "
-    "keep_related will be rejected while the buffer is full."
+    "Archive NOW with path+title only (omit body). "
+    "Use the required_path for the current front_matter_phase. "
+    "Never reuse Credits.md after it exists — next files are Contents.md, "
+    "Preface.md, then chapter folders from register_contents."
 )
+
+
+def _phase_nudge(env) -> str:
+    phase = front_matter_phase(env.written)
+    required = required_front_matter_path(phase)
+    if phase == "credits":
+        return (
+            'Front-matter phase=credits. Archive Cover.md or Credits.md only. '
+            'When the CREDITS page is done, archive_buffer path="Credits.md". '
+            "Do not put Contents/Preface/chapters into Credits.md."
+        )
+    if phase == "contents":
+        return (
+            'Front-matter phase=contents. REQUIRED path="Contents.md" next. '
+            "Then call suggest_folders_from_contents and register_contents. "
+            "Credits.md is locked and cannot be reused."
+        )
+    if phase == "preface":
+        return (
+            'Front-matter phase=preface. REQUIRED path="Preface.md". '
+            "After that, write chapter pages under registered TOC folders only."
+        )
+    folders = sorted(env.allowed_folders) or ["(register_contents first)"]
+    return (
+        "Front-matter complete. Archive each chapter/section to its own file under "
+        f"registered folders {folders}. Example: Step-by-Step_Characters/Overview.md. "
+        f"required_path={required}."
+    )
 
 
 def default_out_dir(pdf_path: Path, out_parent: Path | None = None) -> Path:
@@ -106,6 +149,8 @@ def run_extractor(
     reader="pypdf",
     dpi=200,
     timeout=600,
+    clean=False,
+    resume=False,
 ):
     """Run the tool-using extraction loop and write an inspectable vault.
 
@@ -118,30 +163,58 @@ def run_extractor(
         out_parent: Parent directory (default extracted/); final dir is <out_parent>/<stem>.
         base_url / api_key: Optional API overrides (else env / OpenAI default).
         round_limit: Max tool-call rounds before forced stop.
-        chat: Optional injectable chat function for tests (messages, tools, **kwargs) -> message.
+        chat: Optional injectable chat function for tests.
         verbose: Print live round/tool progress to stderr.
         max_nudges: How many times to re-prompt if the model replies without tools.
-        reader: Page text method — `pypdf` (embedded text) or `ocr` (page images + Tesseract).
-        dpi: Render DPI when reader is `ocr`.
+        reader: `pypdf`, `ocr`, or `hybrid` (OCR with pypdf fallback on garbled pages).
+        dpi: Render DPI when reader uses OCR.
         timeout: Seconds to wait for each chat completion call.
+        clean: Delete prior Markdown/checkpoint in the vault before starting.
+        resume: Restore cursor/buffer/folders from `_checkpoint.json` if present.
 
     Returns:
         Payload with status, out_dir, files, rounds, summary, and inspection.
     """
+    if clean and resume:
+        raise ValueError("Use either clean or resume, not both.")
+
     pdf_path = Path(pdf_path)
     out_dir = default_out_dir(pdf_path, out_parent).resolve()
+    if clean:
+        cleaned = clean_vault(out_dir)
+        _debug(verbose, f"[extractor] cleaned vault removed={len(cleaned['removed'])}")
+
     env = ToolEnvironment(pdf_path, out_dir, reader=reader, dpi=dpi)
+    resumed = False
+    if resume:
+        state = load_checkpoint(out_dir)
+        if state is None:
+            raise ValueError(f"No checkpoint found under {out_dir}")
+        env.restore_checkpoint(state)
+        resumed = True
+        _debug(
+            verbose,
+            f"[extractor] resumed next_page={env.next_page} "
+            f"written={len(env.written)} folders={sorted(env.allowed_folders)}",
+        )
+
     chat_fn = chat or chat_completion
+    phase = front_matter_phase(env.written)
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
             "role": "user",
             "content": (
                 f"Extract the PDF at {env.pdf_path} into Markdown under {env.out_dir}. "
-                f"The PDF has {env.page_count} pages. "
-                "Work page-by-page with read_next_page. After each page, decide relatedness "
-                "with keep_related, archive_partial, or archive_unrelated. "
-                "When you split a page, keep the post-split remainder ready for the next page."
+                f"The PDF has {env.page_count} pages. Reader={env.reader_method}. "
+                f"Front-matter phase now: {phase}. "
+                "Work page-by-page with read_next_page. "
+                "Archive with path+title only whenever possible. "
+                + (
+                    f"Resumed at page {env.next_page} with {len(env.written)} files already written."
+                    if resumed
+                    else "Start from the beginning of the PDF."
+                )
             ),
         },
     ]
@@ -171,6 +244,9 @@ def run_extractor(
                     "out_dir": str(out_dir),
                     "model": model,
                     "reader": env.reader_method,
+                    "front_matter_phase": front_matter_phase(env.written),
+                    "resumed": resumed,
+                    "cleaned": bool(clean),
                 },
                 "available_actions": env.available_tools(),
                 "relevant_state": {
@@ -178,22 +254,27 @@ def run_extractor(
                     "files_on_disk": files_now,
                     "buffer_pages": [row["page"] for row in env.buffer],
                     "next_page": env.next_page,
+                    "allowed_folders": sorted(env.allowed_folders),
+                    "contents_registered": env.contents_registered,
+                    "toc_plan": list(env.toc_plan),
                 },
                 "environment_effects": {
                     "markdown_files_written": files_now,
                     "trace_path": str(trace_path),
+                    "checkpoint_path": str(out_dir / "_checkpoint.json"),
                 },
                 "terminal_condition": status,
             },
         }
 
-    # Replace any previous run's trace immediately so the file cannot be stale.
     _write_trace(out_dir, snapshot("running"))
+    save_checkpoint(out_dir, env.export_checkpoint())
     _debug(verbose, f"[extractor] pdf={env.pdf_path}")
     _debug(verbose, f"[extractor] out_dir={env.out_dir}")
     _debug(verbose, f"[extractor] pages={env.page_count} model={model} reader={env.reader_method}")
     _debug(verbose, f"[extractor] base_url={base_url or '(default/env)'} round_limit={round_limit}")
     _debug(verbose, f"[extractor] tools={', '.join(env.available_tools())}")
+    _debug(verbose, f"[extractor] front_matter_phase={phase}")
     _debug(verbose, f"[extractor] reset trace={trace_path}")
 
     for number in range(1, int(round_limit) + 1):
@@ -303,16 +384,25 @@ def run_extractor(
                 terminal = "finished"
                 summary = env.finish_summary
                 stop = True
-        # If the model only keeps pages and never archives, push it to write files.
         buffer_full = len(env.buffer) >= 3
         needs_first_file = not env.written and len(env.buffer) >= 2
-        if not stop and (buffer_full or needs_first_file):
+        just_wrote = any(
+            item.get("ok") and str(item.get("tool", "")).startswith("archive")
+            for item in round_tools
+        )
+        if not stop and (buffer_full or needs_first_file or just_wrote):
+            phase_msg = _phase_nudge(env)
             _debug(
                 verbose,
-                f"[round {number}] archive nudge — files_written={len(env.written)} "
-                f"buffer={len(env.buffer)}",
+                f"[round {number}] phase nudge — {front_matter_phase(env.written)} "
+                f"files={len(env.written)} buffer={len(env.buffer)}",
             )
-            messages.append({"role": "user", "content": ARCHIVE_NUDGE})
+            messages.append(
+                {
+                    "role": "user",
+                    "content": f"{ARCHIVE_NUDGE}\n{phase_msg}",
+                }
+            )
         rounds.append(
             {
                 "round": number,
@@ -322,15 +412,18 @@ def run_extractor(
                 "decision": "finish" if stop else "continue",
                 "files_written_so_far": list(env.written),
                 "buffer_pages": [row["page"] for row in env.buffer],
+                "front_matter_phase": front_matter_phase(env.written),
             }
         )
         _write_trace(out_dir, snapshot("running"))
+        save_checkpoint(out_dir, env.export_checkpoint())
         if stop:
             _debug(verbose, f"[round {number}] finish: {summary}")
             break
 
     payload = snapshot(terminal)
     _write_trace(out_dir, payload)
+    save_checkpoint(out_dir, env.export_checkpoint())
     _debug(
         verbose,
         f"[extractor] done status={terminal} files={len(payload['files'])} trace={trace_path}",

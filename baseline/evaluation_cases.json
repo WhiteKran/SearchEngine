@@ -1,0 +1,78 @@
+[
+  {
+    "id": "supported_phoenix_crown",
+    "kind": "ordinary_success",
+    "question": "Where was the Phoenix Crown lost?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage mentions Phaedra or War of the Stars",
+    "gold_terms": ["phaedra", "war of the stars"],
+    "baseline_case_id": "supported_phoenix_crown"
+  },
+  {
+    "id": "supported_dragon_madness",
+    "kind": "ordinary_success",
+    "question": "What is Dragon Madness?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage is from the Dragon Madness note or defines the disease",
+    "gold_terms": ["dragon madness", "disease", "obsess"]
+  },
+  {
+    "id": "supported_stealth_rules",
+    "kind": "ordinary_success",
+    "question": "What are the rules for stealth?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage cites Rules/Skills/Stealth.md",
+    "gold_files": ["Rules/Skills/Stealth.md"]
+  },
+  {
+    "id": "identity_schmebulock",
+    "kind": "ordinary_success",
+    "question": "Who is Schmebulock?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage cites the Schmebulock PC note",
+    "gold_files": ["Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"]
+  },
+  {
+    "id": "partial_dragons_live",
+    "kind": "ordinary_success",
+    "question": "Where do dragons live?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage mentions a dragon nest or living location",
+    "gold_terms": ["dragon", "nest"],
+    "notes": "Sample vault now states an ancient dragon nests in Galmoer mountains; previously this was a partial_support Dragons-note case."
+  },
+  {
+    "id": "unsuccessful_dragon_coronation",
+    "kind": "absent_fact",
+    "question": "Where is the dragon coronation?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence because the vault has no coronation fact",
+    "baseline_case_id": "unsuccessful_dragon_coronation"
+  },
+  {
+    "id": "unsupported_stopwords",
+    "kind": "unsupported",
+    "question": "the the the",
+    "corpus": "sample",
+    "expected_status": "unsupported",
+    "success_condition": "status=unsupported for a stopword-only query",
+    "baseline_case_id": "unsupported_stopwords"
+  },
+  {
+    "id": "limited_moon_gate_sample",
+    "kind": "difficult_misleading",
+    "question": "What opens the Moon Gate?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "returned passage must mention Moon Gate and a key or opening mechanism; lexical distractors alone fail",
+    "gold_terms": ["moon gate", "key"],
+    "expect_success": false,
+    "notes": "Sample vault has no Moon Gate canon; agent may return extradimensional-item distractors."
+  }
+]

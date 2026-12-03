@@ -1,0 +1,457 @@
+{
+  "generated_at_utc": "20261203T011817Z",
+  "refinement": {
+    "motivated_by": "U0-HW-11 dragon-coronation baseline spent three graph visits on disease/list distractor wikilinks after a weak one-term seed. Re-measurement after plural expansion showed dragon+dragons counted as overlap 2 on Dragons.md alone, and any subject-title hit forced status=found even when coronation had 0 vault hits.",
+    "change": "Score acceptance with morph-collapsed concepts (no plural double-count); terminate with no_evidence via return_absent_query_concepts when any non-identity query concept is missing from the corpus; require strong subject coverage for lore seeds; label incomplete concept coverage partial_support instead of found.",
+    "expected_effect": "Absent-fact queries whose distinctive terms are missing from the vault return no_evidence with zero graph visits; ordinary supported lookups stay found; incomplete but corpus-supported hits stay partial_support.",
+    "baseline_preserved": "evidence/vertical-slice/baseline-summary.json"
+  },
+  "measure_definitions": {
+    "task_success_rate": {
+      "definition": "Fraction of retained cases meeting the case-specific success_condition.",
+      "direction": "higher is better"
+    },
+    "gold_hit_rate": {
+      "definition": "Fraction of passage-returning cases whose top results include a gold file path or at least one gold keyword.",
+      "direction": "higher is better"
+    },
+    "median_elapsed_ms": {
+      "definition": "Median wall-clock milliseconds for a cold rebuild query.",
+      "direction": "lower is better"
+    },
+    "p95_elapsed_ms": {
+      "definition": "95th-percentile wall-clock milliseconds across retained cases.",
+      "direction": "lower is better"
+    },
+    "mean_graph_visits": {
+      "definition": "Mean number of distinct Markdown files inspected per query.",
+      "direction": "lower is better at equal task success"
+    }
+  },
+  "weighted": {
+    "cases": [
+      {
+        "case_id": "supported_phoenix_crown",
+        "kind": "ordinary_success",
+        "question": "Where was the Phoenix Crown lost?",
+        "command": "python main.py \"Where was the Phoenix Crown lost?\" --corpus sample --map baseline/scratch-eval-weighted-supported_phoenix_crown.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage mentions Phaedra or War of the Stars",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 691.92,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 5,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "follow_wikilink",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Items/Divine Relics/The Phoenix Crown.md"
+      },
+      {
+        "case_id": "supported_dragon_madness",
+        "kind": "ordinary_success",
+        "question": "What is Dragon Madness?",
+        "command": "python main.py \"What is Dragon Madness?\" --corpus sample --map baseline/scratch-eval-weighted-supported_dragon_madness.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage is from the Dragon Madness note or defines the disease",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 677.19,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 5,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "search_neighbors",
+          "return_full_term_match"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md"
+      },
+      {
+        "case_id": "supported_stealth_rules",
+        "kind": "ordinary_success",
+        "question": "What are the rules for stealth?",
+        "command": "python main.py \"What are the rules for stealth?\" --corpus sample --map baseline/scratch-eval-weighted-supported_stealth_rules.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage cites Rules/Skills/Stealth.md",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 640.69,
+        "graph_visits": 1,
+        "indexed_documents": 739,
+        "result_count": 4,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "return_rules_subject"
+        ],
+        "top_file": "Rules/Skills/Stealth.md"
+      },
+      {
+        "case_id": "identity_schmebulock",
+        "kind": "ordinary_success",
+        "question": "Who is Schmebulock?",
+        "command": "python main.py \"Who is Schmebulock?\" --corpus sample --map baseline/scratch-eval-weighted-identity_schmebulock.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage cites the Schmebulock PC note",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 1049.26,
+        "graph_visits": 8,
+        "indexed_documents": 739,
+        "result_count": 19,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "follow_wikilink",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_neighbors",
+          "search_neighbors",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+      },
+      {
+        "case_id": "partial_dragons_live",
+        "kind": "ordinary_success",
+        "question": "Where do dragons live?",
+        "command": "python main.py \"Where do dragons live?\" --corpus sample --map baseline/scratch-eval-weighted-partial_dragons_live.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage mentions a dragon nest or living location",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 906.29,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 1,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md"
+      },
+      {
+        "case_id": "unsuccessful_dragon_coronation",
+        "kind": "absent_fact",
+        "question": "Where is the dragon coronation?",
+        "command": "python main.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-eval-weighted-unsuccessful_dragon_coronation.json --rebuild",
+        "weighted": true,
+        "expected_status": "no_evidence",
+        "observed_status": "no_evidence",
+        "success_condition": "status=no_evidence because the vault has no coronation fact",
+        "success_condition_met": true,
+        "gold_hit": null,
+        "elapsed_ms": 685.38,
+        "graph_visits": 0,
+        "indexed_documents": 739,
+        "result_count": 0,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "return_absent_query_concepts"
+        ],
+        "top_file": null
+      },
+      {
+        "case_id": "unsupported_stopwords",
+        "kind": "unsupported",
+        "question": "the the the",
+        "command": "python main.py \"the the the\" --corpus sample --map baseline/scratch-eval-weighted-unsupported_stopwords.json --rebuild",
+        "weighted": true,
+        "expected_status": "unsupported",
+        "observed_status": "unsupported",
+        "success_condition": "status=unsupported for a stopword-only query",
+        "success_condition_met": true,
+        "gold_hit": null,
+        "elapsed_ms": 477.16,
+        "graph_visits": 0,
+        "indexed_documents": 739,
+        "result_count": 0,
+        "answer_mode": "compiled",
+        "terminal_decisions": [],
+        "top_file": null
+      },
+      {
+        "case_id": "limited_moon_gate_sample",
+        "kind": "difficult_misleading",
+        "question": "What opens the Moon Gate?",
+        "command": "python main.py \"What opens the Moon Gate?\" --corpus sample --map baseline/scratch-eval-weighted-limited_moon_gate_sample.json --rebuild",
+        "weighted": true,
+        "expected_status": "found",
+        "observed_status": "partial_support",
+        "success_condition": "returned passage must mention Moon Gate and a key or opening mechanism; lexical distractors alone fail",
+        "success_condition_met": false,
+        "gold_hit": false,
+        "elapsed_ms": 790.75,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 3,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "follow_wikilink",
+          "follow_wikilink",
+          "return_round_limit"
+        ],
+        "top_file": "Items/Wondrous Items/Non-homebrew/Bag of Holding.md"
+      }
+    ],
+    "metrics": {
+      "case_count": 8,
+      "task_success_rate": 0.875,
+      "gold_hit_rate": 0.833,
+      "median_elapsed_ms": 688.65,
+      "p95_elapsed_ms": 1049.26,
+      "mean_graph_visits": 2.62,
+      "max_graph_visits": 8
+    }
+  },
+  "unweighted": {
+    "cases": [
+      {
+        "case_id": "supported_phoenix_crown",
+        "kind": "ordinary_success",
+        "question": "Where was the Phoenix Crown lost?",
+        "command": "python main.py \"Where was the Phoenix Crown lost?\" --corpus sample --map baseline/scratch-eval-unweighted-supported_phoenix_crown.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage mentions Phaedra or War of the Stars",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 763.95,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 5,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "follow_wikilink",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Items/Divine Relics/The Phoenix Crown.md"
+      },
+      {
+        "case_id": "supported_dragon_madness",
+        "kind": "ordinary_success",
+        "question": "What is Dragon Madness?",
+        "command": "python main.py \"What is Dragon Madness?\" --corpus sample --map baseline/scratch-eval-unweighted-supported_dragon_madness.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage is from the Dragon Madness note or defines the disease",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 762.22,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 5,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "search_neighbors",
+          "return_full_term_match"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md"
+      },
+      {
+        "case_id": "supported_stealth_rules",
+        "kind": "ordinary_success",
+        "question": "What are the rules for stealth?",
+        "command": "python main.py \"What are the rules for stealth?\" --corpus sample --map baseline/scratch-eval-unweighted-supported_stealth_rules.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage cites Rules/Skills/Stealth.md",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 729.2,
+        "graph_visits": 1,
+        "indexed_documents": 739,
+        "result_count": 4,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "return_rules_subject"
+        ],
+        "top_file": "Rules/Skills/Stealth.md"
+      },
+      {
+        "case_id": "identity_schmebulock",
+        "kind": "ordinary_success",
+        "question": "Who is Schmebulock?",
+        "command": "python main.py \"Who is Schmebulock?\" --corpus sample --map baseline/scratch-eval-unweighted-identity_schmebulock.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage cites the Schmebulock PC note",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 1036.35,
+        "graph_visits": 8,
+        "indexed_documents": 739,
+        "result_count": 19,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "search_neighbors",
+          "search_neighbors",
+          "search_neighbors",
+          "search_neighbors",
+          "follow_wikilink",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+      },
+      {
+        "case_id": "partial_dragons_live",
+        "kind": "ordinary_success",
+        "question": "Where do dragons live?",
+        "command": "python main.py \"Where do dragons live?\" --corpus sample --map baseline/scratch-eval-unweighted-partial_dragons_live.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "found",
+        "success_condition": "status=found and a returned passage mentions a dragon nest or living location",
+        "success_condition_met": true,
+        "gold_hit": true,
+        "elapsed_ms": 778.09,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 1,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "search_neighbors",
+          "search_neighbors",
+          "return_round_limit"
+        ],
+        "top_file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devil's of the Nine Hells/Dispater.md"
+      },
+      {
+        "case_id": "unsuccessful_dragon_coronation",
+        "kind": "absent_fact",
+        "question": "Where is the dragon coronation?",
+        "command": "python main.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-eval-unweighted-unsuccessful_dragon_coronation.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "no_evidence",
+        "observed_status": "no_evidence",
+        "success_condition": "status=no_evidence because the vault has no coronation fact",
+        "success_condition_met": true,
+        "gold_hit": null,
+        "elapsed_ms": 650.28,
+        "graph_visits": 0,
+        "indexed_documents": 739,
+        "result_count": 0,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "return_absent_query_concepts"
+        ],
+        "top_file": null
+      },
+      {
+        "case_id": "unsupported_stopwords",
+        "kind": "unsupported",
+        "question": "the the the",
+        "command": "python main.py \"the the the\" --corpus sample --map baseline/scratch-eval-unweighted-unsupported_stopwords.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "unsupported",
+        "observed_status": "unsupported",
+        "success_condition": "status=unsupported for a stopword-only query",
+        "success_condition_met": true,
+        "gold_hit": null,
+        "elapsed_ms": 464.65,
+        "graph_visits": 0,
+        "indexed_documents": 739,
+        "result_count": 0,
+        "answer_mode": "compiled",
+        "terminal_decisions": [],
+        "top_file": null
+      },
+      {
+        "case_id": "limited_moon_gate_sample",
+        "kind": "difficult_misleading",
+        "question": "What opens the Moon Gate?",
+        "command": "python main.py \"What opens the Moon Gate?\" --corpus sample --map baseline/scratch-eval-unweighted-limited_moon_gate_sample.json --rebuild --unweighted",
+        "weighted": false,
+        "expected_status": "found",
+        "observed_status": "partial_support",
+        "success_condition": "returned passage must mention Moon Gate and a key or opening mechanism; lexical distractors alone fail",
+        "success_condition_met": false,
+        "gold_hit": false,
+        "elapsed_ms": 746.17,
+        "graph_visits": 3,
+        "indexed_documents": 739,
+        "result_count": 3,
+        "answer_mode": "compiled",
+        "terminal_decisions": [
+          "follow_wikilink",
+          "follow_wikilink",
+          "return_round_limit"
+        ],
+        "top_file": "Items/Wondrous Items/Non-homebrew/Bag of Holding.md"
+      }
+    ],
+    "metrics": {
+      "case_count": 8,
+      "task_success_rate": 0.875,
+      "gold_hit_rate": 0.833,
+      "median_elapsed_ms": 754.1949999999999,
+      "p95_elapsed_ms": 1036.35,
+      "mean_graph_visits": 2.62,
+      "max_graph_visits": 8
+    }
+  },
+  "baseline_to_revised": [
+    {
+      "case_id": "supported_phoenix_crown",
+      "baseline_status": "found",
+      "revised_status": "found",
+      "baseline_graph_visits": 2,
+      "revised_graph_visits": 3,
+      "graph_visits_delta": 1,
+      "baseline_elapsed_ms": 353.8,
+      "revised_elapsed_ms": 691.92,
+      "baseline_success": true,
+      "revised_success": true
+    },
+    {
+      "case_id": "unsuccessful_dragon_coronation",
+      "baseline_status": "no_evidence",
+      "revised_status": "no_evidence",
+      "baseline_graph_visits": 3,
+      "revised_graph_visits": 0,
+      "graph_visits_delta": -3,
+      "baseline_elapsed_ms": 355.94,
+      "revised_elapsed_ms": 685.38,
+      "baseline_success": true,
+      "revised_success": true
+    },
+    {
+      "case_id": "unsupported_stopwords",
+      "baseline_status": "unsupported",
+      "revised_status": "unsupported",
+      "baseline_graph_visits": 0,
+      "revised_graph_visits": 0,
+      "graph_visits_delta": 0,
+      "baseline_elapsed_ms": 306.83,
+      "revised_elapsed_ms": 477.16,
+      "baseline_success": true,
+      "revised_success": true
+    }
+  ]
+}

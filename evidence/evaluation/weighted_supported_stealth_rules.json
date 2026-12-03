@@ -1,0 +1,203 @@
+{
+  "case": {
+    "id": "supported_stealth_rules",
+    "kind": "ordinary_success",
+    "question": "What are the rules for stealth?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and a returned passage cites Rules/Skills/Stealth.md",
+    "gold_files": [
+      "Rules/Skills/Stealth.md"
+    ]
+  },
+  "command": "python main.py \"What are the rules for stealth?\" --corpus sample --map baseline/scratch-eval-weighted-supported_stealth_rules.json --rebuild",
+  "payload": {
+    "answer": "Retrieved rules excerpts\n\n- Stealth (Rules/Skills/Stealth.md (filename))\n- Make a Dexterity (Stealth) check when you attempt to conceal yourself from enemies, slink past guards, slip away without being noticed, or sneak up on someone without being seen or heard. (Rules/Skills/Stealth.md, line 1)\n- Skill (Rules/Skills/Stealth.md, line 3)\n- Dexterity (Rules/Skills/Stealth.md, line 4)",
+    "answer_mode": "compiled",
+    "question": "What are the rules for stealth?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "stealth",
+        "stealths"
+      ],
+      "seed_limit": 1,
+      "result_limit": null,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": true,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Rules/Skills/Stealth.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Skills/Stealth.md",
+            "line": 1,
+            "passage": "Make a [[Dexterity]] (Stealth) check when you attempt to conceal yourself from enemies, slink past guards, slip away without being noticed, or sneak up on someone without being seen or heard.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Skills/Stealth.md",
+            "line": 3,
+            "passage": "Skill",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Skills/Stealth.md",
+            "line": 4,
+            "passage": "Dexterity",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Skills/Stealth.md",
+            "line": -1,
+            "passage": "Stealth",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "return_rules_subject",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Rules/Skills/Stealth.md"
+    ],
+    "results": [
+      {
+        "file": "Rules/Skills/Stealth.md",
+        "line": -1,
+        "passage": "Stealth",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Rules/Skills/Stealth.md",
+        "line": 1,
+        "passage": "Make a [[Dexterity]] (Stealth) check when you attempt to conceal yourself from enemies, slink past guards, slip away without being noticed, or sneak up on someone without being seen or heard.",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Skills/Stealth.md",
+        "line": 3,
+        "passage": "Skill",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Skills/Stealth.md",
+        "line": 4,
+        "passage": "Dexterity",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 640.69,
+    "graph_visits": 1,
+    "inspection": {
+      "percepts": {
+        "question": "What are the rules for stealth?",
+        "query_terms": [
+          "stealth",
+          "stealths"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "stealth",
+            "stealths"
+          ],
+          "seed_limit": 1,
+          "result_limit": null,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": true,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Rules/Skills/Stealth.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Giant Wolf Spider.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+          "Rules/Features/Panic Attack.md",
+          "Items/Clothing and Armor/Boots of Elven Kind.md",
+          "Items/Clothing and Armor/Cloak of Elvenkind.md"
+        ],
+        "inspected_files": [
+          "Rules/Skills/Stealth.md"
+        ],
+        "visit_counts": {
+          "Rules/Skills/Stealth.md": 1
+        },
+        "graph_neighbors": {
+          "Rules/Skills/Stealth.md": [
+            "Items/Clothing and Armor/Boots of Elven Kind.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Giant Wolf Spider.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+            "Rules/Ability Scores/Dexterity.md",
+            "Rules/Features/Panic Attack.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-supported_stealth_rules.json",
+        "visits_incremented_for": [
+          "Rules/Skills/Stealth.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

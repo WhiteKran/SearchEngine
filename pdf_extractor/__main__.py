@@ -45,21 +45,31 @@ def main(argv=None):
     )
     parser.add_argument(
         "--reader",
-        choices=("pypdf", "ocr"),
+        choices=("pypdf", "ocr", "hybrid"),
         default="pypdf",
-        help="Page text method: pypdf (embedded text) or ocr (page images + Tesseract)",
+        help="Page text method: pypdf, ocr, or hybrid (OCR with pypdf fallback)",
     )
     parser.add_argument(
         "--dpi",
         type=int,
         default=200,
-        help="Render DPI when --reader ocr (default 200)",
+        help="Render DPI when --reader uses OCR (default 200)",
     )
     parser.add_argument(
         "--timeout",
         type=int,
         default=600,
         help="Seconds to wait for each model response (default 600)",
+    )
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="Delete prior Markdown/checkpoint in the vault before starting",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from _checkpoint.json in the vault",
     )
     parser.add_argument(
         "--quiet",
@@ -76,6 +86,8 @@ def main(argv=None):
         parser.error("Provide --model or set OPENAI_MODEL")
     if not args.pdf.is_file():
         parser.error(f"PDF not found: {args.pdf.resolve()}")
+    if args.clean and args.resume:
+        parser.error("Use either --clean or --resume, not both")
     try:
         payload = run_extractor(
             args.pdf,
@@ -88,6 +100,8 @@ def main(argv=None):
             reader=args.reader,
             dpi=args.dpi,
             timeout=args.timeout,
+            clean=args.clean,
+            resume=args.resume,
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)

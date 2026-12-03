@@ -64,7 +64,19 @@ class AgentPathTests(unittest.TestCase):
             self.assertIn("decision", round_row)
             self.assertIn("searched", round_row)
             self.assertIn("available_actions", round_row)
-        self.assertIn(payload["status"], {"found", "no_evidence"})
+        self.assertIn(payload["status"], {"found", "partial_support", "no_evidence"})
+
+    def test_partial_support_watchtower(self):
+        payload = run_agent(
+            "Is the northern watchtower abandoned at dusk?",
+            corpus=FIXTURE,
+            map_path=self.map_path,
+            rebuild=True,
+        )
+        self.assertEqual(payload["status"], "partial_support")
+        self.assertTrue(payload["results"])
+        self.assertIn("abandoned", payload["results"][0]["passage"].lower())
+        self.assertIn("partial", payload["answer"].lower())
 
     def test_map_outside_corpus_required(self):
         with self.assertRaises(ValueError):

@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import re
 from pathlib import Path
 
 from pdf_extractor import pdf_io
+from pdf_extractor.vault_ops import (
+    detect_page_kind,
+    front_matter_phase,
+    parse_contents_folders,
+    parse_contents_plan,
+    required_front_matter_path,
+)
 
 WIKI = re.compile(r"!?\[\[([^\]\n]+)\]\]")
 
@@ -129,13 +137,15 @@ TOOL_SCHEMAS = [
                     "title": {"type": "string"},
                     "related_body": {
                         "type": "string",
-                        "description": "Text to archive (buffer + related part of current page).",
+                        "description": (
+                            "Optional. Text to archive; defaults to the ready buffer text."
+                        ),
                     },
                     "remainder": {
                         "type": "string",
                         "description": (
-                            "Unrelated remainder of the split page. Kept ready and used "
-                            "to judge relatedness of the next page."
+                            "Optional. Defaults to the full current page text kept ready "
+                            "for the next comparison."
                         ),
                     },
                     "hub": {
@@ -147,7 +157,7 @@ TOOL_SCHEMAS = [
                         "description": "Where the topic split and why.",
                     },
                 },
-                "required": ["path", "title", "related_body", "remainder"],
+                "required": ["path", "title"],
                 "additionalProperties": False,
             },
         },
@@ -203,6 +213,26 @@ TOOL_SCHEMAS = [
                     },
                 },
                 "required": ["folders"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "suggest_folders_from_contents",
+            "description": (
+                "Parse Contents.md (or provided text) and suggest folder names for "
+                "register_contents. Prefer calling this right after archiving Contents.md."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string",
+                        "description": "Optional Contents text. Defaults to Contents.md on disk.",
+                    }
+                },
                 "additionalProperties": False,
             },
         },
@@ -312,11 +342,56 @@ TOOL_SCHEMAS = [
 ]
 
 
+def _coerce_vault_path(out_dir: Path, raw: str) -> str:
+    """Turn absolute / Windows / vault-prefixed paths into vault-relative .md paths.
+
+    Local models often pass full filesystem paths; keep only the vault-relative part.
+    """
+    text = (raw or "").strip().replace("\\", "/")
+    if not text:
+        raise ValueError("path is required")
+    out_posix = out_dir.resolve().as_posix().rstrip("/")
+    # Strip drive-letter absolute paths that already point inside the vault.
+    lower = text.casefold()
+    out_lower = out_posix.casefold()
+    if lower.startswith(out_lower + "/"):
+        text = text[len(out_posix) + 1 :]
+    elif "extracted/" in lower:
+        text = text.split("extracted/", 1)[1]
+        # Drop the pdf-stem folder if present: Player's_Handbook/Credits.md -> Credits.md
+        parts = [part for part in text.split("/") if part]
+        if len(parts) >= 2 and parts[0].replace(" ", "_").casefold() == out_dir.name.replace(
+            " ", "_"
+        ).casefold():
+            text = "/".join(parts[1:])
+        else:
+            text = "/".join(parts)
+    # Bare absolute paths with a drive letter: use the final filename/folder+file.
+    if re.match(r"^[A-Za-z]:/", text) or text.startswith("/"):
+        name = Path(text).name
+        parent = Path(text).parent.name
+        if parent and parent.casefold() not in {
+            out_dir.name.casefold(),
+            "",
+            ".",
+        }:
+            # Keep one folder + file when it looks like Races/Dwarves.md
+            text = f"{parent}/{name}"
+        else:
+            text = name
+    text = text.lstrip("/")
+    if not text.casefold().endswith(".md"):
+        text = text + ".md"
+    # Front-matter pages must stay at vault root even if the model nested them.
+    basename = Path(text).name
+    if basename.casefold() in ROOT_STANDALONE:
+        return basename
+    return text
+
+
 def _safe_rel(out_dir: Path, relative: str) -> Path:
     """Resolve a relative vault path and reject escapes outside out_dir."""
-    relative = relative.replace("\\", "/").lstrip("/")
-    if not relative.endswith(".md"):
-        relative = relative + ".md"
+    relative = _coerce_vault_path(out_dir, relative)
     target = (out_dir / relative).resolve()
     if not target.is_relative_to(out_dir.resolve()):
         raise ValueError(f"Path escapes output vault: {relative}")
@@ -362,9 +437,46 @@ class ToolEnvironment:
         # Folder names allowed from the Contents page (empty until registered).
         self.allowed_folders = set()
         self.contents_registered = False
+        # Optional TOC guidance: [{folder, start_page, end_page?, label}, ...]
+        self.toc_plan = []
 
     def available_tools(self):
         return [schema["function"]["name"] for schema in TOOL_SCHEMAS]
+
+    def export_checkpoint(self) -> dict:
+        """Serializable viewer state for --resume."""
+        return {
+            "pdf": str(self.pdf_path),
+            "reader": self.reader_method,
+            "next_page": self.next_page,
+            "buffer": list(self.buffer),
+            "current": self.current,
+            "allowed_folders": sorted(self.allowed_folders),
+            "contents_registered": self.contents_registered,
+            "toc_plan": list(self.toc_plan),
+            "written": list(self.written),
+            "finished": self.finished,
+            "finish_summary": self.finish_summary,
+        }
+
+    def restore_checkpoint(self, state: dict):
+        """Restore viewer state from a checkpoint dict."""
+        if not state:
+            raise ValueError("Checkpoint is empty.")
+        checkpoint_pdf = Path(state.get("pdf", "")).resolve()
+        if checkpoint_pdf and checkpoint_pdf != self.pdf_path:
+            raise ValueError(
+                f"Checkpoint PDF {checkpoint_pdf} does not match current PDF {self.pdf_path}."
+            )
+        self.next_page = int(state.get("next_page") or 1)
+        self.buffer = list(state.get("buffer") or [])
+        self.current = state.get("current")
+        self.allowed_folders = set(state.get("allowed_folders") or [])
+        self.contents_registered = bool(state.get("contents_registered"))
+        self.toc_plan = list(state.get("toc_plan") or [])
+        self.written = list(state.get("written") or [])
+        self.finished = bool(state.get("finished"))
+        self.finish_summary = state.get("finish_summary") or ""
 
     def dispatch(self, name: str, arguments: dict):
         handlers = {
@@ -375,6 +487,7 @@ class ToolEnvironment:
             "archive_partial": self.archive_partial,
             "archive_buffer": self.archive_buffer,
             "register_contents": self.register_contents,
+            "suggest_folders_from_contents": self.suggest_folders_from_contents,
             "list_output_files": self.list_output_files,
             "read_output_file": self.read_output_file,
             "write_hub": self.write_hub,
@@ -383,7 +496,18 @@ class ToolEnvironment:
         }
         if name not in handlers:
             raise ValueError(f"Unknown tool: {name}")
-        return handlers[name](**arguments)
+        handler = handlers[name]
+        # Small local models invent extra kwargs; keep only declared parameters.
+        accepted = {
+            key
+            for key, param in inspect.signature(handler).parameters.items()
+            if key != "self" and param.kind in (
+                inspect.Parameter.POSITIONAL_OR_KEYWORD,
+                inspect.Parameter.KEYWORD_ONLY,
+            )
+        }
+        cleaned = {key: value for key, value in (arguments or {}).items() if key in accepted}
+        return handler(**cleaned)
 
     def _normalize_folder(self, name: str) -> str:
         cleaned = (name or "").strip().replace("\\", "/").strip("/")
@@ -391,26 +515,57 @@ class ToolEnvironment:
         return cleaned
 
     def _validate_write_path(self, relative: str) -> str:
-        """Allow root standalone pages, or paths under Contents-registered folders."""
-        relative = relative.replace("\\", "/").lstrip("/")
-        if not relative.endswith(".md"):
-            relative = relative + ".md"
+        """Allow root standalone pages, or paths under Contents-registered folders.
+
+        Small local models keep passing Credits.md for everything; during front-matter
+        phases we coerce to the required next file instead of trusting the model path.
+        """
+        relative = _coerce_vault_path(self.out_dir, relative)
+        phase = front_matter_phase(self.written)
+        written_names = {Path(item).name.casefold() for item in self.written}
         parts = Path(relative).parts
-        if len(parts) == 1:
-            name = parts[0].casefold()
-            if name in ROOT_STANDALONE or self.contents_registered:
-                return relative
-            # Before TOC is registered, only standalone front-matter is allowed at root.
+        name = parts[-1].casefold() if parts else ""
+
+        if phase in {"credits", "contents", "preface"}:
+            # Allow chapter folder paths once TOC folders are registered (tests / resume),
+            # but still coerce root dumps to the required front-matter file.
+            if self.contents_registered and len(parts) > 1:
+                pass  # fall through to folder validation below
+            else:
+                if phase == "credits":
+                    buf = self._buffer_text()
+                    # Cover/title art must not become Credits.md.
+                    if name == "cover.md" or (
+                        buf
+                        and detect_page_kind(buf) == "cover"
+                        and "credits.md" not in written_names
+                    ):
+                        return "Cover.md"
+                    return "Credits.md"
+                if phase == "contents":
+                    return "Contents.md"
+                return "Preface.md"
+
+        # Chapters phase: refuse reusing locked front-matter dump files.
+        if name in ROOT_STANDALONE:
+            folders = sorted(self.allowed_folders) or ["(call register_contents first)"]
             raise ValueError(
-                f"Root page {relative!r} is not allowed. "
-                "Use Credits.md, Preface.md, Contents.md, or Cover.md until "
-                "register_contents has been called."
+                f"{Path(relative).name} is locked after front matter. "
+                f"Archive under a registered folder such as "
+                f"Step-by-Step_Characters/Overview.md. Allowed: {folders}."
+            )
+        if len(parts) == 1:
+            if self.contents_registered:
+                return relative
+            raise ValueError(
+                "Write under a registered Contents folder, e.g. "
+                "Step-by-Step_Characters/Overview.md."
             )
         folder = self._normalize_folder(parts[0])
         if not self.contents_registered:
             raise ValueError(
-                "Cannot create folders until Contents is archived and "
-                "register_contents(...) has been called with TOC folder names."
+                "Cannot create folders until Contents.md is archived "
+                "(folders auto-register from the TOC)."
             )
         allowed = {self._normalize_folder(item) for item in self.allowed_folders}
         allowed_cf = {item.casefold(): item for item in allowed}
@@ -419,10 +574,31 @@ class ToolEnvironment:
                 f"Folder {parts[0]!r} is not in the Contents map. "
                 f"Allowed folders: {sorted(allowed) or '(none)'}."
             )
-        # Rewrite with normalized folder spelling from the map when possible.
         canon = allowed_cf[folder.casefold()]
         rest = "/".join(parts[1:])
         return f"{canon}/{rest}"
+
+    def _after_write(self, relative: str) -> dict:
+        """Auto-seed TOC folders when Contents.md is first archived."""
+        extra = {}
+        if Path(relative).name.casefold() != "contents.md":
+            return extra
+        try:
+            suggestion = self.suggest_folders_from_contents()
+            extra["suggested_folders"] = suggestion.get("suggested_folders")
+            extra["toc_plan"] = suggestion.get("toc_plan")
+            folders = suggestion.get("suggested_folders") or []
+            if folders and not self.contents_registered:
+                registered = self.register_contents(folders, notes="auto from Contents.md")
+                extra["auto_registered"] = registered
+                extra["next"] = (
+                    "Contents.md archived and folders registered. "
+                    "Next archive Preface.md, then chapter pages under "
+                    f"{registered['allowed_folders']}."
+                )
+        except (OSError, ValueError, FileNotFoundError) as exc:
+            extra["suggest_error"] = str(exc)
+        return extra
 
     def _buffer_text(self) -> str:
         return "\n\n".join(row["text"] for row in self.buffer if row.get("text"))
@@ -476,29 +652,80 @@ class ToolEnvironment:
             "current": current,
             "contents_registered": self.contents_registered,
             "allowed_folders": sorted(self.allowed_folders),
+            "toc_plan": list(self.toc_plan),
+            "front_matter_phase": front_matter_phase(self.written),
             **self._buffer_snapshot(),
             "files_written": list(self.written),
         }
 
-    def register_contents(self, folders: list, notes: str | None = None):
+    def suggest_folders_from_contents(self, text: str | None = None):
+        source_text = (text or "").strip()
+        source = "argument"
+        if not source_text:
+            contents_path = self.out_dir / "Contents.md"
+            if not contents_path.is_file():
+                raise FileNotFoundError(
+                    "Contents.md not found. Archive Contents.md first, or pass text=..."
+                )
+            source_text = contents_path.read_text(encoding="utf-8")
+            source = "Contents.md"
+        plan = parse_contents_plan(source_text)
+        folders = [entry["folder"] for entry in plan] or parse_contents_folders(source_text)
+        self.toc_plan = plan
+        return {
+            "source": source,
+            "suggested_folders": folders,
+            "toc_plan": plan,
+            "next": (
+                "Call register_contents with suggested_folders. "
+                "Use toc_plan start_page/end_page to decide when a chapter ends "
+                "and archive into that folder (path+title only; omit body)."
+            ),
+        }
+
+    def register_contents(self, folders: list | None = None, notes: str | None = None):
         names = []
         for item in folders or []:
             normalized = self._normalize_folder(str(item))
             if normalized and normalized.casefold() + ".md" not in ROOT_STANDALONE:
                 names.append(normalized)
+        if not names and self.toc_plan:
+            names = [
+                self._normalize_folder(str(entry.get("folder", "")))
+                for entry in self.toc_plan
+                if entry.get("folder")
+            ]
+            names = [name for name in names if name]
         if not names:
             raise ValueError(
-                "register_contents requires at least one folder name from the Contents page."
+                "register_contents requires at least one folder name from the Contents page "
+                "(or call suggest_folders_from_contents first)."
             )
         self.allowed_folders = set(names)
         self.contents_registered = True
+        if not self.toc_plan:
+            self.toc_plan = [{"folder": name, "label": name} for name in names]
+        else:
+            # Keep only plan rows that match registered folders.
+            allowed_cf = {name.casefold() for name in names}
+            filtered = [
+                entry for entry in self.toc_plan if entry.get("folder", "").casefold() in allowed_cf
+            ]
+            missing = [
+                name
+                for name in names
+                if name.casefold() not in {entry.get("folder", "").casefold() for entry in filtered}
+            ]
+            self.toc_plan = filtered + [{"folder": name, "label": name} for name in missing]
         return {
             "contents_registered": True,
             "allowed_folders": sorted(self.allowed_folders),
+            "toc_plan": list(self.toc_plan),
             "notes": (notes or "").strip() or None,
             "next": (
-                "Create pages only under these folders. "
-                "Credits.md and Preface.md stay at vault root with no hub links."
+                "Create pages only under these folders, guided by toc_plan page ranges. "
+                "Credits.md and Preface.md stay at vault root with no hub links. "
+                "Prefer archive path+title only (omit body)."
             ),
         }
 
@@ -514,29 +741,18 @@ class ToolEnvironment:
             text = self.source.page_text(page - 1)
             self.next_page = page + 1
             if text.strip():
-                self.current = {"page": page, "text": text}
+                kind = detect_page_kind(text)
+                self.current = {"page": page, "text": text, "page_kind": kind}
                 buffer_full = len(self.buffer) >= MAX_BUFFER_PAGES
-                decision = (
-                    "First page with text: call keep_related to start the ready buffer."
-                    if not self.buffer
-                    else (
-                        "Ready buffer is FULL. Do NOT keep_related. "
-                        "Call archive_unrelated or archive_partial now to write a .md file."
-                        if buffer_full
-                        else (
-                            "Compare this page to the ready comparison_context"
-                            + (
-                                " (includes leftover text from a previous mid-page split)."
-                                if any(row.get("split_remainder") for row in self.buffer)
-                                else "."
-                            )
-                            + " Then call keep_related, archive_partial, or archive_unrelated."
-                        )
-                    )
-                )
+                phase = front_matter_phase(self.written)
+                required = required_front_matter_path(phase)
+                decision = self._decision_for_page(kind, phase, required, buffer_full)
                 return {
                     "eof": False,
                     "page": page,
+                    "page_kind": kind,
+                    "front_matter_phase": phase,
+                    "required_path": required,
                     **self._model_page_text(text),
                     "page_count": self.page_count,
                     "pages_remaining": max(0, self.page_count - page),
@@ -553,6 +769,54 @@ class ToolEnvironment:
             "message": "No more pages. Archive any remaining buffer, then finish.",
             **self._buffer_snapshot(),
         }
+
+    def _decision_for_page(self, kind: str, phase: str, required: str | None, buffer_full: bool) -> str:
+        """Tell the model how to split front matter vs chapter pages."""
+        if phase in {"credits", "contents", "preface"} and required:
+            if kind in {"contents", "preface", "chapter", "introduction"} and phase != kind:
+                if kind == "contents" and phase == "credits":
+                    return (
+                        'This page looks like CONTENTS. Archive the ready buffer to '
+                        '"Credits.md" with archive_unrelated (path+title only), then keep '
+                        "this Contents page as the new buffer and archive it to Contents.md."
+                    )
+                if kind == "preface" and phase in {"credits", "contents"}:
+                    return (
+                        f'Preface detected but front-matter phase is "{phase}". '
+                        f'First archive to "{required}", then continue to Preface.md.'
+                    )
+                if kind in {"chapter", "introduction"} and phase != "chapters":
+                    return (
+                        f'Chapter/body text appeared during "{phase}". '
+                        f'Archive current buffer to "{required}" now. Do NOT keep dumping '
+                        "later chapters into Credits.md."
+                    )
+            if not self.buffer:
+                return (
+                    f'Front-matter phase "{phase}": keep_related to start the buffer, then '
+                    f'archive to "{required}" as soon as this section ends.'
+                )
+            if buffer_full:
+                return (
+                    f'Buffer full during "{phase}". archive_unrelated/archive_buffer to '
+                    f'"{required}" only.'
+                )
+            return (
+                f'Front-matter phase "{phase}". Keep only pages for this section, then '
+                f'archive_buffer to "{required}". Never reuse an already-written front-matter file.'
+            )
+        if buffer_full:
+            return (
+                "Ready buffer is FULL. Archive to a chapter path under a registered folder "
+                '(e.g. "Step-by-Step_Characters/Overview.md") with path+title only.'
+            )
+        if not self.buffer:
+            return "First page with text: call keep_related to start the ready buffer."
+        return (
+            "Compare this page to comparison_context. keep_related if same section; "
+            "archive_unrelated/archive_partial when the chapter/topic changes. "
+            "One Markdown file per section — never append new chapters onto Credits.md."
+        )
 
     def keep_related(self, reason: str | None = None):
         current = self._require_current()
@@ -588,6 +852,16 @@ class ToolEnvironment:
         hub: str | None = None,
         reason: str | None = None,
     ):
+        # Models often call archive_unrelated when they meant archive_buffer
+        # (buffer ready, no pending current page).
+        if self.current is None and self.buffer:
+            result = self.archive_buffer(path=path, title=title, body=body, hub=hub)
+            result["note"] = (
+                "No current page was pending; archived the ready buffer "
+                "(same as archive_buffer)."
+            )
+            result["reason"] = (reason or "").strip() or None
+            return result
         current = self._require_current()
         if not self.buffer:
             # Nothing prior to archive: start buffer with the current page.
@@ -618,19 +892,25 @@ class ToolEnvironment:
         self,
         path: str,
         title: str,
-        related_body: str,
-        remainder: str,
+        related_body: str | None = None,
+        remainder: str | None = None,
         hub: str | None = None,
         reason: str | None = None,
     ):
         current = self._require_current()
-        remainder_text = (remainder or "").strip()
+        related_text = (related_body or "").strip() or self._buffer_text()
+        remainder_text = (remainder or "").strip() or (current.get("text") or "").strip()
+        if not related_text:
+            raise ValueError(
+                "related_body is empty and the ready buffer is empty. "
+                "Provide related_body or keep_related some pages first."
+            )
         if not remainder_text:
             raise ValueError(
                 "remainder is required after a split. Keep the post-split text of this "
                 "page ready so it can be compared with the next page."
             )
-        written = self.write_page(path, title, related_body, hub=hub)
+        written = self.write_page(path, title, related_text, hub=hub)
         # Keep the leftover half of the split page as the ready comparison context.
         self.buffer = [
             {
@@ -699,6 +979,10 @@ class ToolEnvironment:
         relative = self._validate_write_path(path)
         target = _safe_rel(self.out_dir, relative)
         target.parent.mkdir(parents=True, exist_ok=True)
+        # If path was coerced (Credits.md → Contents.md), title should match the file.
+        stem = Path(relative).stem
+        if Path(relative).name.casefold() in ROOT_STANDALONE:
+            title = stem.replace("_", " ")
         parts = [f"# {title.strip()}", ""]
         hub_name = (hub or "").strip()
         # Credits / Preface / Contents stay unconnected — never inject hub links.
@@ -715,11 +999,13 @@ class ToolEnvironment:
         rel = target.relative_to(self.out_dir).as_posix()
         if rel not in self.written:
             self.written.append(rel)
-        return {
+        result = {
             "written": rel,
             "bytes": len(content.encode("utf-8")),
             "connected": bool(hub_name),
         }
+        result.update(self._after_write(rel))
+        return result
 
     def write_hub(self, name: str, description: str, members: list):
         hub = name.strip()
