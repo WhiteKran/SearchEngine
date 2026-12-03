@@ -1,0 +1,294 @@
+{
+  "case": {
+    "id": "obscure_kapfka",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What is a Kapfka and how does it look when it attacks?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage describes the faceless elder / skin-stealing horror",
+    "gold_terms": [
+      "faceless",
+      "skin"
+    ],
+    "gold_files": [
+      "Unfinished Loredrops/Kapfka.md"
+    ],
+    "notes": "Lives under Unfinished Loredrops, often unlinked."
+  },
+  "command": "python main.py \"What is a Kapfka and how does it look when it attacks?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_kapfka.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A type of evil spirt that resides in dark secluded areas of buildings. When you come across them they appear as an elderly person siting down turned away from you. As you approach you quickly realize the are not clothed. Their spine juts out of their back, barely held in by their skin, their discolored skin hangs down all around them as if it were cloth. When they turn to you they have no face, only more hair where one should be. Once they\u2019ve stood it\u2019s already too late for you to run. As the Kapfka rises limbs explode out of its body which grows longer and longer until it can grow no more. Falling over as it grows this creature complexly fills the room and quickly moves towards you. On the top of its head you see its face, four white glazed over eyes, and a mouth full of black rotten teeth. In mere moments the Kapfka is upon you, tearing your skin from your body to wear as its own. Kapfka appears when an elder who longs for their youth is neglected by their family and left to rot away alone in the dark. They return as a wrathful spirit who seeks to regain the body of their youth, but in their delusion they simply steal the bodies of the young and wear them believing it will restore their youth. (Unfinished Loredrops/Kapfka.md, line 1)\n- Kapfka (Unfinished Loredrops/Kapfka.md (filename))\n- Day 234 (Unfinished Loredrops/Kapfka.md, line 3)\n- **Maul**: If the bear **moves** at least **20 feet** straight toward a creature right before hitting it with a **claw attack**, the target must succeed on a **DC 15** **Strength** saving throw or be **knocked** **prone**. If the **target is** **prone**, the Bear can use a **bonus action** to make one bite attack and one **claw attack** against the target. (Items/Lycanthrope Items/The Set of the Bear/Bear Set.md, line 44)\n\nThe strongest passage leaves these terms unresolved: attack, attacks, look, looks.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What is a Kapfka and how does it look when it attacks?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "attack",
+        "attacks",
+        "it",
+        "kapfka",
+        "kapfkas",
+        "look",
+        "looks"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Unfinished Loredrops/Kapfka.md"
+        ],
+        "passages": [
+          {
+            "file": "Unfinished Loredrops/Kapfka.md",
+            "line": 1,
+            "passage": "A type of evil spirt that resides in dark secluded areas of buildings. When you come across them they appear as an elderly person siting down turned away from you. As you approach you quickly realize the are not clothed. Their spine juts out of their back, barely held in by their skin, their discolored skin hangs down all around them as if it were cloth. When they turn to you they have no face, only more hair where one should be. Once they\u2019ve stood it\u2019s already too late for you to run. As the [[Kapfka]] rises limbs explode out of its body which grows longer and longer until it can grow no more. Falling over as it grows this creature complexly fills the room and quickly moves towards you. On the top of its head you see its face, four white glazed over eyes, and a mouth full of black rotten teeth. In mere moments the [[Kapfka]] is upon you, tearing your skin from your body to wear as its own. [[Kapfka]] appears when an elder who longs for their youth is neglected by their family and left to rot away alone in the dark. They return as a wrathful spirit who seeks to regain the body of their youth, but in their delusion they simply steal the bodies of the young and wear them believing it will restore their youth.",
+            "overlap": 2,
+            "weight_bonus": 0.0,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Kapfka.md",
+            "line": -1,
+            "passage": "Kapfka",
+            "overlap": 1,
+            "weight_bonus": 0.0,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Unfinished Loredrops/Kapfka.md",
+            "line": 3,
+            "passage": "Day 234",
+            "overlap": 0,
+            "weight_bonus": 0.0,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 4,
+        "decision": "search_next_seed",
+        "next_files": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+            "line": 44,
+            "passage": "**Maul**: If the bear **moves** at least **20 feet** straight toward a creature right before hitting it with a **claw attack**, the target must succeed on a **DC 15** **Strength** saving throw or be **knocked** **prone**. If the **target is** **prone**, the Bear can use a **bonus action** to make one bite attack and one **claw attack** against the target.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 4,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+            "line": 3,
+            "passage": "**Bear\u2019s Charge**: Your movement speed becomes 40ft for one turn. When you move at least 15 feet straight towards a target and hit them with a melee attack they must succeed a strength saving throw against your attack or be knocked prone and take an extra 1d6 damage.",
+            "overlap": 1,
+            "weight_bonus": 0.03333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 7,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+      "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+      "Unfinished Loredrops/Kapfka.md"
+    ],
+    "results": [
+      {
+        "file": "Unfinished Loredrops/Kapfka.md",
+        "line": 1,
+        "passage": "A type of evil spirt that resides in dark secluded areas of buildings. When you come across them they appear as an elderly person siting down turned away from you. As you approach you quickly realize the are not clothed. Their spine juts out of their back, barely held in by their skin, their discolored skin hangs down all around them as if it were cloth. When they turn to you they have no face, only more hair where one should be. Once they\u2019ve stood it\u2019s already too late for you to run. As the [[Kapfka]] rises limbs explode out of its body which grows longer and longer until it can grow no more. Falling over as it grows this creature complexly fills the room and quickly moves towards you. On the top of its head you see its face, four white glazed over eyes, and a mouth full of black rotten teeth. In mere moments the [[Kapfka]] is upon you, tearing your skin from your body to wear as its own. [[Kapfka]] appears when an elder who longs for their youth is neglected by their family and left to rot away alone in the dark. They return as a wrathful spirit who seeks to regain the body of their youth, but in their delusion they simply steal the bodies of the young and wear them believing it will restore their youth.",
+        "overlap": 2,
+        "weight_bonus": 0.0,
+        "source_kind": "body"
+      },
+      {
+        "file": "Unfinished Loredrops/Kapfka.md",
+        "line": -1,
+        "passage": "Kapfka",
+        "overlap": 1,
+        "weight_bonus": 0.0,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Unfinished Loredrops/Kapfka.md",
+        "line": 3,
+        "passage": "Day 234",
+        "overlap": 0,
+        "weight_bonus": 0.0,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+        "line": 44,
+        "passage": "**Maul**: If the bear **moves** at least **20 feet** straight toward a creature right before hitting it with a **claw attack**, the target must succeed on a **DC 15** **Strength** saving throw or be **knocked** **prone**. If the **target is** **prone**, the Bear can use a **bonus action** to make one bite attack and one **claw attack** against the target.",
+        "overlap": 2,
+        "weight_bonus": 0.08333333333333333
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 858.11,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What is a Kapfka and how does it look when it attacks?",
+        "query_terms": [
+          "attack",
+          "attacks",
+          "it",
+          "kapfka",
+          "kapfkas",
+          "look",
+          "looks"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "attack",
+            "attacks",
+            "it",
+            "kapfka",
+            "kapfkas",
+            "look",
+            "looks"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Unfinished Loredrops/Kapfka.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Lycanthrope Items/The Set of the Wolf/Wolf Set.md",
+          "Items/Weapons/Magical/Sun Blade.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Kaguya and Virgil.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Saline Huber.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Silver.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Saedratmer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md"
+        ],
+        "inspected_files": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+          "Unfinished Loredrops/Kapfka.md"
+        ],
+        "visit_counts": {
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md": 1,
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md": 1,
+          "Unfinished Loredrops/Kapfka.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md": [
+            "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Claws of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Cloak of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Crown of the Bear.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Lycanthrope Items List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Ingra Harrik.md"
+          ],
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md": [
+            "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Lycanthrope Items List.md"
+          ],
+          "Unfinished Loredrops/Kapfka.md": []
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_kapfka.json",
+        "visits_incremented_for": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+          "Unfinished Loredrops/Kapfka.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

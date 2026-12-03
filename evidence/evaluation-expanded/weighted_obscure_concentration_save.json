@@ -1,0 +1,422 @@
+{
+  "case": {
+    "id": "obscure_concentration_save",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What Constitution save or check ends concentration when the caster is damaged?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions Constitution saving throw for concentration",
+    "gold_terms": [
+      "constitution",
+      "saving throw"
+    ],
+    "gold_files": [
+      "Magic/Concentration.md"
+    ],
+    "notes": "Note has typos (Concentation) that may hurt lexical match."
+  },
+  "command": "python main.py \"What Constitution save or check ends concentration when the caster is damaged?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_concentration_save.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A Concentration check occurs whenever something occurs to threaten the caster's focus, for example taking damage. Concetration checks require a successfulConstitution Saving Throw, or else Concentration is lost. (Magic/Concentration.md, line 11)\n- - An individual can only cast and maintain a single spell requiring Concentration at a time. If a second spell requiring Concentation is cast while another is being concentrated on, then the first spell ends and the new spell is cast. (Magic/Concentration.md, line 4)\n- Constitution (Rules/Ability Scores/Constitution.md (filename), Rules/Ability Scores/Constitution.md, line 1)\n- Concentration (Magic/Concentration.md (filename))\n\nThe strongest passage leaves these terms unresolved: damaged, damageds, end, ends, save, saves.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What Constitution save or check ends concentration when the caster is damaged?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "caster",
+        "casters",
+        "check",
+        "checks",
+        "concentration",
+        "concentrations",
+        "constitution",
+        "constitutions",
+        "damaged",
+        "damageds",
+        "end",
+        "ends",
+        "save",
+        "saves"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Magic/Concentration.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Concentration.md",
+            "line": 11,
+            "passage": "A [[Concentration]] check occurs whenever something occurs to threaten the caster's focus, for example taking damage. [[Concetration]] checks require a successful[[Constitution]] [[Saving Throw]], or else [[Concentration]] is lost.",
+            "overlap": 4,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 4,
+            "passage": "- An individual can only cast and maintain a single [[Spell|spell]] requiring [[Concentration]] at a time. If a second [[Spell|spell]] requiring [[Concentation]] is cast while another is being concentrated on, then the first [[Spell|spell]] ends and the new [[Spell|spell]] is cast.",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": -1,
+            "passage": "Concentration",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 1,
+            "passage": "There are three ways a [[Spell|spell]] can require [[Concentration]].",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 3,
+            "passage": "Firstly a [[Spell|spell]] is cast that has the [[Concentration]] tag.",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 7,
+            "passage": "- This requires [[Concentration]] during the entire casting time. If [[Concentation]] is lost during this time the [[Spell|spell]] fails. This includes [[Ritual]] [[Spell|spells]].",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 9,
+            "passage": "Thirdly, using an action to ready a [[Spell|spell]] requires [[Concentration]] until the [[Spell|spell]] is cast.",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 5,
+            "passage": "a",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Concentration.md",
+            "line": 6,
+            "passage": "Secondly a [[Spell|spell]] that has a casting time longer that a single action.",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Rules/Ability Scores/Constitution.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Rules/Ability Scores/Constitution.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Ability Scores/Constitution.md",
+            "line": -1,
+            "passage": "Constitution",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Rules/Ability Scores/Constitution.md",
+            "line": 1,
+            "passage": "Constitution",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Ability Scores/Constitution.md",
+            "line": 2,
+            "passage": "BaseStat",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Items/Divine Relics/The Phoenix Crown.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Divine Relics/The Phoenix Crown.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Divine Relics/The Phoenix Crown.md",
+            "line": 13,
+            "passage": "**Phoenix's Radiance:** As an action, the wearer can unleash a burst of radiant energy, causing creatures of their choice within 30 feet to make a [[DC]] 18 [[Constitution]] saving throw. On a failed save, a creature takes 8d8 [[Radiant]] damage and is [[Blinded]] for 1 minute. On a successful save, a creature takes half damage and isn't [[Blinded]]. Once used, this feature can't be used again until the next dawn.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Divine Relics/The Phoenix Crown.md",
+      "Magic/Concentration.md",
+      "Rules/Ability Scores/Constitution.md"
+    ],
+    "results": [
+      {
+        "file": "Magic/Concentration.md",
+        "line": 11,
+        "passage": "A [[Concentration]] check occurs whenever something occurs to threaten the caster's focus, for example taking damage. [[Concetration]] checks require a successful[[Constitution]] [[Saving Throw]], or else [[Concentration]] is lost.",
+        "overlap": 4,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Concentration.md",
+        "line": 4,
+        "passage": "- An individual can only cast and maintain a single [[Spell|spell]] requiring [[Concentration]] at a time. If a second [[Spell|spell]] requiring [[Concentation]] is cast while another is being concentrated on, then the first [[Spell|spell]] ends and the new [[Spell|spell]] is cast.",
+        "overlap": 2,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Ability Scores/Constitution.md",
+        "line": -1,
+        "passage": "Constitution",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Rules/Ability Scores/Constitution.md",
+        "line": 1,
+        "passage": "Constitution",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Concentration.md",
+        "line": -1,
+        "passage": "Concentration",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "filename"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 899.46,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What Constitution save or check ends concentration when the caster is damaged?",
+        "query_terms": [
+          "caster",
+          "casters",
+          "check",
+          "checks",
+          "concentration",
+          "concentrations",
+          "constitution",
+          "constitutions",
+          "damaged",
+          "damageds",
+          "end",
+          "ends",
+          "save",
+          "saves"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "caster",
+            "casters",
+            "check",
+            "checks",
+            "concentration",
+            "concentrations",
+            "constitution",
+            "constitutions",
+            "damaged",
+            "damageds",
+            "end",
+            "ends",
+            "save",
+            "saves"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Magic/Concentration.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Lycanthrope Items/The Set of the Wolf/Wolf Set.md",
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+          "Items/Wondrous Items/Homebrew/Rings/The Ring of Regrowth.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Giant Wolf Spider.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+          "Magic/Spells/1st Level/Flay.md"
+        ],
+        "inspected_files": [
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Magic/Concentration.md",
+          "Rules/Ability Scores/Constitution.md"
+        ],
+        "visit_counts": {
+          "Items/Divine Relics/The Phoenix Crown.md": 1,
+          "Magic/Concentration.md": 1,
+          "Rules/Ability Scores/Constitution.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Divine Relics/The Phoenix Crown.md": [
+            "Items/Divine Relics/Divine Relics.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Elementals/Phoenix.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Magic/Spells/3rd Level/Fireball.md",
+            "Magic/Spells/9th Level/True Resurrection.md",
+            "Races/Gods/Alive/Solaris.md",
+            "Rules/Ability Scores/Constitution.md",
+            "Rules/Attunement.md",
+            "Rules/Combat/Damage Types/Fire.md",
+            "Rules/Combat/Damage Types/Radiant.md",
+            "Rules/Conditions/Blinded.md",
+            "Rules/Features/Resistance.md",
+            "Rules/Shorthand Terms/DC.md"
+          ],
+          "Magic/Concentration.md": [
+            "Magic/Ritual.md",
+            "Magic/Spell.md",
+            "Magic/Spells/4th Level/Banishment.md",
+            "Rules/Ability Scores/Constitution.md"
+          ],
+          "Rules/Ability Scores/Constitution.md": [
+            "Items/Divine Relics/The Phoenix Crown.md",
+            "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+            "Items/Wondrous Items/Homebrew/Rings/Ring of X-Ray Vision.md",
+            "Items/Wondrous Items/Homebrew/Rings/The Ring of Regrowth.md",
+            "Items/Wondrous Items/Homebrew/Rings/The Ring of Udder Chaos.md",
+            "Items/Wondrous Items/Non-homebrew/Periapt of Health.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Ability Score list.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Giant Wolf Spider.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+            "Magic/Concentration.md",
+            "Magic/Spells/1st Level/Flay.md",
+            "Magic/Spells/1st Level/Thunderwave.md",
+            "Magic/Spells/2nd Level/Dehydrate.md",
+            "Magic/Spells/2nd Level/Levitate.md",
+            "Magic/Spells/2nd Level/Sterilize.md",
+            "Magic/Spells/5th Level/Cloudkill.md",
+            "Rules/Ability Scores/Saving Throws.md",
+            "Rules/Conditions/Suffocating.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_concentration_save.json",
+        "visits_incremented_for": [
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Magic/Concentration.md",
+          "Rules/Ability Scores/Constitution.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

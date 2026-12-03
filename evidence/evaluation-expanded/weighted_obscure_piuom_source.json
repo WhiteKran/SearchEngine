@@ -1,0 +1,362 @@
+{
+  "case": {
+    "id": "obscure_piuom_source",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What is Piuom derived from, and where are the largest reserves kept?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions Frost Rose petals and Misteltal",
+    "gold_terms": [
+      "frost rose",
+      "misteltal"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md"
+    ],
+    "notes": "Buried under Burgdalin/Drugs/; ceremony/auction lore is easy to miss."
+  },
+  "command": "python main.py \"What is Piuom derived from, and where are the largest reserves kept?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_piuom_source.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A somewhat rare but highly addictive substance derived from crushed and dried Frost Rose petals. Because of the source of this drug, the largest reserves of this drug are in Misteltal, but is not commonly used, being reserved for special ceremonies because it is only harvested once a year on the anniversary of the battle which created The Field of Frozen Roses. Consequentially however, this drug is a highly coveted resource throughout Falyimoar, particularly in Devlutte where it most  often sells for hundred gold pieces per dose. There are few locations when Frost Roses can be obtained, and the locations which they can be found in are heavily controlled. How Piuom actually makes it into the open market is unknown, but it is suspected by those who pedal it that Burgdalin secretly sells large amounts of it in auctions to fund their military. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 1)\n- Piuom (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md (filename))\n- Day 297 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 3)\n- Homebrew (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 5)\n- Loredrop (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 6)\n\nThe strongest passage leaves these terms unresolved: kept, kepts.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What is Piuom derived from, and where are the largest reserves kept?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "derived",
+        "deriveds",
+        "kept",
+        "kepts",
+        "largest",
+        "largests",
+        "piuom",
+        "piuoms",
+        "reserve",
+        "reserves"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": 1,
+            "passage": "A somewhat rare but highly addictive substance derived from crushed and dried [[Frost Roses|Frost Rose]] petals. Because of the source of this drug, the largest reserves of this drug are in [[Misteltal]], but is not commonly used, being reserved for special ceremonies because it is only harvested once a year on the anniversary of the battle which created [[The Field of Frozen Roses]]. Consequentially however, this drug is a highly coveted resource throughout [[Falyimoar]], particularly in [[Devlutte]] where it most  often sells for hundred gold pieces per dose. There are few locations when [[Frost Roses]] can be obtained, and the locations which they can be found in are heavily controlled. How [[Piuom]] actually makes it into the open market is unknown, but it is suspected by those who pedal it that [[Burgdalin]] secretly sells large amounts of it in auctions to fund their military.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": -1,
+            "passage": "Piuom",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": 3,
+            "passage": "Day 297",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": 5,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": 6,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "line": 7,
+            "passage": "Drug",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "line": 1,
+            "passage": "[[Devlutte]] is the largest port city on [[Falyimoar]], it is built on a the remains of a massive skeleton. It is not known what kind of creature this was but many believe that it is the remains of a god that fell in the material plane (god's corpses typically reside in the [[Astral Plane]] and the [[Astral Plane|Astral Sea]], making up the vast majority of these planes land masses). The city has prospered massively from the abundant natural resources on the island, and has become a massive cultural melding pot that has races from all over [[Falyimoar]] that call it home.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+            "line": -1,
+            "passage": "Alcohol Legislation",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+        "line": 1,
+        "passage": "A somewhat rare but highly addictive substance derived from crushed and dried [[Frost Roses|Frost Rose]] petals. Because of the source of this drug, the largest reserves of this drug are in [[Misteltal]], but is not commonly used, being reserved for special ceremonies because it is only harvested once a year on the anniversary of the battle which created [[The Field of Frozen Roses]]. Consequentially however, this drug is a highly coveted resource throughout [[Falyimoar]], particularly in [[Devlutte]] where it most  often sells for hundred gold pieces per dose. There are few locations when [[Frost Roses]] can be obtained, and the locations which they can be found in are heavily controlled. How [[Piuom]] actually makes it into the open market is unknown, but it is suspected by those who pedal it that [[Burgdalin]] secretly sells large amounts of it in auctions to fund their military.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+        "line": -1,
+        "passage": "Piuom",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+        "line": 3,
+        "passage": "Day 297",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+        "line": 5,
+        "passage": "Homebrew",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+        "line": 6,
+        "passage": "Loredrop",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 693.95,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What is Piuom derived from, and where are the largest reserves kept?",
+        "query_terms": [
+          "derived",
+          "deriveds",
+          "kept",
+          "kepts",
+          "largest",
+          "largests",
+          "piuom",
+          "piuoms",
+          "reserve",
+          "reserves"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "derived",
+            "deriveds",
+            "kept",
+            "kepts",
+            "largest",
+            "largests",
+            "piuom",
+            "piuoms",
+            "reserve",
+            "reserves"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md": [
+            "Items/Wondrous Items/Homebrew/Frost Roses.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Noteable Locations/The Field of Frozen Roses.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Misteltal.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Wittebanes.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/Devlutte Merchants Guild.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Theocracies/The Theocracy of Rachelis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Misteltal.md",
+            "Races/Humanoids/Halfborn/Tieflings.md",
+            "Races/Humanoids/Mammals/Clans/Goblinoids/Goblins.md",
+            "Races/Humanoids/Mammals/Clans/The Dwarven Cities/Dwarves.md",
+            "Races/Humanoids/Mammals/Clans/The Elven Clans/The Five Elven Clans.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Races/Humanoids/Mammals/Humans/Humans.md",
+            "Races/Humanoids/Mammals/Kratins.md",
+            "Races/Humanoids/Reptilians/Dragonborn.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Census' of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/City List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Ingra Harrik.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Vueko Valgok.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/The Blights.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Huntsmans.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Wittebanes.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Saline Huber.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Businesses/The Crowsnest.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/Devlutte Merchants Guild.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Enigma Investigators.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/The Catacombs of Aedrikz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/The Moonbeam Towers.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Grasses/Sable Hemp.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Phantonis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Thorillking Archipelago.md",
+            "Locations/Planes/Astral Plane.md",
+            "Races/Gods/Dead/J\u00f6tnar.md",
+            "Races/Humanoids/Mammals/Kratins.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_piuom_source.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

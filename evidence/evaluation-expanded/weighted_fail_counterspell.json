@@ -1,0 +1,163 @@
+{
+  "case": {
+    "id": "fail_counterspell",
+    "bucket": "expected_failure",
+    "kind": "absent_fact",
+    "question": "How does Counterspell work when cast as a reaction in this rules set?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence; no Counterspell note exists in the vault"
+  },
+  "command": "python main.py \"How does Counterspell work when cast as a reaction in this rules set?\" --corpus sample --map baseline/scratch-eval-weighted-fail_counterspell.json --rebuild",
+  "payload": {
+    "answer": "Retrieved rules excerpts\n\n- Reactions (Rules/Combat/Actions/Reactions.md (filename))\n\nThe strongest passage leaves these terms unresolved: cast, casts, counterspell, counterspells, set, work, works.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "How does Counterspell work when cast as a reaction in this rules set?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "cast",
+        "casts",
+        "counterspell",
+        "counterspells",
+        "reaction",
+        "reactions",
+        "set",
+        "work",
+        "works"
+      ],
+      "seed_limit": 1,
+      "result_limit": null,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": true,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Rules/Combat/Actions/Reactions.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Combat/Actions/Reactions.md",
+            "line": -1,
+            "passage": "Reactions",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "filename"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "return_rules_subject",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Rules/Combat/Actions/Reactions.md"
+    ],
+    "results": [
+      {
+        "file": "Rules/Combat/Actions/Reactions.md",
+        "line": -1,
+        "passage": "Reactions",
+        "overlap": 1,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "filename"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 631.4,
+    "graph_visits": 1,
+    "inspection": {
+      "percepts": {
+        "question": "How does Counterspell work when cast as a reaction in this rules set?",
+        "query_terms": [
+          "cast",
+          "casts",
+          "counterspell",
+          "counterspells",
+          "reaction",
+          "reactions",
+          "set",
+          "work",
+          "works"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "cast",
+            "casts",
+            "counterspell",
+            "counterspells",
+            "reaction",
+            "reactions",
+            "set",
+            "work",
+            "works"
+          ],
+          "seed_limit": 1,
+          "result_limit": null,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": true,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Rules/Combat/Actions/Reactions.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Umbris.md"
+        ],
+        "inspected_files": [
+          "Rules/Combat/Actions/Reactions.md"
+        ],
+        "visit_counts": {
+          "Rules/Combat/Actions/Reactions.md": 1
+        },
+        "graph_neighbors": {
+          "Rules/Combat/Actions/Reactions.md": [
+            "Rules/Conditions/Incapacitated.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_counterspell.json",
+        "visits_incremented_for": [
+          "Rules/Combat/Actions/Reactions.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

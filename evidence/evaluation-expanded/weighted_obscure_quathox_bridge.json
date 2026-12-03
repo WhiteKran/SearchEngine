@@ -1,0 +1,255 @@
+{
+  "case": {
+    "id": "obscure_quathox_bridge",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What must you do to cross Quathox's bridge?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions three correct riddles",
+    "gold_terms": [
+      "riddle",
+      "three"
+    ],
+    "gold_files": [
+      "Unfinished Loredrops/Quathox the Foul Terror.md"
+    ]
+  },
+  "command": "python main.py \"What must you do to cross Quathox's bridge?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_quathox_bridge.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A giant talking goose which guards a decrepit stone bridge across a massive dry moat which leads to the ruins of a long fallen castle of the Eiser. To gain passage across the bridge to the ruins you must correctly answer three of Quathox\u2019s questions correctly, should you answer but one of them wrong they will engage you in a battle which if you survive you will be allows to pass across the bridge. Scattered around the front of the bridge lie all that remains of hundreds of warriors who have attempted to best the goose in combat, but failed in their attacks. (Unfinished Loredrops/Quathox the Foul Terror.md, line 1)\n\nThe strongest passage leaves these terms unresolved: cross.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What must you do to cross Quathox's bridge?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "bridge",
+        "bridges",
+        "cross",
+        "quathox",
+        "quathoxs",
+        "you"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Unfinished Loredrops/Quathox the Foul Terror.md"
+        ],
+        "passages": [
+          {
+            "file": "Unfinished Loredrops/Quathox the Foul Terror.md",
+            "line": 1,
+            "passage": "A giant talking goose which guards a decrepit stone bridge across a massive dry moat which leads to the ruins of a long fallen castle of the [[Eiser]]. To gain passage across the bridge to the ruins you must correctly answer three of [[Quathox the Foul Terror|Quathox]]\u2019s questions correctly, should you answer but one of them wrong they will engage you in a battle which if you survive you will be allows to pass across the bridge. Scattered around the front of the bridge lie all that remains of hundreds of warriors who have attempted to best the goose in combat, but failed in their attacks.",
+            "overlap": 3,
+            "weight_bonus": 0.016666666666666666
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 6,
+        "query_concept_count": 4,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Races/Humanoids/Mammals/Eiser.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Races/Humanoids/Mammals/Eiser.md"
+        ],
+        "passages": [
+          {
+            "file": "Races/Humanoids/Mammals/Eiser.md",
+            "line": -1,
+            "passage": "Eiser",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 6,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+            "line": 1,
+            "passage": "A thick deep red fog that engulfs much the eastern coast lines. Some say that the fog is the edge of the world, and that if you sail into its walls you will fall into a different world, while others claim that it hide an ancient treasure from long before even the age of giants. Many brave, or perhaps foolhardy sailors have sailed into the fog, few have returned, fewer returned with their minds. Those that survived the fog tell of an island with a massive chasm taking up most of its land. They say that when you get close to the island you feel drawn towards it, and compelled to descend into [[The Great Abyss]] that lies with in it. Once you enter its depth the calling from the chasm becomes so intense that it you attempt to turn back and climb your way back out, it feels as though your body is fighting your mind with every step you take, urging you, turn back, descend once more, descend deeper, deeper than before.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 6,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+      "Races/Humanoids/Mammals/Eiser.md",
+      "Unfinished Loredrops/Quathox the Foul Terror.md"
+    ],
+    "results": [
+      {
+        "file": "Unfinished Loredrops/Quathox the Foul Terror.md",
+        "line": 1,
+        "passage": "A giant talking goose which guards a decrepit stone bridge across a massive dry moat which leads to the ruins of a long fallen castle of the [[Eiser]]. To gain passage across the bridge to the ruins you must correctly answer three of [[Quathox the Foul Terror|Quathox]]\u2019s questions correctly, should you answer but one of them wrong they will engage you in a battle which if you survive you will be allows to pass across the bridge. Scattered around the front of the bridge lie all that remains of hundreds of warriors who have attempted to best the goose in combat, but failed in their attacks.",
+        "overlap": 3,
+        "weight_bonus": 0.016666666666666666
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 757.41,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What must you do to cross Quathox's bridge?",
+        "query_terms": [
+          "bridge",
+          "bridges",
+          "cross",
+          "quathox",
+          "quathoxs",
+          "you"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "bridge",
+            "bridges",
+            "cross",
+            "quathox",
+            "quathoxs",
+            "you"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Unfinished Loredrops/Quathox the Foul Terror.md",
+          "Session Logs/12 15 2023.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+          "Races/Humanoids/Mammals/Eiser.md",
+          "Unfinished Loredrops/Quathox the Foul Terror.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md": 1,
+          "Races/Humanoids/Mammals/Eiser.md": 1,
+          "Unfinished Loredrops/Quathox the Foul Terror.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Regions List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Captain/Captains Logbook/Captains Log, Day 1.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Mushrooms/Blutpilz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Notable Locations/The Gates of the Nine Hells.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Notable Locations/The Great Abyss.md",
+            "Races/Elementals/Taergas.md",
+            "Races/Humanoids/Mammals/Eiser.md"
+          ],
+          "Races/Humanoids/Mammals/Eiser.md": [
+            "Items/Wondrous Items/Homebrew/The Cradle of The Slumbering Titan.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Belvenia.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+            "Materials/Heffemerron.md",
+            "Races/Gods/Dead/J\u00f6tnar.md",
+            "Races/Gods/Gods.md",
+            "Races/Humanoids/Mammals/Clans/Goblinoids/Goblins.md",
+            "Races/Humanoids/Mammals/Humans/Clans/Gushant.md",
+            "Unfinished Loredrops/Quathox the Foul Terror.md"
+          ],
+          "Unfinished Loredrops/Quathox the Foul Terror.md": [
+            "Races/Humanoids/Mammals/Eiser.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_quathox_bridge.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+          "Races/Humanoids/Mammals/Eiser.md",
+          "Unfinished Loredrops/Quathox the Foul Terror.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "case": {
+    "id": "obscure_medallion_fallen_moon",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "Where did Schmebulock get the Medallion of the Fallen Moon?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage or note ties the medallion to Henry Phillip Phriends",
+    "gold_terms": [
+      "henry",
+      "phriends"
+    ],
+    "gold_files": [
+      "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md"
+    ],
+    "notes": "Single-line stub with wikilink chain."
+  },
+  "command": "python main.py \"Where did Schmebulock get the Medallion of the Fallen Moon?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_medallion_fallen_moon.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- The Medallion of the Fallen Moon (Items/Lycanthrope Items/The Medallion of the Fallen Moon.md (filename))\n- Schmebulock (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md (filename))\n- Schmebulock age 2000+??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 6)\n- Is Schmebulock really a Gnome? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 7)\n- Schmebulock true age??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 8)\n\nThe strongest passage leaves these terms unresolved: get, schmebulock, schmebulocks.",
+    "answer_mode": "compiled",
+    "question": "Where did Schmebulock get the Medallion of the Fallen Moon?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "fallen",
+        "fallens",
+        "get",
+        "medallion",
+        "medallions",
+        "moon",
+        "moons",
+        "schmebulock",
+        "schmebulocks"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+            "line": -1,
+            "passage": "The Medallion of the Fallen Moon",
+            "overlap": 3,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+            "line": 1,
+            "passage": "Taken from [[Henry Phillip Phriends]] by [[Schmebulock]]",
+            "overlap": 1,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": -1,
+            "passage": "Schmebulock",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 6,
+            "passage": "[[Schmebulock]] age 2000+???",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 7,
+            "passage": "Is [[Schmebulock]] really a [[gnomes|Gnome]]?",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 8,
+            "passage": "[[Schmebulock]] true age???",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 11,
+            "passage": "Gruncle ford found my father and began experimenting on him causing him to draw more weirdness from bill cypher transforming an innocent gnome into a near god like snail capable chaos and when ford opens the interdimensional portal the council senses [[Gary]] as a threat to all mortals and exiles him to the astral plain with each attempt at escape he is punished with the loss of a memory becoming less himself years later small gnome appears out of nowhere during his punishment trial the two seem two know one another yet can\u2019t place each other [[Schmebulock]] senior now named [[Gary]] looks down at the gnome in confusion at what he is unknowing of his past life as a father.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 13,
+            "passage": "Mean while [[Schmebulock]], a child born before Gary's incarceration escaped the dying earth though the same interdimensional portal that Gary was sucked through. However, not having the same amount of power as his father he was not captured and imprisoned. He ended up being spat out on a war torn continent full of giant, and has been living on Falyimoar for thousands of years. He had no contact with his father until he stumbled upon a magical rock that transported him to the astral plane, where Gary was being tried for escaping his containment once again. Where he is unknowingly reunited with his father his memories stolen away by the council and his form changed drastically from his original.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 1,
+            "passage": "**Onyx Angel Astor**, **Rune**. **Lucia**, **Amelia Blight** and **Vander Shrier**",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 2,
+            "passage": "A small [[gnomes|Gnome]] barbarian",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 3,
+            "passage": "Is a bottom",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 4,
+            "passage": "Has performance issues",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 5,
+            "passage": "Only has half his wee wee wee",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 9,
+            "passage": "[[Gary]] possible father???",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Session Logs/12 15 2023.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Session Logs/12 15 2023.md"
+        ],
+        "passages": [
+          {
+            "file": "Session Logs/12 15 2023.md",
+            "line": 3,
+            "passage": "The session begins with [[Henry Phillip Phriends|Henry]] yelling; \"INTRUDERS! THE FIRE IS OUT! GET THE FLESH!\". [[Schmebulock]] got returned to the material plane after the events of [[The Court of Eternal Judgment|Schmebulock's Trial in the Court of Eternal Judgment]], and followed a trail of blood through the forest and to the fortress. Where he found the fight beginning on the bridge leading out of the fortress and Rune stuck under a corpse in the form of a lizard. Then one of the men from the fortress dragged out a corpse from the cellar, throwing it out into the open, drawing the attention of the fog away from [[Vander Shrier|Vander]]. [[Onyx Angel Astor|Angel]] had a [[Panic Attack]] midair and ended up casting [[Levitate]] on themselves, then they flew over the canopy of trees towards [[Vander Shrier|Vander]] and yelled at him, amplifying their voice with a spell to getting his attention. At which point the remaining men front the fortress all rushed over the secondary bridge out of the fortress, resulting in the bridge breaking and two of the men falling into the moat of blood, becoming a wererat and were tiger respectively. At this point [[Henry Phillip Phriends|Henry]] ran out of the fortress, jumping off a tower and rolling onto the ground. He then ran up to the body laying on the ground and help it up to the sky as an offering to the mist.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+      "Session Logs/12 15 2023.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+        "line": -1,
+        "passage": "The Medallion of the Fallen Moon",
+        "overlap": 3,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": -1,
+        "passage": "Schmebulock",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 6,
+        "passage": "[[Schmebulock]] age 2000+???",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 7,
+        "passage": "Is [[Schmebulock]] really a [[gnomes|Gnome]]?",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 8,
+        "passage": "[[Schmebulock]] true age???",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 725.57,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Where did Schmebulock get the Medallion of the Fallen Moon?",
+        "query_terms": [
+          "fallen",
+          "fallens",
+          "get",
+          "medallion",
+          "medallions",
+          "moon",
+          "moons",
+          "schmebulock",
+          "schmebulocks"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "fallen",
+            "fallens",
+            "get",
+            "medallion",
+            "medallions",
+            "moon",
+            "moons",
+            "schmebulock",
+            "schmebulocks"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Kaguya and Virgil.md",
+          "Session Logs/12 15 2023.md",
+          "Session Logs/12 29 2023.md",
+          "Session Logs/4 4 2024.md",
+          "Session Logs/9 30 2023.md"
+        ],
+        "inspected_files": [
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+          "Session Logs/12 15 2023.md"
+        ],
+        "visit_counts": {
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md": 1,
+          "Session Logs/12 15 2023.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Henry Phillip Phriends.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md": [
+            "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Inter-planar Beings/Gary.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Mommy Likey.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/12 15 2023.md",
+            "Session Logs/12 29 2023.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/9 30 2023.md",
+            "Session Logs/Schmebulock's Trial.md"
+          ],
+          "Session Logs/12 15 2023.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Henry Phillip Phriends.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Notable Locations/The Court of Eternal Judgment.md",
+            "Magic/Spells/2nd Level/Levitate.md",
+            "Magic/Spells/2nd Level/Misty Step.md",
+            "Magic/Spells/Cantrips/Eldritch Blast.md",
+            "Rules/Features/Panic Attack.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_medallion_fallen_moon.json",
+        "visits_incremented_for": [
+          "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+          "Session Logs/12 15 2023.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "case": {
+    "id": "obscure_tower_unobserved",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage says the tower disappears when unobserved",
+    "gold_terms": [
+      "disappear",
+      "unobserv"
+    ],
+    "gold_files": [
+      "Misc Lore/Messages from Beyond.md"
+    ],
+    "notes": "Mid-paragraph cosmology detail."
+  },
+  "command": "python main.py \"What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_tower_unobserved.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "ancient",
+        "ancients",
+        "inter",
+        "inters",
+        "it",
+        "luminescent",
+        "luminescents",
+        "message",
+        "messages",
+        "nobody",
+        "nobodys",
+        "planar",
+        "planars",
+        "tower",
+        "towers",
+        "watching",
+        "watchings"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [],
+        "passages": [],
+        "best_overlap": 0,
+        "query_term_count": 17,
+        "query_concept_count": 9,
+        "absent_concepts": [
+          "nobody"
+        ],
+        "decision": "return_absent_query_concepts",
+        "next_files": [],
+        "available_actions": [
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 525.76,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?",
+        "query_terms": [
+          "ancient",
+          "ancients",
+          "inter",
+          "inters",
+          "it",
+          "luminescent",
+          "luminescents",
+          "message",
+          "messages",
+          "nobody",
+          "nobodys",
+          "planar",
+          "planars",
+          "tower",
+          "towers",
+          "watching",
+          "watchings"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "ancient",
+            "ancients",
+            "inter",
+            "inters",
+            "it",
+            "luminescent",
+            "luminescents",
+            "message",
+            "messages",
+            "nobody",
+            "nobodys",
+            "planar",
+            "planars",
+            "tower",
+            "towers",
+            "watching",
+            "watchings"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_tower_unobserved.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

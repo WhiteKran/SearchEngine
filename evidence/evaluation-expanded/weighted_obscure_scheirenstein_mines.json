@@ -1,0 +1,324 @@
+{
+  "case": {
+    "id": "obscure_scheirenstein_mines",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "Why is quicklime mining in Scheirenstein so deadly?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions mining a dragon nest",
+    "gold_terms": [
+      "dragon",
+      "nest"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+    ]
+  },
+  "command": "python main.py \"Why is quicklime mining in Scheirenstein so deadly?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_scheirenstein_mines.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- The mining of limestone and quicklime in this area has lead to countless deaths, and the disruption of wild animal populations. This is because Scheirenstein mines their quicklime from the nest of an ancient red dragon when it is away, countless times however the dragon has returned and wiped out entire mining parties. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 2)\n- A small mining town that mainly exports limestones and quicklime to the capital. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 1)\n- Scheirenstein (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md (filename))\n- Town (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 4)\n- CentralBurgdalin (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 5)\n\nThe strongest passage leaves these terms unresolved: deadly, deadlys.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "Why is quicklime mining in Scheirenstein so deadly?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "deadly",
+        "deadlys",
+        "mining",
+        "minings",
+        "quicklime",
+        "quicklimes",
+        "scheirenstein",
+        "scheirensteins"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "line": 2,
+            "passage": "The mining of limestone and quicklime in this area has lead to countless deaths, and the disruption of wild animal populations. This is because [[Scheirenstein]] mines their quicklime from the nest of an ancient red dragon when it is away, countless times however the dragon has returned and wiped out entire mining parties.",
+            "overlap": 3,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "line": 1,
+            "passage": "A small mining town that mainly exports limestones and quicklime to the capital.",
+            "overlap": 2,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "line": -1,
+            "passage": "Scheirenstein",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "line": 4,
+            "passage": "Town",
+            "overlap": 0,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "line": 5,
+            "passage": "CentralBurgdalin",
+            "overlap": 0,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+            "line": 4,
+            "passage": "After witnessing the beheading of his closest friend and squire on counts of sorcery and treason against the state by direct order of his father. [[Egret Delair Falym||Egret]] fled the kingdom and abandoned his title as the crown prince. Following the roads leading away from the capital [[Egret Delair Falym||Egret]], half starved and soon to collapse of dehydration found refuge in a small town in the south-western woods of [[Falyimoar]]. [[Scheirenstein]], a small mining town, unknown to the prince.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+            "line": 5,
+            "passage": "[[Scheirenstein]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+        "line": 2,
+        "passage": "The mining of limestone and quicklime in this area has lead to countless deaths, and the disruption of wild animal populations. This is because [[Scheirenstein]] mines their quicklime from the nest of an ancient red dragon when it is away, countless times however the dragon has returned and wiped out entire mining parties.",
+        "overlap": 3,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+        "line": 1,
+        "passage": "A small mining town that mainly exports limestones and quicklime to the capital.",
+        "overlap": 2,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+        "line": -1,
+        "passage": "Scheirenstein",
+        "overlap": 1,
+        "weight_bonus": 0.05,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+        "line": 4,
+        "passage": "Town",
+        "overlap": 0,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+        "line": 5,
+        "passage": "CentralBurgdalin",
+        "overlap": 0,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 716.6,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Why is quicklime mining in Scheirenstein so deadly?",
+        "query_terms": [
+          "deadly",
+          "deadlys",
+          "mining",
+          "minings",
+          "quicklime",
+          "quicklimes",
+          "scheirenstein",
+          "scheirensteins"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "deadly",
+            "deadlys",
+            "mining",
+            "minings",
+            "quicklime",
+            "quicklimes",
+            "scheirenstein",
+            "scheirensteins"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Belvenia.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Neuscheirenstein.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Merire.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Strirhover.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Sadrust/Bell.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Sadrust/Tumlburry.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Lycanthrope Items List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Charlie/King Charles Delair Terre, First King of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Princes/Egret Delair Falym.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Virgil Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vivian Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Heron.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Neuscheirenstein.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_scheirenstein_mines.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Towns List.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

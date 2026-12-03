@@ -1,0 +1,107 @@
+{
+  "case": {
+    "id": "fail_dragon_coronation",
+    "bucket": "expected_failure",
+    "kind": "absent_fact",
+    "question": "Where is the dragon coronation?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence because the vault has no coronation fact",
+    "baseline_case_id": "unsuccessful_dragon_coronation"
+  },
+  "command": "python main.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-eval-weighted-fail_dragon_coronation.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "Where is the dragon coronation?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "coronation",
+        "coronations",
+        "dragon",
+        "dragons"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [],
+        "passages": [],
+        "best_overlap": 0,
+        "query_term_count": 4,
+        "query_concept_count": 2,
+        "absent_concepts": [
+          "coronation"
+        ],
+        "decision": "return_absent_query_concepts",
+        "next_files": [],
+        "available_actions": [
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 613.24,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "Where is the dragon coronation?",
+        "query_terms": [
+          "coronation",
+          "coronations",
+          "dragon",
+          "dragons"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "coronation",
+            "coronations",
+            "dragon",
+            "dragons"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_dragon_coronation.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

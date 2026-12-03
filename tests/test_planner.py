@@ -6,6 +6,7 @@ from pathlib import Path
 
 from lore.explorer import Explorer
 from lore.planner import Planner
+from lore.terms import terms
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures" / "corpus"
@@ -48,6 +49,51 @@ class PlannerTests(unittest.TestCase):
         self.assertFalse(plan["identity_lookup"])
         self.assertEqual(plan["round_limit"], 3)
         self.assertEqual(plan["result_limit"], 5)
+
+    def test_how_many_capacity_is_not_catalog(self):
+        plan = Planner().plan(
+            "How many magic items can a creature attune to at the same time?"
+        )
+        self.assertFalse(plan["catalog_lookup"])
+        self.assertFalse(plan["count_lookup"])
+        self.assertIn("attune", plan["terms"])
+
+    def test_how_many_category_still_catalog(self):
+        plan = Planner().plan("How many planes are there?")
+        self.assertTrue(plan["count_lookup"])
+        self.assertTrue(plan["catalog_lookup"])
+
+    def test_rules_subject_overrides_catalog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "corpus"
+            rules = root / "Rules"
+            rules.mkdir(parents=True)
+            (rules / "Attunement.md").write_text(
+                "A creature can be attuned to no more than three magic items at a time.\n",
+                encoding="utf-8",
+            )
+            (root / "Time").mkdir()
+            (root / "Time" / "Timeline.md").write_text("A timeline of events.\n", encoding="utf-8")
+            map_path = Path(tmp) / "map.json"
+            explorer = Explorer(root, map_path, rebuild=True)
+            # Force the old failure mode: catalog plan, but Rules/Attunement is the subject.
+            # Use plan() so capacity gating + normalization apply, then force the
+            # old catalog short-circuit path to prove the Rules override.
+            plan = Planner().plan(
+                "How many magic items can a creature attune to at the same time?"
+            )
+            plan = {
+                **plan,
+                "catalog_lookup": True,
+                "count_lookup": True,
+                "rules_lookup": False,
+            }
+            result = Planner().run(plan, explorer, weighted=False)
+            self.assertNotEqual(result["rounds"][0]["decision"], "return_catalog")
+            files = {row["file"] for row in result["results"]}
+            self.assertTrue(any(path.endswith("Rules/Attunement.md") for path in files))
+            blob = " ".join(row["passage"].lower() for row in result["results"])
+            self.assertTrue("three" in blob or "attun" in blob)
 
     def test_absent_query_concepts_short_circuits(self):
         with tempfile.TemporaryDirectory() as tmp:

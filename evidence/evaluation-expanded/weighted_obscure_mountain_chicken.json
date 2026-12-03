@@ -1,0 +1,480 @@
+{
+  "case": {
+    "id": "obscure_mountain_chicken",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What is a mountain chicken and what DC is its paralytic saliva?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions frog/rooster traits and DC 17",
+    "gold_terms": [
+      "dc 17",
+      "frog"
+    ],
+    "gold_files": [
+      "Unfinished Loredrops/Mountain Chicken.md"
+    ]
+  },
+  "command": "python main.py \"What is a mountain chicken and what DC is its paralytic saliva?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mountain_chicken.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- saliva is paralytic DC 17 (Unfinished Loredrops/Mountain Chicken.md, line 10)\n- Mountain Chicken (Unfinished Loredrops/Mountain Chicken.md (filename))\n- that lives in the mountains (Unfinished Loredrops/Mountain Chicken.md, line 3)\n- tastes like chicken (Unfinished Loredrops/Mountain Chicken.md, line 4)\n- lures in chickens predators to prey upon (Unfinished Loredrops/Mountain Chicken.md, line 6)",
+    "answer_mode": "compiled",
+    "question": "What is a mountain chicken and what DC is its paralytic saliva?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "chicken",
+        "chickens",
+        "dc",
+        "mountain",
+        "mountains",
+        "paralytic",
+        "paralytics",
+        "saliva",
+        "salivas"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Unfinished Loredrops/Mountain Chicken.md"
+        ],
+        "passages": [
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 10,
+            "passage": "saliva is paralytic DC 17",
+            "overlap": 3,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": -1,
+            "passage": "Mountain Chicken",
+            "overlap": 2,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 3,
+            "passage": "that lives in the mountains",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 4,
+            "passage": "tastes like chicken",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 6,
+            "passage": "lures in chickens predators to prey upon",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 8,
+            "passage": "dissolves them in saliva",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 1,
+            "passage": "its a frog",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 2,
+            "passage": "a giant frog",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 5,
+            "passage": "its croaks sound like a rooster",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 7,
+            "passage": "swallows medium creatures whole",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 9,
+            "passage": "spits out bones",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 11,
+            "passage": "can jump 45ft",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 12,
+            "passage": "walking is 15ft",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 13,
+            "passage": "running is 25ft",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 14,
+            "passage": "large creature",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 15,
+            "passage": "inhabits [[Magical Exclusion Zone]] boundary",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 16,
+            "passage": "will eat people, but prefers not to, they have weapons",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 17,
+            "passage": "is hunter and scavenger + cannibalistic",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 18,
+            "passage": "can stick to slick and flat surfaces easily",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 20,
+            "passage": "Day 302",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 22,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 23,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 24,
+            "passage": "Fauna",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Unfinished Loredrops/Mountain Chicken.md",
+            "line": 25,
+            "passage": "Amphibian",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+            "line": 1,
+            "passage": "During the [[War of the Stars]] an immensely powerful weapon of mass destruction was deployed by a unknown being, a weapon powerful enough to murder a gods true form. This weapon was used against [[J\u00f6tnar]] in his celestial plane while he puppeteered a mortal form on [[Phaedra]] as a means to sever the connection between his true form and his mortal body.  The [[Magical Exclusion Zone]] is an area in the [[Eisige Mountain Range]] just north of [[Burgdalin|The Central Plains]] where there is a constant anti-magic field in affect, any spells, magical abilities, enchanted or curse items will loose their affects while within the confines of this region, making it a common safe haven for [[Lycanthropy|lycanthropes]] and other cursed individuals seeking asylum. Life in this place is much harsher than the rest of [[Falyimoar]], but because of its natural barriers, it has also become one of the safes places in the world for the cursed and those trying to hide from prying eyes.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md",
+            "line": -1,
+            "passage": "Eisige Mountain Range",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 9,
+        "query_concept_count": 5,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+      "Unfinished Loredrops/Mountain Chicken.md"
+    ],
+    "results": [
+      {
+        "file": "Unfinished Loredrops/Mountain Chicken.md",
+        "line": 10,
+        "passage": "saliva is paralytic DC 17",
+        "overlap": 3,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Unfinished Loredrops/Mountain Chicken.md",
+        "line": -1,
+        "passage": "Mountain Chicken",
+        "overlap": 2,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Unfinished Loredrops/Mountain Chicken.md",
+        "line": 3,
+        "passage": "that lives in the mountains",
+        "overlap": 1,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Unfinished Loredrops/Mountain Chicken.md",
+        "line": 4,
+        "passage": "tastes like chicken",
+        "overlap": 1,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Unfinished Loredrops/Mountain Chicken.md",
+        "line": 6,
+        "passage": "lures in chickens predators to prey upon",
+        "overlap": 1,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 765.49,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What is a mountain chicken and what DC is its paralytic saliva?",
+        "query_terms": [
+          "chicken",
+          "chickens",
+          "dc",
+          "mountain",
+          "mountains",
+          "paralytic",
+          "paralytics",
+          "saliva",
+          "salivas"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "chicken",
+            "chickens",
+            "dc",
+            "mountain",
+            "mountains",
+            "paralytic",
+            "paralytics",
+            "saliva",
+            "salivas"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Unfinished Loredrops/Mountain Chicken.md",
+          "Session Logs/1 2 2024.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+          "Unfinished Loredrops/Mountain Chicken.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md": 1,
+          "Unfinished Loredrops/Mountain Chicken.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md": [
+            "Items/Weapons/Magical/The Blade of Hektaros.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Grains/Iscebore.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Noteable Locations/Gletscher.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Fractal Caverns.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+            "Races/Humanoids/Mammals/Clans/The Dwarven Cities/The Dwarves of the Fractal Caverns.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Census' of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Faudain.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Deesh.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Ecology of the Magical Exclusion Zone.md",
+            "Races/Gods/Dead/J\u00f6tnar.md",
+            "Unfinished Loredrops/Mountain Chicken.md"
+          ],
+          "Unfinished Loredrops/Mountain Chicken.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_mountain_chicken.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Eisige Mountain Range.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+          "Unfinished Loredrops/Mountain Chicken.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

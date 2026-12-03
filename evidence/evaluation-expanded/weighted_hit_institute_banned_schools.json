@@ -1,0 +1,347 @@
+{
+  "case": {
+    "id": "hit_institute_banned_schools",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "Which schools of magic are banned at The Grand Institute for Mystical Arts?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and passage mentions necromancy, chronurgy, or graviturgy bans",
+    "gold_terms": [
+      "necromancy",
+      "chronurgy",
+      "graviturgy"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
+    ]
+  },
+  "command": "python main.py \"Which schools of magic are banned at The Grand Institute for Mystical Arts?\" --corpus sample --map baseline/scratch-eval-weighted-hit_institute_banned_schools.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- The Grand Institute for Mystical Arts (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md (filename))\n- This is an institute run and owned by the Empire of Burgdalin. Housing itself in the central districts of Eagris, this institute is a school where nobles and those with particularly high aptitudes for magic gather to study the arcane arts. This institution however only offers instruction in the following schools: Abjuration, Conjuration, Divination, Enchantment, and Transmutation, while outright banning the study of Necromancy, Chronurgy(time magic), and Graviturgy (gravity magic), and disallowing the practice or study of Illusion magic on institute grounds, but not banning students from learning it elsewhere. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 1)\n- Day 51 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 3)\n- Loredrop (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 5)\n- Guild (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 6)\n\nThe strongest passage leaves these terms unresolved: banned, banneds, magic, magics, school, schools.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "Which schools of magic are banned at The Grand Institute for Mystical Arts?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "art",
+        "arts",
+        "banned",
+        "banneds",
+        "grand",
+        "grands",
+        "institute",
+        "institutes",
+        "magic",
+        "magics",
+        "mystical",
+        "mysticals",
+        "school",
+        "schools"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "line": -1,
+            "passage": "The Grand Institute for Mystical Arts",
+            "overlap": 4,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "line": 1,
+            "passage": "This is an institute run and owned by the [[Burgdalin|Empire of Burgdalin]]. Housing itself in the central districts of [[Eagris]], this institute is a school where nobles and those with particularly high aptitudes for magic gather to study the arcane arts. This institution however only offers instruction in the following schools: Abjuration, Conjuration, Divination, Enchantment, and Transmutation, while outright banning the study of Necromancy, Chronurgy(time magic), and Graviturgy (gravity magic), and disallowing the practice or study of Illusion magic on institute grounds, but not banning students from learning it elsewhere.",
+            "overlap": 4,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "line": 3,
+            "passage": "Day 51",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "line": 5,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "line": 6,
+            "passage": "Guild",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+            "line": 6,
+            "passage": "Any person who is caught casting magic within [[Burgdalin]] without a license will be subject to investigation by [[The Grand Institute for Mystical Arts]]. If found guilty the accused will be be subject to various punishments depending upon the severity of their infringement. These punishments include but are not limited to lynching, execution, amputation of the hands or other appendages, removal of ones tongue or eyes, imprisonment, and mandatory enrollment to [[The Grand Institute for Mystical Arts]] or service in the Military. In addition to the punishment the accused will be required to pay a fine.",
+            "overlap": 5,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+            "line": 1,
+            "passage": "A group of magical craftsmen that collaborate and research the nature of magic, and its applications. This organization spans much of the [[Burgdalin|Empire]] and its sworn states, though it's membership is located most heavily in the eastern regions of the [[Burgdalin|Empire]]. Members of [[The Artifaction Society]] typically went to [[The Grand Institute for Mystical Arts]] before joining, but anyone with sufficient magical ability and the proper certification may join. [[Burgdalin]] invests quite heavily into promising members of [[The Artifaction Society]] because of their invaluable skills which can massively strengthen their military might. Members of [[The Artifaction Society]] typically do not have to present their work to the organization, and are free to do their work for whoever they please, which has resulted in a great number of nobles employing members of [[The Artifaction Society]] to create magical armor, weapons and items for them such as potions or a stove that will light itself upon command.",
+            "overlap": 5,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 14,
+        "query_concept_count": 7,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+        "line": -1,
+        "passage": "The Grand Institute for Mystical Arts",
+        "overlap": 4,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+        "line": 1,
+        "passage": "This is an institute run and owned by the [[Burgdalin|Empire of Burgdalin]]. Housing itself in the central districts of [[Eagris]], this institute is a school where nobles and those with particularly high aptitudes for magic gather to study the arcane arts. This institution however only offers instruction in the following schools: Abjuration, Conjuration, Divination, Enchantment, and Transmutation, while outright banning the study of Necromancy, Chronurgy(time magic), and Graviturgy (gravity magic), and disallowing the practice or study of Illusion magic on institute grounds, but not banning students from learning it elsewhere.",
+        "overlap": 4,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+        "line": 3,
+        "passage": "Day 51",
+        "overlap": 0,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+        "line": 5,
+        "passage": "Loredrop",
+        "overlap": 0,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+        "line": 6,
+        "passage": "Guild",
+        "overlap": 0,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 754.87,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "Which schools of magic are banned at The Grand Institute for Mystical Arts?",
+        "query_terms": [
+          "art",
+          "arts",
+          "banned",
+          "banneds",
+          "grand",
+          "grands",
+          "institute",
+          "institutes",
+          "magic",
+          "magics",
+          "mystical",
+          "mysticals",
+          "school",
+          "schools"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "art",
+            "arts",
+            "banned",
+            "banneds",
+            "grand",
+            "grands",
+            "institute",
+            "institutes",
+            "magic",
+            "magics",
+            "mystical",
+            "mysticals",
+            "school",
+            "schools"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+          "Items/Wondrous Items/Homebrew/Equipment/The Witching Hat.md",
+          "Magic/Schools/Conjuration.md",
+          "Magic/Schools/Divination.md",
+          "Magic/Schools/Transmutation.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/J\u00f6tniris.md",
+          "Magic/Spells/1st Level/Detect Magic.md",
+          "Misc Lore/Archmage.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Adventure's Guild.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Burgian Calendar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Misc Lore/Archmage.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Races/Constructs/Agricultural Golems.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Eagris/Eagris.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_institute_banned_schools.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

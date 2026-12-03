@@ -1,0 +1,154 @@
+{
+  "case": {
+    "id": "hit_heffemerron",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "What is Heffemerron made from?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "cites Materials/Heffemerron.md or mentions bone marrow from Eiser",
+    "gold_terms": [
+      "bone marrow",
+      "marrow"
+    ],
+    "gold_files": [
+      "Materials/Heffemerron.md"
+    ]
+  },
+  "command": "python main.py \"What is Heffemerron made from?\" --corpus sample --map baseline/scratch-eval-weighted-hit_heffemerron.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- An ornate mace engraved with ancient magic that is wielded by the head of The Titan's Mind as a ceremonial weapon. The Mind Breaker grants its wielder the ability to see into the thoughts of another person, however to do so they must first crack open the victim's skull. When someone's head is bashed in the wielder of The Mind Breaker can see that person's thoughts from the last day play out in front of them over the span of a few minutes. Its believed that the leader of The Titan's Mind uses this weapon to peer into the Titan's scattered thoughts, and find clues to their resurrection. The mace itself was crafted from shards of the Titan's skull to form the head, and Heffemerron made from the Titan's bone marrow to form the shaft. (Items/Divine Relics/The Mind Breaker.md, line 1)",
+    "answer_mode": "compiled",
+    "question": "What is Heffemerron made from?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "heffemerron",
+        "heffemerrons",
+        "made",
+        "mades"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Divine Relics/The Mind Breaker.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Divine Relics/The Mind Breaker.md",
+            "line": 1,
+            "passage": "An ornate mace engraved with ancient magic that is wielded by the head of [[The Titan's Mind]] as a ceremonial weapon. [[The Mind Breaker]] grants its wielder the ability to see into the thoughts of another person, however to do so they must first crack open the victim's skull. When someone's head is bashed in the wielder of [[The Mind Breaker]] can see that person's thoughts from the last day play out in front of them over the span of a few minutes. Its believed that the leader of [[The Titan's Mind]] uses this weapon to peer into the [[J\u00f6tnar|Titan's]] scattered thoughts, and find clues to their resurrection. The mace itself was crafted from shards of the [[J\u00f6tnar|Titan's]] skull to form the head, and [[Heffemerron]] made from the [[J\u00f6tnar|Titan's]] bone marrow to form the shaft.",
+            "overlap": 2,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 4,
+        "query_concept_count": 2,
+        "decision": "return_full_term_match",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Divine Relics/The Mind Breaker.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Divine Relics/The Mind Breaker.md",
+        "line": 1,
+        "passage": "An ornate mace engraved with ancient magic that is wielded by the head of [[The Titan's Mind]] as a ceremonial weapon. [[The Mind Breaker]] grants its wielder the ability to see into the thoughts of another person, however to do so they must first crack open the victim's skull. When someone's head is bashed in the wielder of [[The Mind Breaker]] can see that person's thoughts from the last day play out in front of them over the span of a few minutes. Its believed that the leader of [[The Titan's Mind]] uses this weapon to peer into the [[J\u00f6tnar|Titan's]] scattered thoughts, and find clues to their resurrection. The mace itself was crafted from shards of the [[J\u00f6tnar|Titan's]] skull to form the head, and [[Heffemerron]] made from the [[J\u00f6tnar|Titan's]] bone marrow to form the shaft.",
+        "overlap": 2,
+        "weight_bonus": 0.05
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 564.85,
+    "graph_visits": 1,
+    "inspection": {
+      "percepts": {
+        "question": "What is Heffemerron made from?",
+        "query_terms": [
+          "heffemerron",
+          "heffemerrons",
+          "made",
+          "mades"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "heffemerron",
+            "heffemerrons",
+            "made",
+            "mades"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Divine Relics/The Mind Breaker.md"
+        ],
+        "inspected_files": [
+          "Items/Divine Relics/The Mind Breaker.md"
+        ],
+        "visit_counts": {
+          "Items/Divine Relics/The Mind Breaker.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Divine Relics/The Mind Breaker.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Mind.md",
+            "Materials/Heffemerron.md",
+            "Races/Gods/Dead/J\u00f6tnar.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_heffemerron.json",
+        "visits_incremented_for": [
+          "Items/Divine Relics/The Mind Breaker.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

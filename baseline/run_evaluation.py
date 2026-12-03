@@ -1,12 +1,17 @@
-"""Run the HW-12 evaluation set on the revised agent.
+"""Run the evaluation set on the revised agent.
 
 Preserves evidence/vertical-slice/ as the frozen U0-HW-11 baseline.
-Writes comparable revised results under evidence/evaluation/.
+Writes comparable revised results under evidence/evaluation/ (or --out).
 Does not call Ollama.
+
+Examples:
+  python baseline/run_evaluation.py
+  python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.json --out evidence/evaluation-expanded
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import statistics
 from datetime import datetime, timezone
@@ -18,13 +23,13 @@ sys.path.insert(0, str(ROOT))
 
 from lore.agent import run_agent  # noqa: E402
 
-CASES_PATH = ROOT / "baseline" / "evaluation_cases.json"
+DEFAULT_CASES_PATH = ROOT / "baseline" / "evaluation_cases.json"
 BASELINE_SUMMARY = ROOT / "evidence" / "vertical-slice" / "baseline-summary.json"
-OUT_DIR = ROOT / "evidence" / "evaluation"
+DEFAULT_OUT_DIR = ROOT / "evidence" / "evaluation"
 
 
-def load_cases() -> list[dict]:
-    return json.loads(CASES_PATH.read_text(encoding="utf-8"))
+def load_cases(path: Path) -> list[dict]:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def text_blob(payload: dict) -> str:
@@ -36,6 +41,23 @@ def files_blob(payload: dict) -> str:
 
 
 def condition_met(case: dict, payload: dict) -> bool:
+    # Obscure probes: score by gold hit only; may or may not succeed.
+    if case.get("bucket") == "obscure_probe" or case.get("kind") == "obscure_probe":
+        hit = gold_hit(case, payload)
+        return bool(hit)
+
+    # Expected hits: retrieving the gold file/terms is enough even if status
+    # is partial_support (incomplete concept coverage on an otherwise correct note).
+    if case.get("bucket") == "expected_hit":
+        hit = gold_hit(case, payload)
+        return bool(hit) and payload["status"] in {"found", "partial_support"}
+
+    # False-claim traps: succeed when forbidden phrases are not affirmed.
+    if case.get("kind") == "false_claim":
+        forbidden = case.get("forbidden_terms") or []
+        blob = text_blob(payload)
+        return not any(term.lower() in blob for term in forbidden)
+
     if case.get("expect_success") is False:
         # Explicit difficult case: success means gold terms appear (usually unmet).
         terms = case.get("gold_terms") or []
@@ -64,13 +86,26 @@ def condition_met(case: dict, payload: dict) -> bool:
 
 def gold_hit(case: dict, payload: dict) -> bool | None:
     """Solution-quality hit for cases that return passages; None if N/A."""
-    if case["expected_status"] in {"no_evidence", "unsupported"}:
+    if case.get("kind") == "false_claim":
         return None
-    if case.get("gold_files"):
-        return any(path in files_blob(payload) for path in case["gold_files"])
-    if case.get("gold_terms"):
-        blob = text_blob(payload)
-        return any(term.lower() in blob for term in case["gold_terms"])
+    if (
+        case.get("expected_status") in {"no_evidence", "unsupported"}
+        and case.get("bucket") != "obscure_probe"
+        and case.get("expect_success") is not False
+    ):
+        return None
+    if not payload.get("results"):
+        if case.get("bucket") == "obscure_probe" or case.get("kind") == "obscure_probe":
+            return False
+        return None
+    gold_files = case.get("gold_files") or []
+    gold_terms = case.get("gold_terms") or []
+    file_hit = any(path in files_blob(payload) for path in gold_files) if gold_files else False
+    term_hit = (
+        any(term.lower() in text_blob(payload) for term in gold_terms) if gold_terms else False
+    )
+    if gold_files or gold_terms:
+        return file_hit or term_hit
     return None
 
 
@@ -97,11 +132,12 @@ def run_case(case: dict, weighted: bool) -> tuple[dict, dict]:
     hit = gold_hit(case, payload)
     row = {
         "case_id": case["id"],
+        "bucket": case.get("bucket"),
         "kind": case["kind"],
         "question": case["question"],
         "command": command,
         "weighted": weighted,
-        "expected_status": case["expected_status"],
+        "expected_status": case.get("expected_status"),
         "observed_status": payload["status"],
         "success_condition": case["success_condition"],
         "success_condition_met": met,
@@ -117,10 +153,10 @@ def run_case(case: dict, weighted: bool) -> tuple[dict, dict]:
     return row, payload
 
 
-def retain_case(case: dict, command: str, payload: dict, weighted: bool) -> None:
+def retain_case(case: dict, command: str, payload: dict, weighted: bool, out_dir: Path) -> None:
     tag = "weighted" if weighted else "unweighted"
     case_record = {**case}
-    raw_path = OUT_DIR / f"{tag}_{case['id']}.json"
+    raw_path = out_dir / f"{tag}_{case['id']}.json"
     raw_path.write_text(
         json.dumps({"case": case_record, "command": command, "payload": payload}, indent=2)
         + "\n",
@@ -137,7 +173,7 @@ def retain_case(case: dict, command: str, payload: dict, weighted: bool) -> None
                 for name in payload["inspected"]
             },
         }
-        (OUT_DIR / f"{tag}_{case['id']}-visits.json").write_text(
+        (out_dir / f"{tag}_{case['id']}-visits.json").write_text(
             json.dumps(slim, indent=2) + "\n", encoding="utf-8"
         )
 
@@ -146,6 +182,25 @@ def summarize(rows: list[dict]) -> dict:
     elapsed = [row["elapsed_ms"] for row in rows]
     visits = [row["graph_visits"] for row in rows]
     hits = [row["gold_hit"] for row in rows if row["gold_hit"] is not None]
+    by_bucket: dict[str, list[dict]] = {}
+    for row in rows:
+        bucket = row.get("bucket") or "unspecified"
+        by_bucket.setdefault(bucket, []).append(row)
+    bucket_metrics = {}
+    for bucket, group in by_bucket.items():
+        bucket_hits = [row["gold_hit"] for row in group if row["gold_hit"] is not None]
+        bucket_metrics[bucket] = {
+            "case_count": len(group),
+            "task_success_rate": round(
+                sum(row["success_condition_met"] for row in group) / len(group), 3
+            ),
+            "gold_hit_rate": (
+                round(sum(bucket_hits) / len(bucket_hits), 3) if bucket_hits else None
+            ),
+            "mean_graph_visits": round(
+                statistics.mean(row["graph_visits"] for row in group), 2
+            ),
+        }
     return {
         "case_count": len(rows),
         "task_success_rate": round(
@@ -156,17 +211,21 @@ def summarize(rows: list[dict]) -> dict:
         "p95_elapsed_ms": sorted(elapsed)[max(0, int(round(0.95 * (len(elapsed) - 1))))],
         "mean_graph_visits": round(statistics.mean(visits), 2),
         "max_graph_visits": max(visits),
+        "by_bucket": bucket_metrics,
     }
 
 
-def baseline_comparison(revised_rows: list[dict]) -> list[dict]:
+def baseline_comparison(revised_rows: list[dict], cases: list[dict]) -> list[dict]:
     if not BASELINE_SUMMARY.exists():
         return []
     baseline = json.loads(BASELINE_SUMMARY.read_text(encoding="utf-8"))
     by_id = {row["case_id"]: row for row in baseline["cases"]}
+    case_by_id = {case["id"]: case for case in cases}
     comparisons = []
     for row in revised_rows:
-        case = next(c for c in load_cases() if c["id"] == row["case_id"])
+        case = case_by_id.get(row["case_id"])
+        if not case:
+            continue
         base_id = case.get("baseline_case_id")
         if not base_id or base_id not in by_id:
             continue
@@ -189,27 +248,53 @@ def baseline_comparison(revised_rows: list[dict]) -> list[dict]:
 
 
 def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description="Run lore-agent evaluation cases.")
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=DEFAULT_CASES_PATH,
+        help="Path to evaluation cases JSON (default: baseline/evaluation_cases.json)",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=DEFAULT_OUT_DIR,
+        help="Output directory for retained JSON (default: evidence/evaluation)",
+    )
+    parser.add_argument(
+        "--weighted-only",
+        action="store_true",
+        help="Skip the unweighted rerun (faster for large case sets).",
+    )
+    args = parser.parse_args()
+
+    cases_path = args.cases if args.cases.is_absolute() else ROOT / args.cases
+    out_dir = args.out if args.out.is_absolute() else ROOT / args.out
+    out_dir.mkdir(parents=True, exist_ok=True)
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    cases = load_cases()
+    cases = load_cases(cases_path)
     if len(cases) < 6:
-        raise SystemExit("evaluation_cases.json must define at least six retained cases")
+        raise SystemExit(f"{cases_path} must define at least six retained cases")
 
     weighted_rows = []
     for case in cases:
         row, payload = run_case(case, weighted=True)
-        retain_case(case, row["command"], payload, weighted=True)
+        retain_case(case, row["command"], payload, weighted=True, out_dir=out_dir)
         weighted_rows.append(row)
 
     unweighted_rows = []
-    for case in cases:
-        row, payload = run_case(case, weighted=False)
-        retain_case(case, row["command"], payload, weighted=False)
-        unweighted_rows.append(row)
+    if not args.weighted_only:
+        for case in cases:
+            row, payload = run_case(case, weighted=False)
+            retain_case(case, row["command"], payload, weighted=False, out_dir=out_dir)
+            unweighted_rows.append(row)
 
-    comparison = baseline_comparison(weighted_rows)
+    comparison = baseline_comparison(weighted_rows, cases)
     summary = {
         "generated_at_utc": stamp,
+        "cases_path": str(cases_path.relative_to(ROOT)).replace("\\", "/"),
+        "out_dir": str(out_dir.relative_to(ROOT)).replace("\\", "/"),
         "refinement": {
             "motivated_by": (
                 "U0-HW-11 dragon-coronation baseline spent three graph visits on disease/list "
@@ -242,6 +327,24 @@ def main() -> None:
                 ),
                 "direction": "higher is better",
             },
+            "expected_hit_rate": {
+                "definition": "task_success_rate restricted to bucket=expected_hit.",
+                "direction": "higher is better",
+            },
+            "expected_failure_rate": {
+                "definition": (
+                    "task_success_rate restricted to bucket=expected_failure "
+                    "(correct rejection / non-affirmation)."
+                ),
+                "direction": "higher is better",
+            },
+            "obscure_hit_rate": {
+                "definition": (
+                    "Fraction of obscure_probe cases that retrieved gold terms/files. "
+                    "Informational; not a deployment bar by itself."
+                ),
+                "direction": "higher is better, but expected to be incomplete",
+            },
             "median_elapsed_ms": {
                 "definition": "Median wall-clock milliseconds for a cold rebuild query.",
                 "direction": "lower is better",
@@ -261,11 +364,11 @@ def main() -> None:
         },
         "unweighted": {
             "cases": unweighted_rows,
-            "metrics": summarize(unweighted_rows),
+            "metrics": summarize(unweighted_rows) if unweighted_rows else None,
         },
         "baseline_to_revised": comparison,
     }
-    (OUT_DIR / "evaluation-summary.json").write_text(
+    (out_dir / "evaluation-summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps(summary, indent=2))

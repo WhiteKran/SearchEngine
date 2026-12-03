@@ -1,0 +1,357 @@
+{
+  "case": {
+    "id": "obscure_chalice_restore",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What must happen to restore The Chalice of Revitalization after one use?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions Heart of the Titan",
+    "gold_terms": [
+      "titan",
+      "heart"
+    ],
+    "gold_files": [
+      "Items/Divine Relics/The Chalice of Revitalization.md"
+    ]
+  },
+  "command": "python main.py \"What must happen to restore The Chalice of Revitalization after one use?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_chalice_restore.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- An ornate crimson chalice that possessed the ability to purify and heal ones body if they drink freshly spilt blood from it. In a matter of minutes of drinking from The Chalice of Revitalization the drinker's wounds will mend themselves, and their body will become more like that of their prime. The Chalice of Revitalization looses its effectiveness after one use and must be restored through a blessing performed by the leader of The Heart of the Titan in private. The chalice itself is covered in intricate grooves that lead to the bottom of the cup. When the cup is filled with blood it will flow through the grooves all over the chalice, but through some enchantment of sorts it never spills. (Items/Divine Relics/The Chalice of Revitalization.md, line 1)\n- The Chalice of Revitalization (Items/Divine Relics/The Chalice of Revitalization.md (filename))\n- Day 232 (Items/Divine Relics/The Chalice of Revitalization.md, line 3)\n- Homebrew (Items/Divine Relics/The Chalice of Revitalization.md, line 6)\n- Loredrop (Items/Divine Relics/The Chalice of Revitalization.md, line 7)\n\nThe strongest passage leaves these terms unresolved: restore, restores.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What must happen to restore The Chalice of Revitalization after one use?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "after",
+        "afters",
+        "chalice",
+        "chalices",
+        "one",
+        "restore",
+        "restores",
+        "revitalization",
+        "revitalizations",
+        "use"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Divine Relics/The Chalice of Revitalization.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 1,
+            "passage": "An ornate crimson chalice that possessed the ability to purify and heal ones body if they drink freshly spilt blood from it. In a matter of minutes of drinking from [[The Chalice of Revitalization]] the drinker's wounds will mend themselves, and their body will become more like that of their prime. [[The Chalice of Revitalization]] looses its effectiveness after one use and must be restored through a blessing performed by the leader of [[The Heart of the Titan]] in private. The chalice itself is covered in intricate grooves that lead to the bottom of the cup. When the cup is filled with blood it will flow through the grooves all over the chalice, but through some enchantment of sorts it never spills.",
+            "overlap": 5,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": -1,
+            "passage": "The Chalice of Revitalization",
+            "overlap": 2,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 3,
+            "passage": "Day 232",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 6,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 7,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 8,
+            "passage": "WonderousItem",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+            "line": 9,
+            "passage": "DivineRelic",
+            "overlap": 0,
+            "weight_bonus": 0.016666666666666666,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 10,
+        "query_concept_count": 6,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+            "line": -1,
+            "passage": "The Heart of the Titan",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 10,
+        "query_concept_count": 6,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md",
+            "line": 1,
+            "passage": "A religious sect that worships the \"titan\", a fallen god ([[J\u00f6tnar]]) whose body was left discarded on [[Astea]] during the [[War of the Stars]]. Unlike [[The Heart of the Titan]] and the [[The Titan's Mind]], [[The Titan's Bones]] has dominion over the skeleton and musculature of the titan's corpse. Unfortunately for them however, the majority of this space is solid stone, having petrified over thousands of years. The members of [[The Titan's Bones]] mainly work as miners, excavating the magically dense bone marrow ore. which can be smelted into an flexible yet durable metal which is dark red in color and called [[Heffemerron]]. Lower purities of this metal can be found all throughout [[Devlutte]] in construction and tools because it is fairly cheep to smelt, though it requires the aid of many fire elementals forge. Pure [[Heffemerron]] is extremely valuable and expensive to produce, this is because of its high melting point, durability, and magical properties of enhancing spell effectiveness when casting, and dampens magical effected used on it, making it a highly sought after resource for the wealthy, nobles and [[Mages]], who was to use it offensively and defensively.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 10,
+        "query_concept_count": 6,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Divine Relics/The Chalice of Revitalization.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+        "line": 1,
+        "passage": "An ornate crimson chalice that possessed the ability to purify and heal ones body if they drink freshly spilt blood from it. In a matter of minutes of drinking from [[The Chalice of Revitalization]] the drinker's wounds will mend themselves, and their body will become more like that of their prime. [[The Chalice of Revitalization]] looses its effectiveness after one use and must be restored through a blessing performed by the leader of [[The Heart of the Titan]] in private. The chalice itself is covered in intricate grooves that lead to the bottom of the cup. When the cup is filled with blood it will flow through the grooves all over the chalice, but through some enchantment of sorts it never spills.",
+        "overlap": 5,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+        "line": -1,
+        "passage": "The Chalice of Revitalization",
+        "overlap": 2,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+        "line": 3,
+        "passage": "Day 232",
+        "overlap": 0,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+        "line": 6,
+        "passage": "Homebrew",
+        "overlap": 0,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Divine Relics/The Chalice of Revitalization.md",
+        "line": 7,
+        "passage": "Loredrop",
+        "overlap": 0,
+        "weight_bonus": 0.016666666666666666,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 1051.91,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What must happen to restore The Chalice of Revitalization after one use?",
+        "query_terms": [
+          "after",
+          "afters",
+          "chalice",
+          "chalices",
+          "one",
+          "restore",
+          "restores",
+          "revitalization",
+          "revitalizations",
+          "use"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "after",
+            "afters",
+            "chalice",
+            "chalices",
+            "one",
+            "restore",
+            "restores",
+            "revitalization",
+            "revitalizations",
+            "use"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Divine Relics/The Chalice of Revitalization.md",
+          "Session Logs/4 4 2024.md",
+          "Items/Divine Relics/Divine Relics.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Lycanthrope Items/The Set of the Wolf/Wolf Set.md",
+          "Items/Wondrous Items/Homebrew/Equipment/The Witching Hat.md",
+          "Items/Wondrous Items/Homebrew/Rings/Ring of X-Ray Vision.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "inspected_files": [
+          "Items/Divine Relics/The Chalice of Revitalization.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md"
+        ],
+        "visit_counts": {
+          "Items/Divine Relics/The Chalice of Revitalization.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Divine Relics/The Chalice of Revitalization.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md": [
+            "Items/Divine Relics/The Chalice of Revitalization.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Astea.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Mind.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/The Catacombs of Aedrikz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Flora/Mushrooms/Blutpilz.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+            "Races/Gods/Dead/J\u00f6tnar.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Astea.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Mind.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Materials/Heffemerron.md",
+            "Races/Gods/Dead/J\u00f6tnar.md",
+            "Unfinished Loredrops/Mages.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_chalice_restore.json",
+        "visits_incremented_for": [
+          "Items/Divine Relics/The Chalice of Revitalization.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Heart of the Titan.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cults of the Titan/The Titan's Bones.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

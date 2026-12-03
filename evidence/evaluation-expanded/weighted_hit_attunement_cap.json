@@ -1,0 +1,366 @@
+{
+  "case": {
+    "id": "hit_attunement_cap",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "How many magic items can a creature attune to at the same time?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "cites Rules/Attunement.md or states no more than three magic items",
+    "gold_terms": [
+      "no more than three",
+      "three magic items"
+    ],
+    "gold_files": [
+      "Rules/Attunement.md"
+    ]
+  },
+  "command": "python main.py \"How many magic items can a creature attune to at the same time?\" --corpus sample --map baseline/scratch-eval-weighted-hit_attunement_cap.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Some magic items require a creature to form a bond with them before their magical properties can be used. This bond is called attunement, and certain items have a prerequisite for it. If the prerequisite is a class, a creature must be a member of that class to attune to the item. (If the class is a spellcasting class, a monster qualifies if it has spell slots and uses that class\u2019s spell list.) If the prerequisite is to be a spellcaster, a creature qualifies if it can cast at least one spell using its traits or features, not using a magic item or the like. (Rules/Attunement.md, line 1)\n- Without becoming attuned to an item that requires attunement, a creature gains only its nonmagical benefits, unless its description states otherwise. For example, a magic shield that requires attunement provides the benefits of a normal shield to a creature not attuned to it, but none of its magical properties. (Rules/Attunement.md, line 3)\n- An item can be attuned to only one creature at a time, and a creature can be attuned to no more than three magic items at a time. Any attempt to attune to a fourth item fails; the creature must end its attunement to an item first. Additionally, a creature can\u2019t attune to more than one copy of an item. For example, a creature can\u2019t attune to more than one ring of protection at a time. (Rules/Attunement.md, line 7)\n- Attuning to an item requires a creature to spend a short rest focused on only that item while being in physical contact with it (this can\u2019t be the same short rest used to learn the item\u2019s properties). This focus can take the form of weapon practice (for a weapon), meditation (for a wondrous item), or some other appropriate activity. If the short rest is interrupted, the attunement attempt fails. Otherwise, at the end of the short rest, the creature gains an intuitive understanding of how to activate any magical properties of the item, including any necessary command words. (Rules/Attunement.md, line 5)\n- A creature\u2019s attunement to an item ends if the creature no longer satisfies the prerequisites for attunement, if the item has been more than 100 feet away for at least 24 hours, if the creature dies, or if another creature attunes to the item. A creature can also voluntarily end attunement by spending another short rest focused on the item, unless the item is cursed. (Rules/Attunement.md, line 9)",
+    "answer_mode": "compiled",
+    "question": "How many magic items can a creature attune to at the same time?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "attune",
+        "attuned",
+        "attunement",
+        "attunements",
+        "attunes",
+        "attuning",
+        "creature",
+        "creatures",
+        "item",
+        "items",
+        "magic",
+        "magics"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Rules/Attunement.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Attunement.md",
+            "line": 1,
+            "passage": "Some magic items require a creature to form a bond with them before their magical properties can be used. This bond is called attunement, and certain items have a prerequisite for it. If the prerequisite is a class, a creature must be a member of that class to attune to the item. (If the class is a spellcasting class, a monster qualifies if it has spell slots and uses that class\u2019s spell list.) If the prerequisite is to be a spellcaster, a creature qualifies if it can cast at least one spell using its traits or features, not using a magic item or the like.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": 3,
+            "passage": "Without becoming attuned to an item that requires attunement, a creature gains only its nonmagical benefits, unless its description states otherwise. For example, a magic shield that requires attunement provides the benefits of a normal shield to a creature not attuned to it, but none of its magical properties.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": 7,
+            "passage": "An item can be attuned to only one creature at a time, and a creature can be attuned to no more than three magic items at a time. Any attempt to attune to a fourth item fails; the creature must end its attunement to an item first. Additionally, a creature can\u2019t attune to more than one copy of an item. For example, a creature can\u2019t attune to more than one ring of protection at a time.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": 5,
+            "passage": "Attuning to an item requires a creature to spend a short rest focused on only that item while being in physical contact with it (this can\u2019t be the same short rest used to learn the item\u2019s properties). This focus can take the form of weapon practice (for a weapon), meditation (for a wondrous item), or some other appropriate activity. If the short rest is interrupted, the attunement attempt fails. Otherwise, at the end of the short rest, the creature gains an intuitive understanding of how to activate any magical properties of the item, including any necessary command words.",
+            "overlap": 3,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": 9,
+            "passage": "A creature\u2019s attunement to an item ends if the creature no longer satisfies the prerequisites for attunement, if the item has been more than 100 feet away for at least 24 hours, if the creature dies, or if another creature attunes to the item. A creature can also voluntarily end attunement by spending another short rest focused on the item, unless the item is cursed.",
+            "overlap": 3,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": 11,
+            "passage": "A creature can attune to at most three items at a time, unless otherwise stipulated by a class, subclass or other feature.",
+            "overlap": 3,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Attunement.md",
+            "line": -1,
+            "passage": "Attunement",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 12,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Items/Divine Relics/The Phoenix Crown.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Items/Divine Relics/The Phoenix Crown.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Divine Relics/The Phoenix Crown.md",
+            "line": 1,
+            "passage": "_Wondrous Item (Headwear), Legendary (requires [[Attunement]])_",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 12,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Items/Clothing and Armor/Boots of the Winterlands.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Clothing and Armor/Boots of the Winterlands.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Clothing and Armor/Boots of the Winterlands.md",
+            "line": 1,
+            "passage": "Wondrous Item, uncommon (requires [[Attunement]])",
+            "overlap": 2,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 12,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Clothing and Armor/Boots of the Winterlands.md",
+      "Items/Divine Relics/The Phoenix Crown.md",
+      "Rules/Attunement.md"
+    ],
+    "results": [
+      {
+        "file": "Rules/Attunement.md",
+        "line": 1,
+        "passage": "Some magic items require a creature to form a bond with them before their magical properties can be used. This bond is called attunement, and certain items have a prerequisite for it. If the prerequisite is a class, a creature must be a member of that class to attune to the item. (If the class is a spellcasting class, a monster qualifies if it has spell slots and uses that class\u2019s spell list.) If the prerequisite is to be a spellcaster, a creature qualifies if it can cast at least one spell using its traits or features, not using a magic item or the like.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Attunement.md",
+        "line": 3,
+        "passage": "Without becoming attuned to an item that requires attunement, a creature gains only its nonmagical benefits, unless its description states otherwise. For example, a magic shield that requires attunement provides the benefits of a normal shield to a creature not attuned to it, but none of its magical properties.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Attunement.md",
+        "line": 7,
+        "passage": "An item can be attuned to only one creature at a time, and a creature can be attuned to no more than three magic items at a time. Any attempt to attune to a fourth item fails; the creature must end its attunement to an item first. Additionally, a creature can\u2019t attune to more than one copy of an item. For example, a creature can\u2019t attune to more than one ring of protection at a time.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Attunement.md",
+        "line": 5,
+        "passage": "Attuning to an item requires a creature to spend a short rest focused on only that item while being in physical contact with it (this can\u2019t be the same short rest used to learn the item\u2019s properties). This focus can take the form of weapon practice (for a weapon), meditation (for a wondrous item), or some other appropriate activity. If the short rest is interrupted, the attunement attempt fails. Otherwise, at the end of the short rest, the creature gains an intuitive understanding of how to activate any magical properties of the item, including any necessary command words.",
+        "overlap": 3,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Attunement.md",
+        "line": 9,
+        "passage": "A creature\u2019s attunement to an item ends if the creature no longer satisfies the prerequisites for attunement, if the item has been more than 100 feet away for at least 24 hours, if the creature dies, or if another creature attunes to the item. A creature can also voluntarily end attunement by spending another short rest focused on the item, unless the item is cursed.",
+        "overlap": 3,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 723.14,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "How many magic items can a creature attune to at the same time?",
+        "query_terms": [
+          "attune",
+          "attuned",
+          "attunement",
+          "attunements",
+          "attunes",
+          "attuning",
+          "creature",
+          "creatures",
+          "item",
+          "items",
+          "magic",
+          "magics"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "attune",
+            "attuned",
+            "attunement",
+            "attunements",
+            "attunes",
+            "attuning",
+            "creature",
+            "creatures",
+            "item",
+            "items",
+            "magic",
+            "magics"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Rules/Attunement.md",
+          "Magic/Spells/3rd Level/Remove Curse.md",
+          "Magic/Spells/1st Level/Identify.md",
+          "Magic/Spells/5th Level/Greater Restoration.md",
+          "Unfinished Loredrops/Reduce Gravity.md",
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Items/Weapons/Magical/Sun Blade.md",
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Nortia.md"
+        ],
+        "inspected_files": [
+          "Items/Clothing and Armor/Boots of the Winterlands.md",
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Rules/Attunement.md"
+        ],
+        "visit_counts": {
+          "Items/Clothing and Armor/Boots of the Winterlands.md": 1,
+          "Items/Divine Relics/The Phoenix Crown.md": 1,
+          "Rules/Attunement.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Clothing and Armor/Boots of the Winterlands.md": [
+            "Rules/Attunement.md",
+            "Rules/Combat/Damage Types/Cold.md",
+            "Session Logs/1 2 2024.md"
+          ],
+          "Items/Divine Relics/The Phoenix Crown.md": [
+            "Items/Divine Relics/Divine Relics.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Elementals/Phoenix.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Magic/Spells/3rd Level/Fireball.md",
+            "Magic/Spells/9th Level/True Resurrection.md",
+            "Races/Gods/Alive/Solaris.md",
+            "Rules/Ability Scores/Constitution.md",
+            "Rules/Attunement.md",
+            "Rules/Combat/Damage Types/Fire.md",
+            "Rules/Combat/Damage Types/Radiant.md",
+            "Rules/Conditions/Blinded.md",
+            "Rules/Features/Resistance.md",
+            "Rules/Shorthand Terms/DC.md"
+          ],
+          "Rules/Attunement.md": [
+            "Items/Clothing and Armor/Boots of the Winterlands.md",
+            "Items/Divine Relics/The Phoenix Crown.md",
+            "Items/Weapons/Magical/The Bleeding Edge.md",
+            "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "Items/Wondrous Items/Homebrew/Rings/Ring of X-Ray Vision.md",
+            "Items/Wondrous Items/Non-homebrew/Periapt of Health.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_attunement_cap.json",
+        "visits_incremented_for": [
+          "Items/Clothing and Armor/Boots of the Winterlands.md",
+          "Items/Divine Relics/The Phoenix Crown.md",
+          "Rules/Attunement.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

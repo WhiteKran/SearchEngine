@@ -1,0 +1,327 @@
+{
+  "case": {
+    "id": "hit_gilded_blight",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "What does Gilded Blight do to a victim's body?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and passage mentions bones turning to gold",
+    "gold_terms": [
+      "gold",
+      "bone"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md"
+    ]
+  },
+  "command": "python main.py \"What does Gilded Blight do to a victim's body?\" --corpus sample --map baseline/scratch-eval-weighted-hit_gilded_blight.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A strange disease that gradually transforms the afflicted's bones into solid gold. Despite this they do not often suffer adverse effects from this disease until a few years after the blight has begun to spread through their body. Gilded Blight is most common amongst wizards, particularly those that practice Necromancy. How this disease spreads is unknown, but legends of its origins tell of an ancient king named Sudim who was driven made with the desire for wealth, going so far as to prolong his life so he may keep hold of his treasure. Soon enough simply having his hoard was not enough. He sought to *become* one with his hoard; gathering his hoard together he fused it to his soul into it, enriching his former body with gilded bones, ordained with massive gemstones, while cursing any who sought to steal from his hoard, to one day become one with it. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 1)\n- Gilded Blight (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md (filename))\n- Gilded Blight increases proficiency with spellcasting at the cost of a shorter life (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 5)\n- Day 132 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 3)\n- Disease (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 7)\n\nThe strongest passage leaves these terms unresolved: victim, victims.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What does Gilded Blight do to a victim's body?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "blight",
+        "blights",
+        "body",
+        "bodys",
+        "gilded",
+        "gildeds",
+        "victim",
+        "victims"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": 1,
+            "passage": "A strange disease that gradually transforms the afflicted's bones into solid gold. Despite this they do not often suffer adverse effects from this disease until a few years after the blight has begun to spread through their body. [[Gilded Blight]] is most common amongst wizards, particularly those that practice [[Necromancy]]. How this disease spreads is unknown, but legends of its origins tell of an ancient king named [[Sudim]] who was driven made with the desire for wealth, going so far as to prolong his life so he may keep hold of his treasure. Soon enough simply having his hoard was not enough. He sought to *become* one with his hoard; gathering his hoard together he fused it to his soul into it, enriching his former body with gilded bones, ordained with massive gemstones, while cursing any who sought to steal from his hoard, to one day become one with it.",
+            "overlap": 3,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": -1,
+            "passage": "Gilded Blight",
+            "overlap": 2,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": 5,
+            "passage": "[[Gilded Blight]] increases proficiency with spellcasting at the cost of a shorter life",
+            "overlap": 2,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": 3,
+            "passage": "Day 132",
+            "overlap": 0,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": 7,
+            "passage": "Disease",
+            "overlap": 0,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "line": 8,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.03333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md",
+            "line": 1,
+            "passage": "An Ancient King of [[Phaedra]] who was driven mad by an insatiable greed for wealth after an expedition to slay an [[Ancient Red Dragon||Ancient Dragon]] and capture its hoard. Not long after the expeditions success the once kind and generous king became cruel and consumed with avarice. He rose the taxes upon the land, plunging even the wealthy to the brink of poverty, crippling his kingdom in a matter of years, opening it up to invasion. While his villages burned, his castles crumbled and his people were slaughtered, he did nothing, for he could not bare to part with any amount of his vast wealth. But eventually the wars grew to close to his castle, hidden away in the lair of the dragon he slew, and to keep his hoard he resorted to using ancient ritual known as the [[Ceremony of Endless Night]]. In the dead of night, [[Sudim]] snuck into the chamber of his only daughter and heir, and with the full moon above he drove his dagger through her temple, killing her instantly while he drank a deadly potion, breaking his soul free from his body so that it may escape into the now vacant skull of his daughter, and revive his body with an ethereal tether connecting it to his new phylactery carved from the skull of his child. However as his new body began to decay he envied the unchanging nature of his gold, and so he began to replace the bones of his new body with just that. Once his bones were gold he began forging muscles, tendons, ligaments, everything he would need to create the perfect body for himself, even crafting a brain, despite it serving no purpose for him. Finally once he finished his body he began to ordain it with jewels and inferior metals. As the centuries went by he grew restless in his hoard, finding it increasing to small, and so he departed his perfect body in favor of a disposable one, and left his hoard for the first time in hundred of years. Though he was gone for only a few years when he returned with his pilfered riches he found thieves had snuck into his treasury and stolen from his hoard. In a fit of rage at this theft he cursed his hoard so that any who stole from him again should face the punishment of become a piece of his hoard, an eternal golden servant, who will serve at his every command.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "line": 1,
+            "passage": "Dragon madness, despite what its name suggests, can be contracted by nearly all sufficiently intelligent creatures. This disease causes the victim to obsessively collect a type of object that is valuable to the victim. The disease stems from a curse laid upon a greedy dragon, who sought to hoard all the worlds riches and hide them away.",
+            "overlap": 1,
+            "weight_bonus": 0.03333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+        "line": 1,
+        "passage": "A strange disease that gradually transforms the afflicted's bones into solid gold. Despite this they do not often suffer adverse effects from this disease until a few years after the blight has begun to spread through their body. [[Gilded Blight]] is most common amongst wizards, particularly those that practice [[Necromancy]]. How this disease spreads is unknown, but legends of its origins tell of an ancient king named [[Sudim]] who was driven made with the desire for wealth, going so far as to prolong his life so he may keep hold of his treasure. Soon enough simply having his hoard was not enough. He sought to *become* one with his hoard; gathering his hoard together he fused it to his soul into it, enriching his former body with gilded bones, ordained with massive gemstones, while cursing any who sought to steal from his hoard, to one day become one with it.",
+        "overlap": 3,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+        "line": -1,
+        "passage": "Gilded Blight",
+        "overlap": 2,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+        "line": 5,
+        "passage": "[[Gilded Blight]] increases proficiency with spellcasting at the cost of a shorter life",
+        "overlap": 2,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+        "line": 3,
+        "passage": "Day 132",
+        "overlap": 0,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+        "line": 7,
+        "passage": "Disease",
+        "overlap": 0,
+        "weight_bonus": 0.03333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 647.22,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What does Gilded Blight do to a victim's body?",
+        "query_terms": [
+          "blight",
+          "blights",
+          "body",
+          "bodys",
+          "gilded",
+          "gildeds",
+          "victim",
+          "victims"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "blight",
+            "blights",
+            "body",
+            "bodys",
+            "gilded",
+            "gildeds",
+            "victim",
+            "victims"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+          "Session Logs/1 2 2024.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/The Blue Death.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Wirdholz.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Diseases of Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md",
+            "Magic/Schools/Necromancy.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Stat Blocks/Sudim Stat Block.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "Misc Lore/Ceremony of Endless Night.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_gilded_blight.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Dragon Madness.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

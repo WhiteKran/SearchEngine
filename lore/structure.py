@@ -27,6 +27,10 @@ def normalize_question(question: str) -> str:
     text = re.sub(r"\bhowm\s+any\b", "how many", text, flags=re.I)
     text = re.sub(r"\bhown\s+any\b", "how many", text, flags=re.I)
     text = re.sub(r"\bhowmany\b", "how many", text, flags=re.I)
+    # Capacity idioms, not calendar/Time-folder cues.
+    text = re.sub(r"\bat the same time\b", " ", text, flags=re.I)
+    text = re.sub(r"\bat once\b", " ", text, flags=re.I)
+    text = re.sub(r"\bsimultaneously\b", " ", text, flags=re.I)
     text = re.sub(r"\b(\d+)(?:st|nd|rd|th)\b", r"\1", text, flags=re.I)
     return text
 

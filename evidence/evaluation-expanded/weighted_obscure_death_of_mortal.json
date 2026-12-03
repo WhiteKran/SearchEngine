@@ -1,0 +1,171 @@
+{
+  "case": {
+    "id": "obscure_death_of_mortal",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "After a mortal dies, what path does the soul take before plane assignment?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions Astral Sea or City of Judgement",
+    "gold_terms": [
+      "astral",
+      "judgement",
+      "judgment"
+    ],
+    "gold_files": [
+      "Misc Lore/The Death of a Mortal.md"
+    ]
+  },
+  "command": "python main.py \"After a mortal dies, what path does the soul take before plane assignment?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_death_of_mortal.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "After a mortal dies, what path does the soul take before plane assignment?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "after",
+        "afters",
+        "assignment",
+        "assignments",
+        "before",
+        "befores",
+        "dead",
+        "death",
+        "deaths",
+        "die",
+        "died",
+        "dies",
+        "dying",
+        "mortal",
+        "mortals",
+        "path",
+        "paths",
+        "plane",
+        "planes",
+        "soul",
+        "souls",
+        "take",
+        "takes"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [],
+        "passages": [],
+        "best_overlap": 0,
+        "query_term_count": 23,
+        "query_concept_count": 9,
+        "absent_concepts": [
+          "assignment"
+        ],
+        "decision": "return_absent_query_concepts",
+        "next_files": [],
+        "available_actions": [
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 536.81,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "After a mortal dies, what path does the soul take before plane assignment?",
+        "query_terms": [
+          "after",
+          "afters",
+          "assignment",
+          "assignments",
+          "before",
+          "befores",
+          "dead",
+          "death",
+          "deaths",
+          "die",
+          "died",
+          "dies",
+          "dying",
+          "mortal",
+          "mortals",
+          "path",
+          "paths",
+          "plane",
+          "planes",
+          "soul",
+          "souls",
+          "take",
+          "takes"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "after",
+            "afters",
+            "assignment",
+            "assignments",
+            "before",
+            "befores",
+            "dead",
+            "death",
+            "deaths",
+            "die",
+            "died",
+            "dies",
+            "dying",
+            "mortal",
+            "mortals",
+            "path",
+            "paths",
+            "plane",
+            "planes",
+            "soul",
+            "souls",
+            "take",
+            "takes"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_death_of_mortal.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

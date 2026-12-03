@@ -1,0 +1,356 @@
+{
+  "case": {
+    "id": "obscure_mouravertar",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "How does the Mouravertar affect concentration while played?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions two concentration spells",
+    "gold_terms": [
+      "concentration",
+      "two"
+    ],
+    "gold_files": [
+      "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md"
+    ]
+  },
+  "command": "python main.py \"How does the Mouravertar affect concentration while played?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mouravertar.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- This magical instrument can change into any instrument you are proficient in, and allows you to cast two concentration spells at the same time, and make a **Performance**. While playing this instrument you have +2 to **Performance**. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 5)\n- Mouravertar (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md (filename))\n- A mystical flute fabled to have been played by the legendary bard Aria Shadowsong as she traveled across the world with a circus. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 3)\n- A the beginning of each of your turns you must succeed a **Performance** or concentration check to maintain concentration on both spells. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 7)\n- Requires **Attunement** (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 1)\n\nThe strongest passage leaves these terms unresolved: affect, affects, played, playeds.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "How does the Mouravertar affect concentration while played?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "affect",
+        "affects",
+        "concentration",
+        "concentrations",
+        "mouravertar",
+        "mouravertars",
+        "played",
+        "playeds",
+        "while",
+        "whiles"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 5,
+            "passage": "This magical instrument can change into any instrument you are proficient in, and allows you to cast two concentration spells at the same time, and make a **[[Performance]]**. While playing this instrument you have +2 to **[[Performance]]**.",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": -1,
+            "passage": "Mouravertar",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 3,
+            "passage": "A mystical flute fabled to have been played by the legendary bard [[Aria Shadowsong]] as she traveled across the world with a circus.",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 7,
+            "passage": "A the beginning of each of your turns you must succeed a **[[Performance]]** or concentration check to maintain concentration on both spells.",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 1,
+            "passage": "Requires **[[Attunement]]**",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 9,
+            "passage": "Day 93",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 11,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "line": 12,
+            "passage": "WonderousItem",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+            "line": 1,
+            "passage": "A traveling troupe of [[Dragonborn]] and [[Kobolds|Kobold]] musicians that travel with [[The Stardust Trinity]] from town to town lead by [[Aria Shadowsong]] with her magical instrument that she named [[Mouravertar]].",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md",
+            "line": 1,
+            "passage": "A traveling circus with three conductors that work in tandem to perform stage performances, miraculous feats, and illusions. The first conductor, [[Rawn Cuebey]] controls a great many beasts which seem to manifest themselves upon his command, disappearing once again when be so pleases. The second conductor, [[Jet Rokhe]], displays immense control over his environment, creating mesmerizing visuals that create a feeling as though you are amongst the stars, a mere speck of stardust floating through an expansive void, with the only object to affix your gaze upon being the performers. The third conductor, [[Drack Yogins]], is a master of the acrobatic arts, leading his own troupe of acrobats to perform a multitude of routines one after the other. This troupe seems to appear spontaneously, and would always stay in town for 6 days, suddenly disappearing along side many children from the town they were visiting, though these children were usually uncared for or lived in an orphanage, and would go unmissed by the townsfolk. The Circus would accept anyone who wished to join them, so long as they were willing learn to do labor for them until they found a permanent role in the circus. Many of those who join are street urchins and those looking to escape their circumstances. One such urchin being a young member of the [[Umihito]] whose parents would leave him upon the shores with an elderly friend of theirs while they traveled the seas of [[The Crimson Fog|Crimson Fog]]. That was until his parents never returned, rumored to have been lost in [[The Crimson Fog]]. Their friend supported the young [[Astriel Sandon]] for as long as they could, but passed away when he was only 9 years old, joining [[The Stardust Trinity]] when he turned 11 years old. Quickly becoming an apprentice of [[Jet Rokhe]] due to his natural talent for the arcane arts.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+        "line": 5,
+        "passage": "This magical instrument can change into any instrument you are proficient in, and allows you to cast two concentration spells at the same time, and make a **[[Performance]]**. While playing this instrument you have +2 to **[[Performance]]**.",
+        "overlap": 2,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+        "line": -1,
+        "passage": "Mouravertar",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+        "line": 3,
+        "passage": "A mystical flute fabled to have been played by the legendary bard [[Aria Shadowsong]] as she traveled across the world with a circus.",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+        "line": 7,
+        "passage": "A the beginning of each of your turns you must succeed a **[[Performance]]** or concentration check to maintain concentration on both spells.",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+        "line": 1,
+        "passage": "Requires **[[Attunement]]**",
+        "overlap": 0,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 694.83,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "How does the Mouravertar affect concentration while played?",
+        "query_terms": [
+          "affect",
+          "affects",
+          "concentration",
+          "concentrations",
+          "mouravertar",
+          "mouravertars",
+          "played",
+          "playeds",
+          "while",
+          "whiles"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "affect",
+            "affects",
+            "concentration",
+            "concentrations",
+            "mouravertar",
+            "mouravertars",
+            "played",
+            "playeds",
+            "while",
+            "whiles"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+          "Magic/Concentration.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+          "Session Logs/12 15 2023.md",
+          "Magic/Spells/9th Level/Slow Polymorph.md"
+        ],
+        "inspected_files": [
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md"
+        ],
+        "visit_counts": {
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Aria Shadowsong.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+            "Rules/Attunement.md",
+            "Rules/Skills/Performance.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md": [
+            "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Aria Shadowsong.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md",
+            "Races/Humanoids/Reptilians/Dragonborn.md",
+            "Races/Humanoids/Reptilians/Kobolds.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Aria Shadowsong.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Astriel Sandon.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Drack Yogins.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Jet Rokhe.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/The Stardust Trinity/Rawn Cuebey.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Crimson Fog.md",
+            "Races/Humanoids/Mammals/Clans/The Elven Clans/Umihito.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_mouravertar.json",
+        "visits_incremented_for": [
+          "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Longtails.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

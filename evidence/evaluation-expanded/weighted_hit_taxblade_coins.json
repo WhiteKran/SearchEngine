@@ -1,0 +1,339 @@
+{
+  "case": {
+    "id": "hit_taxblade_coins",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "When you activate the Taxblade during combat, what happens to the coins you spent?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and passage describes coins melting or moving to the creator vault",
+    "gold_terms": [
+      "melt",
+      "bank",
+      "vault"
+    ],
+    "gold_files": [
+      "Items/Weapons/Magical/The Taxblade.md"
+    ]
+  },
+  "command": "python main.py \"When you activate the Taxblade during combat, what happens to the coins you spent?\" --corpus sample --map baseline/scratch-eval-weighted-hit_taxblade_coins.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- blade. During combat you can use a bonus action to activate this blade by expending at least 1 coin already placed in its slots. (Items/Weapons/Magical/The Taxblade.md, line 3)\n- While out of combat you can place up to 10 GP into the circular slots in this (Items/Weapons/Magical/The Taxblade.md, line 2)\n- Once activated, your next attack with this weapon gains +1 to your attack and damage roll for every coin you expend. The attack is considered magical. When a coin is expended it melts away, and materializes in creator's bank vault. (Items/Weapons/Magical/The Taxblade.md, line 4)\n- The Taxblade (Items/Weapons/Magical/The Taxblade.md (filename))\n- **Weapon (Longsword),**  *rare* (Items/Weapons/Magical/The Taxblade.md, line 1)\n\nThe strongest passage leaves these terms unresolved: spent, spents.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "When you activate the Taxblade during combat, what happens to the coins you spent?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "activate",
+        "activates",
+        "coin",
+        "coins",
+        "combat",
+        "combats",
+        "during",
+        "durings",
+        "spent",
+        "spents",
+        "taxblade",
+        "taxblades",
+        "you"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Weapons/Magical/The Taxblade.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Weapons/Magical/The Taxblade.md",
+            "line": 3,
+            "passage": "blade. During combat you can use a [[Bonus Actions|bonus action]] to activate this blade by expending at least 1 coin already placed in its slots.",
+            "overlap": 5,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Weapons/Magical/The Taxblade.md",
+            "line": 2,
+            "passage": "While out of combat you can place up to 10 [[GP]] into the circular slots in this",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Weapons/Magical/The Taxblade.md",
+            "line": 4,
+            "passage": "Once activated, your next attack with this weapon gains +1 to your attack and damage roll for every coin you expend. The attack is considered magical. When a coin is expended it melts away, and materializes in creator's bank vault.",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Items/Weapons/Magical/The Taxblade.md",
+            "line": -1,
+            "passage": "The Taxblade",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Items/Weapons/Magical/The Taxblade.md",
+            "line": 1,
+            "passage": "**Weapon ([[Longsword]]),**  *rare*",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 13,
+        "query_concept_count": 7,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md",
+            "line": 1,
+            "passage": "[[The Taxblade]]",
+            "overlap": 1,
+            "weight_bonus": 0.03333333333333333
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 13,
+        "query_concept_count": 7,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Rules/Combat/Bonus Actions/Bonus Actions.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Rules/Combat/Bonus Actions/Bonus Actions.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Combat/Bonus Actions/Bonus Actions.md",
+            "line": -101,
+            "passage": "Combat",
+            "overlap": 1,
+            "weight_bonus": 0.016666666666666666
+          }
+        ],
+        "best_overlap": 5,
+        "query_term_count": 13,
+        "query_concept_count": 7,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Weapons/Magical/The Taxblade.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md",
+      "Rules/Combat/Bonus Actions/Bonus Actions.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Weapons/Magical/The Taxblade.md",
+        "line": 3,
+        "passage": "blade. During combat you can use a [[Bonus Actions|bonus action]] to activate this blade by expending at least 1 coin already placed in its slots.",
+        "overlap": 5,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Weapons/Magical/The Taxblade.md",
+        "line": 2,
+        "passage": "While out of combat you can place up to 10 [[GP]] into the circular slots in this",
+        "overlap": 2,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Weapons/Magical/The Taxblade.md",
+        "line": 4,
+        "passage": "Once activated, your next attack with this weapon gains +1 to your attack and damage roll for every coin you expend. The attack is considered magical. When a coin is expended it melts away, and materializes in creator's bank vault.",
+        "overlap": 2,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Items/Weapons/Magical/The Taxblade.md",
+        "line": -1,
+        "passage": "The Taxblade",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Items/Weapons/Magical/The Taxblade.md",
+        "line": 1,
+        "passage": "**Weapon ([[Longsword]]),**  *rare*",
+        "overlap": 0,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 676.23,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "When you activate the Taxblade during combat, what happens to the coins you spent?",
+        "query_terms": [
+          "activate",
+          "activates",
+          "coin",
+          "coins",
+          "combat",
+          "combats",
+          "during",
+          "durings",
+          "spent",
+          "spents",
+          "taxblade",
+          "taxblades",
+          "you"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "activate",
+            "activates",
+            "coin",
+            "coins",
+            "combat",
+            "combats",
+            "during",
+            "durings",
+            "spent",
+            "spents",
+            "taxblade",
+            "taxblades",
+            "you"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Weapons/Magical/The Taxblade.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Wondrous Items/Homebrew/Equipment/The Witching Hat.md",
+          "Magic/Spells/2nd Level/Mirror Image.md",
+          "Rules/Features/Panic Attack.md",
+          "Session Logs/1 2 2024.md",
+          "Session Logs/12 15 2023.md",
+          "Magic/Spells/2nd Level/Detect Thoughts.md",
+          "Rules/Skills/Animal Handling.md",
+          "Items/Wondrous Items/Homebrew/Coin of Fate.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Shops/Smithies/The Gilded Dwarf.md",
+          "Rules/Skills/Sleight of Hand.md"
+        ],
+        "inspected_files": [
+          "Items/Weapons/Magical/The Taxblade.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md",
+          "Rules/Combat/Bonus Actions/Bonus Actions.md"
+        ],
+        "visit_counts": {
+          "Items/Weapons/Magical/The Taxblade.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md": 1,
+          "Rules/Combat/Bonus Actions/Bonus Actions.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Weapons/Magical/The Taxblade.md": [
+            "Items/Weapons/Non Magical/Melee/Longsword.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md",
+            "Rules/Combat/Bonus Actions/Bonus Actions.md",
+            "Rules/Shorthand Terms/Money/GP.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md": [
+            "Items/Weapons/Magical/The Taxblade.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Item List.md"
+          ],
+          "Rules/Combat/Bonus Actions/Bonus Actions.md": [
+            "Items/Weapons/Magical/The Taxblade.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_taxblade_coins.json",
+        "visits_incremented_for": [
+          "Items/Weapons/Magical/The Taxblade.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md",
+          "Rules/Combat/Bonus Actions/Bonus Actions.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

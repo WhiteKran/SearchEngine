@@ -1,0 +1,519 @@
+{
+  "case": {
+    "id": "obscure_mikes_hard_lemonade",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions Poisoned and Charmed or Cheers Bro",
+    "gold_terms": [
+      "charmed",
+      "poisoned",
+      "cheers"
+    ],
+    "gold_files": [
+      "Magic/Spells/2nd Level/Mikes Hard Lemonade.md"
+    ],
+    "notes": "Filename omits apostrophe; may still be an easy lexical hit."
+  },
+  "command": "python main.py \"What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mikes_hard_lemonade.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- You raise your bottle and shout \"Cheers, Bro!\" to a target creature you can see within range and can understand you, then a bottle of a slightly alcoholic beverage magically appears within its reach. The target must then roll a Charisma saving throw, and does so with advantage if you are fighting it. On a fail, it must use its next action to consume the slightly alcoholic beverage and receives disadvantage on Charisma Saving Throws until the end of its next turn. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 10)\n- So long as you are still within range and can see the target, you may use your bonus action to reapply the spell. If the target fails 3 saving throws this way within 1 hour, it becomes Poisoned and Charmed for the duration. The Charmed creature regards everyone as a friendly acquaintance, unless persuaded otherwise. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 12)\n- Mikes Hard Lemonade (Magic/Spells/2nd Level/Mikes Hard Lemonade.md (filename))\n- This spell was created by a conman that only ever went to as \"Mike\" to any who ask his name. He would infamously travel around the Central Planes, boasting himself a warrior that would aid any village with a festival hunt so long as he received a portion of the feast. Once he found the wealthiest in the town during the festival he would charm them with a drink, often making his way into their homes by the end of the night. When dawn would come he would have vanished, along side all their most valuable possessions, leaving only a bottle of lemonade in front of their door. Sightings of \"Mike\" have decrease significantly over the last 100 years, with the last report of him being seen dating back almost 10 years. Strangely, when ever he has been sighted he has always been described as a human man appearing to be in his early thirties, ever since the first report of his theft almost 300 years ago. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 16)\n- Duration: 6 hours (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 5)\n\nThe strongest passage leaves these terms unresolved: hour, hours, save, saves, three, threes.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "charisma",
+        "charismas",
+        "fail",
+        "fails",
+        "hard",
+        "hards",
+        "hour",
+        "hours",
+        "lemonade",
+        "lemonades",
+        "mike",
+        "mikes",
+        "save",
+        "saves",
+        "target",
+        "targets",
+        "three",
+        "threes",
+        "within",
+        "withins"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 10,
+            "passage": "You raise your bottle and shout \"Cheers, Bro!\" to a target creature you can see within range and can understand you, then a bottle of a slightly alcoholic beverage magically appears within its reach. The target must then roll a [[Charisma]] [[Saving Throws|saving throw]], and does so with advantage if you are fighting it. On a fail, it must use its next action to consume the slightly alcoholic beverage and receives disadvantage on [[Charisma]] [[Saving Throws]] until the end of its next turn.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 12,
+            "passage": "So long as you are still within range and can see the target, you may use your bonus action to reapply the spell. If the target fails 3 saving throws this way within 1 hour, it becomes [[Poisoned]] and [[Charmed]] for the duration. The [[Charmed]] creature regards everyone as a friendly acquaintance, unless persuaded otherwise.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": -1,
+            "passage": "Mikes Hard Lemonade",
+            "overlap": 3,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 16,
+            "passage": "This spell was created by a conman that only ever went to as \"Mike\" to any who ask his name. He would infamously travel around the [[The Howling Planes|Central Planes]], boasting himself a warrior that would aid any village with a festival hunt so long as he received a portion of the feast. Once he found the wealthiest in the town during the festival he would charm them with a drink, often making his way into their homes by the end of the night. When dawn would come he would have vanished, along side all their most valuable possessions, leaving only a bottle of lemonade in front of their door. Sightings of \"Mike\" have decrease significantly over the last 100 years, with the last report of him being seen dating back almost 10 years. Strangely, when ever he has been sighted he has always been described as a human man appearing to be in his early thirties, ever since the first report of his theft almost 300 years ago.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 5,
+            "passage": "Duration: 6 hours",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 8,
+            "passage": "At Higher Levels: casting this spell with a 3rd level slot or higher allows you to target one additional creature for each slot above 2nd.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 1,
+            "passage": "_2nd level _[[Enchantment]]_",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 2,
+            "passage": "Casting Time: 1 bonus action",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 3,
+            "passage": "Range: 30 ft",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 4,
+            "passage": "Components: V, S, M (bottle of alcoholic beverage)",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 6,
+            "passage": "Classes: Bard, Druid, Sorcerer, Warlock, Wizard",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 14,
+            "passage": "When the spell ends, the creature does not know it was [[Charmed]] by you and will not recall anything that happened while it was [[Charmed]].",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 18,
+            "passage": "Day 57",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 20,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 21,
+            "passage": "Spells",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 22,
+            "passage": "2ndLevelSpell",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "line": 23,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 20,
+        "query_concept_count": 10,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Rules/Ability Scores/Charisma.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Rules/Ability Scores/Charisma.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Ability Scores/Charisma.md",
+            "line": -1,
+            "passage": "Charisma",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Rules/Ability Scores/Charisma.md",
+            "line": 1,
+            "passage": "Charisma",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Ability Scores/Charisma.md",
+            "line": 2,
+            "passage": "BaseStat",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 20,
+        "query_concept_count": 10,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+            "line": 26,
+            "passage": "+2 Bonus to [[spellcasting]] Save [[DC]] and [[Attack Bonus]] on [[Charisma]] based spells",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 20,
+        "query_concept_count": 10,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+      "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+      "Rules/Ability Scores/Charisma.md"
+    ],
+    "results": [
+      {
+        "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+        "line": 10,
+        "passage": "You raise your bottle and shout \"Cheers, Bro!\" to a target creature you can see within range and can understand you, then a bottle of a slightly alcoholic beverage magically appears within its reach. The target must then roll a [[Charisma]] [[Saving Throws|saving throw]], and does so with advantage if you are fighting it. On a fail, it must use its next action to consume the slightly alcoholic beverage and receives disadvantage on [[Charisma]] [[Saving Throws]] until the end of its next turn.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+        "line": 12,
+        "passage": "So long as you are still within range and can see the target, you may use your bonus action to reapply the spell. If the target fails 3 saving throws this way within 1 hour, it becomes [[Poisoned]] and [[Charmed]] for the duration. The [[Charmed]] creature regards everyone as a friendly acquaintance, unless persuaded otherwise.",
+        "overlap": 4,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+        "line": -1,
+        "passage": "Mikes Hard Lemonade",
+        "overlap": 3,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+        "line": 16,
+        "passage": "This spell was created by a conman that only ever went to as \"Mike\" to any who ask his name. He would infamously travel around the [[The Howling Planes|Central Planes]], boasting himself a warrior that would aid any village with a festival hunt so long as he received a portion of the feast. Once he found the wealthiest in the town during the festival he would charm them with a drink, often making his way into their homes by the end of the night. When dawn would come he would have vanished, along side all their most valuable possessions, leaving only a bottle of lemonade in front of their door. Sightings of \"Mike\" have decrease significantly over the last 100 years, with the last report of him being seen dating back almost 10 years. Strangely, when ever he has been sighted he has always been described as a human man appearing to be in his early thirties, ever since the first report of his theft almost 300 years ago.",
+        "overlap": 2,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+        "line": 5,
+        "passage": "Duration: 6 hours",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 991.54,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?",
+        "query_terms": [
+          "charisma",
+          "charismas",
+          "fail",
+          "fails",
+          "hard",
+          "hards",
+          "hour",
+          "hours",
+          "lemonade",
+          "lemonades",
+          "mike",
+          "mikes",
+          "save",
+          "saves",
+          "target",
+          "targets",
+          "three",
+          "threes",
+          "within",
+          "withins"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "charisma",
+            "charismas",
+            "fail",
+            "fails",
+            "hard",
+            "hards",
+            "hour",
+            "hours",
+            "lemonade",
+            "lemonades",
+            "mike",
+            "mikes",
+            "save",
+            "saves",
+            "target",
+            "targets",
+            "three",
+            "threes",
+            "within",
+            "withins"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+          "Items/Wondrous Items/Homebrew/The Poprock.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Beasts/Giant Wolf Spider.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+          "Magic/Spells/3rd Level/Fireball.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Cackle Fever.md",
+          "Magic/Spells/1st Level/Magic Missile.md",
+          "Magic/Spells/3rd Level/Speak with Dead.md",
+          "Magic/Spells/4th Level/Banishment.md",
+          "Magic/Spells/8th Level/Scrying.md",
+          "Magic/Spells/2nd Level/Sterilize.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Stat Blocks/Sudim Stat Block.md"
+        ],
+        "inspected_files": [
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+          "Rules/Ability Scores/Charisma.md"
+        ],
+        "visit_counts": {
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md": 1,
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md": 1,
+          "Rules/Ability Scores/Charisma.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md": [
+            "Items/Potions/Potion of Reverse Gender.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Crystastis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Wondrous Items.md",
+            "Races/Humanoids/Chromplipids.md",
+            "Rules/Ability Scores/Ability Checks.md",
+            "Rules/Ability Scores/Charisma.md",
+            "Rules/Ability Scores/Constitution.md",
+            "Rules/Ability Scores/Dexterity.md",
+            "Rules/Ability Scores/Intelligence.md",
+            "Rules/Ability Scores/Saving Throws.md",
+            "Rules/Ability Scores/Strength.md",
+            "Rules/Ability Scores/Wisdom.md",
+            "Rules/Combat/Actions/Attacking/Attack Bonus.md",
+            "Rules/Combat/Actions/Attacking/Non-Magical Weapon Attacks.md",
+            "Rules/Combat/Damage Types/Necrotic.md",
+            "Rules/Combat/Damage Types/Radiant.md",
+            "Rules/Combat/spellcasting.md",
+            "Rules/Conditions/Charmed.md",
+            "Rules/Features/Darkvision.md",
+            "Rules/Features/Immunity.md",
+            "Rules/Features/Resistance.md",
+            "Rules/Features/Truesight.md",
+            "Rules/Shorthand Terms/DC.md",
+            "Rules/Shorthand Terms/HD.md",
+            "Rules/Shorthand Terms/HP.md",
+            "Rules/Skills/Arcana.md",
+            "Rules/Skills/Investigation.md",
+            "Rules/Skills/Perception.md",
+            "Unfinished Loredrops/Glichenow Wine.md"
+          ],
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Howling Planes.md",
+            "Magic/Schools/Enchantment.md",
+            "Rules/Ability Scores/Charisma.md",
+            "Rules/Ability Scores/Saving Throws.md",
+            "Rules/Conditions/Charmed.md",
+            "Rules/Conditions/Poisoned.md"
+          ],
+          "Rules/Ability Scores/Charisma.md": [
+            "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Raven Lung.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Ability Score list.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+            "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+            "Magic/Spells/7th Level/Plane Shift.md",
+            "Races/Humanoids/Avians/Kenku.md",
+            "Races/Humanoids/Reptilians/Kobolds.md",
+            "Rules/Ability Scores/Saving Throws.md",
+            "Rules/Conditions/Insanity.md",
+            "Rules/Features/Panic Attack.md",
+            "Rules/Shorthand Terms/Ability Scores/cha.md",
+            "Rules/Skills/Deception.md",
+            "Rules/Skills/Intimidation.md",
+            "Rules/Skills/Performance.md",
+            "Rules/Skills/Persuasion.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_mikes_hard_lemonade.json",
+        "visits_incremented_for": [
+          "Items/Wondrous Items/Homebrew/Chromatic Crystals.md",
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+          "Rules/Ability Scores/Charisma.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

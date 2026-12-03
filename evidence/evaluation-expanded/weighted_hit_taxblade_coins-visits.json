@@ -1,0 +1,9 @@
+{
+  "corpus": "sample",
+  "weighted": true,
+  "inspected_visits": {
+    "Items/Weapons/Magical/The Taxblade.md": 1,
+    "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Weapons List.md": 1,
+    "Rules/Combat/Bonus Actions/Bonus Actions.md": 1
+  }
+}

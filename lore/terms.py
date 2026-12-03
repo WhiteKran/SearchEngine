@@ -12,7 +12,8 @@ STOP = set(
     "many much some any all each every own other such very just only "
     "also more most less least also again still already "
     "my your his her its our their who whom whose "
-    "happens happen happened".split()
+    "happens happen happened "
+    "same".split()
 )
 
 # Morphological families so orphan title matches still work (dies ↔ death).
@@ -24,6 +25,16 @@ MORPH_GROUPS = (
     frozenset({"false", "fake", "fakes"}),
     frozenset({"pc", "pcs"}),
     frozenset({"npc", "npcs"}),
+    frozenset(
+        {
+            "attune",
+            "attunes",
+            "attuned",
+            "attuning",
+            "attunement",
+            "attunements",
+        }
+    ),
 )
 
 

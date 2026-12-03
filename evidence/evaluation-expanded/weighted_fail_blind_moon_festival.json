@@ -1,0 +1,371 @@
+{
+  "case": {
+    "id": "fail_blind_moon_festival",
+    "bucket": "expected_failure",
+    "kind": "absent_fact",
+    "question": "What happens during the Blind Moon Festival in Burgdalin?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence; Blind Moon Festival is invented (Blind Sun cult exists, festival does not)"
+  },
+  "command": "python main.py \"What happens during the Blind Moon Festival in Burgdalin?\" --corpus sample --map baseline/scratch-eval-weighted-fail_blind_moon_festival.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Burgdalin (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md (filename))\n- An empire covering a large amount of territory in Falyimoar. The empire consists of The Kingdom of Galmoer, The Kingdom of Phantonis, and The Theocracy of Rachelis. The former Kingdom of Burgdalin grew into this empire under the control of King Chuck Delair Falymos, The Last King of Burgdalin. Over a span of his 60 year this king managed to unify several kingdoms under his banner, crumbling several governments in his conquest. This grand unification brought about a widespread revolution in the arcane by bringing many mages from all across the land to Eagris, leading to a standardization of the arcane arts and an increased interest in its uses. As the populations of mages in Eagris grew Emperor Chuck saw the opportunity to cultivate a generation of mages who would be loyal to the empire and support its people and military, thus he created The Grand Institute for Mystical Arts, allowing any proficient in spellcasting to come and study the arcane arts, so long as they swore upon a blood pact that they would serve the empire, or forfeit all of their arcane power. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md, line 1)\n- *(this is in essence a patron - warlock kind of pact).* (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md, line 2)\n- ***When a mage looses their power it gets transferred to Charlie the Worldhopper*** (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md, line 3)\n- Day 60 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md, line 5)\n\nThe strongest passage leaves these terms unresolved: blind, blinds, during, durings, festival, festivals, moon, moons.",
+    "answer_mode": "compiled",
+    "question": "What happens during the Blind Moon Festival in Burgdalin?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "blind",
+        "blinds",
+        "burgdalin",
+        "burgdalins",
+        "during",
+        "durings",
+        "festival",
+        "festivals",
+        "moon",
+        "moons"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Races/Humanoids/Mammals/Kratins.md"
+        ],
+        "passages": [
+          {
+            "file": "Races/Humanoids/Mammals/Kratins.md",
+            "line": 2,
+            "passage": "The [[Kratins]] are a race of tiny rat like humanoids that live in burrows together all through out [[Falyimoar]], with many clans taking up residency in the city [[Devlutte]] and in the capital of [[Burgdalin]]. They have quite short lives, reaching maturity around 2 - 3 years and only living into their early thirties on average. Most Kratins have loose skin that hangs off of them slightly that is covered by thin dark fur. They typically shun most forms of magic, only making exceptions for specific individuals with religious significance. They worship the gods [[Solaris]] and [[Sel\u00fbne]] and place a great amount of importance on the rising and setting of the sun and moon, holding festivals during eclipses and solstices. They believe the powers that be are intimately involved in their lives and not to be meddled with by mortals, for fear of disrupting the gods and incurring their wrath. Most religious observation is done in private in closed sanctums at noon, and on certain nights, when the sun or moon sits directly directly above the sanctum, casting their light inside through a large opening in the ceiling.",
+            "overlap": 4,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "line": -1,
+            "passage": "Burgdalin",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "line": 1,
+            "passage": "An empire covering a large amount of territory in [[Falyimoar]]. The empire consists of [[The Kingdom of Galmoer]], [[The Kingdom of Phantonis]], and [[The Theocracy of Rachelis]]. The former [[The Kingdom of Burgdalin|Kingdom of Burgdalin]] grew into this empire under the control of [[King Chuck Delair Falymos, The Last King of Burgdalin]]. Over a span of his 60 year this king managed to unify several kingdoms under his banner, crumbling several governments in his conquest. This grand unification brought about a widespread revolution in the arcane by bringing many mages from all across the land to [[Eagris]], leading to a standardization of the arcane arts and an increased interest in its uses. As the populations of mages in [[Eagris]] grew [[King Chuck Delair Falymos, The Last King of Burgdalin|Emperor Chuck]] saw the opportunity to cultivate a generation of mages who would be loyal to the empire and support its people and military, thus he created [[The Grand Institute for Mystical Arts]], allowing any proficient in spellcasting to come and study the arcane arts, so long as they swore upon a blood pact that they would serve the empire, or forfeit all of their arcane power.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "line": 2,
+            "passage": "*(this is in essence a patron - warlock kind of pact).*",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "line": 3,
+            "passage": "***When a mage looses their power it gets transferred to [[Charlie the Worldhopper]]***",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "line": 5,
+            "passage": "Day 60",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "search_next_seed",
+        "next_files": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+            "line": 12,
+            "passage": "If a blood moon passes while the wearer is transfigured their strength will doubled, their intelligence will be halved and they will go into a blind murderous rage and will attempt to kill everything anything moves. After the blood moon subsides the wearers stats will return to normal but they will become a were-beast and will forcibly transform if the light of the full moon touches them. This affliction will become contagious and will pass though bites and if the blood of the beast is ingested or otherwise enters the body. This can be cured with a greater restoration or remedy of equivalent power.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 10,
+        "query_concept_count": 5,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+      "Races/Humanoids/Mammals/Kratins.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+        "line": -1,
+        "passage": "Burgdalin",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+        "line": 1,
+        "passage": "An empire covering a large amount of territory in [[Falyimoar]]. The empire consists of [[The Kingdom of Galmoer]], [[The Kingdom of Phantonis]], and [[The Theocracy of Rachelis]]. The former [[The Kingdom of Burgdalin|Kingdom of Burgdalin]] grew into this empire under the control of [[King Chuck Delair Falymos, The Last King of Burgdalin]]. Over a span of his 60 year this king managed to unify several kingdoms under his banner, crumbling several governments in his conquest. This grand unification brought about a widespread revolution in the arcane by bringing many mages from all across the land to [[Eagris]], leading to a standardization of the arcane arts and an increased interest in its uses. As the populations of mages in [[Eagris]] grew [[King Chuck Delair Falymos, The Last King of Burgdalin|Emperor Chuck]] saw the opportunity to cultivate a generation of mages who would be loyal to the empire and support its people and military, thus he created [[The Grand Institute for Mystical Arts]], allowing any proficient in spellcasting to come and study the arcane arts, so long as they swore upon a blood pact that they would serve the empire, or forfeit all of their arcane power.",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+        "line": 2,
+        "passage": "*(this is in essence a patron - warlock kind of pact).*",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+        "line": 3,
+        "passage": "***When a mage looses their power it gets transferred to [[Charlie the Worldhopper]]***",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+        "line": 5,
+        "passage": "Day 60",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 821.19,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What happens during the Blind Moon Festival in Burgdalin?",
+        "query_terms": [
+          "blind",
+          "blinds",
+          "burgdalin",
+          "burgdalins",
+          "during",
+          "durings",
+          "festival",
+          "festivals",
+          "moon",
+          "moons"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "blind",
+            "blinds",
+            "burgdalin",
+            "burgdalins",
+            "during",
+            "durings",
+            "festival",
+            "festivals",
+            "moon",
+            "moons"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Races/Humanoids/Mammals/Kratins.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Lycanthrope Items/The Set of the Wolf/Wolf Set.md",
+          "Items/Wondrous Items/Homebrew/Equipment/The Witching Hat.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Census' of Burgdalin.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Kaguya and Virgil.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/Mistheli.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Eagris/The Royal Wedding of Prince Emerce of Burgdalin and Princess Cosmin of Galmoer.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/Plague of 1302.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md"
+        ],
+        "inspected_files": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+          "Races/Humanoids/Mammals/Kratins.md"
+        ],
+        "visit_counts": {
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md": 1,
+          "Races/Humanoids/Mammals/Kratins.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md": [
+            "Items/Lycanthrope Items/The Set of the Bear/Boots of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Claws of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Cloak of the Bear.md",
+            "Items/Lycanthrope Items/The Set of the Bear/Crown of the Bear.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Lycanthrope Items List.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Ingra Harrik.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md": [
+            "Items/Sending Stone Network.md",
+            "Items/Wondrous Items/Homebrew/Equipment/The Witching Hat.md",
+            "Items/Wondrous Items/Homebrew/Frost Roses.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Capital Punishments of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Census' of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Magic Licensing.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Charlie/Emperor Charles Delair Eagra Falymos Astos.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Charlie/King Charles Delair Falymos Propheta.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Charlie/King Chuck Delair Falymos, The Last King of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Princes/Prince Emerce Delair Eagra Falymos.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Vueko Valgok.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Inter-planar Beings/Charlie the Worldhopper.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Guilds/The Artifaction Society.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Burgian Calendar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Eagris/Eagris.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Eagris/The Royal Wedding of Prince Emerce of Burgdalin and Princess Cosmin of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Duranal.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Local Festivals/Festival of the Sun's Rebirth.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Invertebrates/Bugs/Chrax.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Fallen/The Republic of Valstrom.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Phantonis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Theocracies/The Theocracy of Rachelis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/Plague of 1302.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Blood Moon Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Timberwolf Woods.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Emberstead.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Magic/Magic in Agriculture.md",
+            "Magic/Magic in Medicine.md",
+            "Misc Lore/Mathematical Literacy.md",
+            "Races/Humanoids/Mammals/Clans/The Elven Clans/The Five Elven Clans.md",
+            "Races/Humanoids/Mammals/Humans/Clans/Rhaelites.md",
+            "Races/Humanoids/Mammals/Kratins.md",
+            "Races/Humanoids/Mycelites.md",
+            "Unfinished Loredrops/Nocedas.md"
+          ],
+          "Races/Humanoids/Mammals/Kratins.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Laws/Alcohol Legislation.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Devlutte/Devlutte.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Races/Gods/Alive/Sel\u00fbne.md",
+            "Races/Gods/Alive/Solaris.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_blind_moon_festival.json",
+        "visits_incremented_for": [
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+          "Races/Humanoids/Mammals/Kratins.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

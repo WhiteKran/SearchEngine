@@ -1,0 +1,112 @@
+{
+  "case": {
+    "id": "fail_velmorian_accord",
+    "bucket": "expected_failure",
+    "kind": "absent_fact",
+    "question": "What are the terms of the Velmorian Accord?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "status=no_evidence; Velmorian does not appear in the vault"
+  },
+  "command": "python main.py \"What are the terms of the Velmorian Accord?\" --corpus sample --map baseline/scratch-eval-weighted-fail_velmorian_accord.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "What are the terms of the Velmorian Accord?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "accord",
+        "accords",
+        "term",
+        "terms",
+        "velmorian",
+        "velmorians"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [],
+        "passages": [],
+        "best_overlap": 0,
+        "query_term_count": 6,
+        "query_concept_count": 3,
+        "absent_concepts": [
+          "velmorian"
+        ],
+        "decision": "return_absent_query_concepts",
+        "next_files": [],
+        "available_actions": [
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 536.52,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "What are the terms of the Velmorian Accord?",
+        "query_terms": [
+          "accord",
+          "accords",
+          "term",
+          "terms",
+          "velmorian",
+          "velmorians"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "accord",
+            "accords",
+            "term",
+            "terms",
+            "velmorian",
+            "velmorians"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_velmorian_accord.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "case": {
+    "id": "obscure_clot_cantrip",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What does the Clot cantrip do to bleeding wounds?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage says it stops bleeding",
+    "gold_terms": [
+      "bleed",
+      "stop"
+    ],
+    "gold_files": [
+      "Magic/Spells/Cantrips/Clot.md"
+    ]
+  },
+  "command": "python main.py \"What does the Clot cantrip do to bleeding wounds?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_clot_cantrip.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- A wounded creature you rub the paste on stops bleeding from anywhere you applied the paste and the wound scabs over in an instant. The creature regains a number of hit points equal to 1d4 + your spellcasting ability modifier. (Magic/Spells/Cantrips/Clot.md, line 8)\n- Cantrips (Magic/Spells/Cantrips/Clot.md (folder: Cantrips))\n- Clot (Magic/Spells/Cantrips/Clot.md (filename))\n- _Cantrip Transmutation_ (Magic/Spells/Cantrips/Clot.md, line 1)\n- Cantrip (Magic/Spells/Cantrips/Clot.md, line 13)\n\nThe strongest passage leaves these terms unresolved: cantrip, cantrips.",
+    "answer_mode": "compiled",
+    "question": "What does the Clot cantrip do to bleeding wounds?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "bleeding",
+        "bleedings",
+        "cantrip",
+        "cantrips",
+        "clot",
+        "clots",
+        "wound",
+        "wounds"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Magic/Spells/Cantrips/Clot.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 8,
+            "passage": "A wounded creature you rub the paste on stops [[bleeding]] from anywhere you applied the paste and the wound scabs over in an instant. The creature regains a number of [[hp|hit points]] equal to 1d4 + your [[spellcasting]] ability modifier.",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": -102,
+            "passage": "Cantrips",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "folder"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": -1,
+            "passage": "Clot",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 1,
+            "passage": "_Cantrip [[Transmutation]]_",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 13,
+            "passage": "Cantrip",
+            "overlap": 1,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 2,
+            "passage": "Casting Time: 1 Action",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 3,
+            "passage": "Range: Touch",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 4,
+            "passage": "Components: S, (A handful of leaves crushed into a paste)",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 5,
+            "passage": "Duration: Instantaneous",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 6,
+            "passage": "Classes: Druid, Ranger, Cleric",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 10,
+            "passage": "Day 300",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 12,
+            "passage": "Loredrop",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          },
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 14,
+            "passage": "Homebrew",
+            "overlap": 0,
+            "weight_bonus": 0.06666666666666667,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": -1,
+            "passage": "Bleeding",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 1,
+            "passage": "**Bleeding**",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 2,
+            "passage": "A bleeding creature takes 1d6 slashing or piercing damage at the start of its turn and has disadvantage on constitution saving throws.",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 4,
+            "passage": "The bleeding condition is inflicted when a melee attack made with a slashing or piercing weapon deals its maximum damage.",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 6,
+            "passage": "Bleeding may be remedied with a successful DC 12 medicine check or by healing the creature.",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 8,
+            "passage": "Creatures without blood are immune to this condition.",
+            "overlap": 0,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+            "line": 1,
+            "passage": "[[Bleeding]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 8,
+        "query_concept_count": 4,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+      "Magic/Spells/Cantrips/Clot.md",
+      "Rules/Conditions/Bleeding.md"
+    ],
+    "results": [
+      {
+        "file": "Magic/Spells/Cantrips/Clot.md",
+        "line": 8,
+        "passage": "A wounded creature you rub the paste on stops [[bleeding]] from anywhere you applied the paste and the wound scabs over in an instant. The creature regains a number of [[hp|hit points]] equal to 1d4 + your [[spellcasting]] ability modifier.",
+        "overlap": 2,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Spells/Cantrips/Clot.md",
+        "line": -102,
+        "passage": "Cantrips",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "folder"
+      },
+      {
+        "file": "Magic/Spells/Cantrips/Clot.md",
+        "line": -1,
+        "passage": "Clot",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Magic/Spells/Cantrips/Clot.md",
+        "line": 1,
+        "passage": "_Cantrip [[Transmutation]]_",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      },
+      {
+        "file": "Magic/Spells/Cantrips/Clot.md",
+        "line": 13,
+        "passage": "Cantrip",
+        "overlap": 1,
+        "weight_bonus": 0.06666666666666667,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 710.93,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What does the Clot cantrip do to bleeding wounds?",
+        "query_terms": [
+          "bleeding",
+          "bleedings",
+          "cantrip",
+          "cantrips",
+          "clot",
+          "clots",
+          "wound",
+          "wounds"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "bleeding",
+            "bleedings",
+            "cantrip",
+            "cantrips",
+            "clot",
+            "clots",
+            "wound",
+            "wounds"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Magic/Spells/Cantrips/Clot.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+          "Magic/Spells/Cantrips/Clot.md",
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md": 1,
+          "Magic/Spells/Cantrips/Clot.md": 1,
+          "Rules/Conditions/Bleeding.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md": [
+            "Rules/Conditions/Bleeding.md",
+            "Rules/Conditions/Blinded.md",
+            "Rules/Conditions/Burning.md",
+            "Rules/Conditions/Charmed.md",
+            "Rules/Conditions/Deafened.md",
+            "Rules/Conditions/Falling.md",
+            "Rules/Conditions/Frightened.md",
+            "Rules/Conditions/Paralyzed.md",
+            "Rules/Conditions/Poisoned.md",
+            "Rules/Conditions/Prone.md",
+            "Rules/Conditions/Suffocating.md"
+          ],
+          "Magic/Spells/Cantrips/Clot.md": [
+            "Magic/Schools/Transmutation.md",
+            "Rules/Combat/spellcasting.md",
+            "Rules/Conditions/Bleeding.md",
+            "Rules/Shorthand Terms/HP.md"
+          ],
+          "Rules/Conditions/Bleeding.md": [
+            "Items/Weapons/Magical/The Bleeding Edge.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+            "Magic/Spells/Cantrips/Clot.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_clot_cantrip.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+          "Magic/Spells/Cantrips/Clot.md",
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

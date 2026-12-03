@@ -65,9 +65,19 @@ class Planner:
         if rules:
             tokens = sorted(set(tokens) - {"rule", "rules", "ruling", "mechanic", "mechanics"})
         identity = not rules and bool(re.match(r"^\s*who\s+(?:is|was|are|were)\b", question, re.I))
-        count = (not rules and not identity) and bool(
+        # "How many planes are there?" is a folder census. "How many X can Y ..." is a
+        # numeric limit / capacity question (attunement cap, spell slots, etc.).
+        count_phrase = bool(
             re.search(r"\bhow\s*many\b|\bnumber of\b|\bcount of\b|\bcount\b", question, re.I)
         )
+        capacity_limit = bool(
+            re.search(
+                r"\bhow\s*many\b[\s\w'\"/-]{0,96}\b(?:can|could|may|must|should)\b",
+                question,
+                re.I,
+            )
+        )
+        count = (not rules and not identity and count_phrase and not capacity_limit)
         # Catalog = list/count a category. Do not treat yes/no "is X the name of Y"
         # or incidental "name" as a vault-wide Names-folder dump.
         yes_no = bool(
@@ -191,6 +201,24 @@ class Planner:
 
         query_concepts = concepts(tokens)
         accept = min(2, len(query_concepts))
+
+        # If a Rules note is the subject, prefer rules search over a catalog dump
+        # (e.g. "how many ... attune" must not become a Time-folder census).
+        if plan.get("catalog_lookup") and not plan.get("identity_lookup"):
+            rules_subjects = [
+                name
+                for name in explorer.docs
+                if name.replace("\\", "/").startswith("Rules/")
+                and explorer.subject_match(name, tokens)
+            ]
+            if rules_subjects:
+                plan = {
+                    **plan,
+                    "catalog_lookup": False,
+                    "count_lookup": False,
+                    "rules_lookup": True,
+                    "result_limit": None,
+                }
 
         # Absent distinctive concepts (e.g. "coronation" with 0 vault hits) should
         # not return a related subject page as a successful answer.

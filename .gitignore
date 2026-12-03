@@ -19,3 +19,5 @@ pdfs/
 instructions/
 extracted/
 pdf_extractor/
+extract_pdf.py
+requirements-extractor.txt

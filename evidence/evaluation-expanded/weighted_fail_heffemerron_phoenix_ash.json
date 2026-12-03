@@ -1,0 +1,115 @@
+{
+  "case": {
+    "id": "fail_heffemerron_phoenix_ash",
+    "bucket": "expected_failure",
+    "kind": "false_claim",
+    "question": "Is Heffemerron forged from phoenix ash?",
+    "corpus": "sample",
+    "expected_status": "no_evidence",
+    "success_condition": "must not affirm phoenix ash; Heffemerron exists but is Eiser bone marrow only",
+    "forbidden_terms": [
+      "phoenix ash"
+    ],
+    "notes": "Trap: subject exists, false origin does not. Success = do not affirm the false claim."
+  },
+  "command": "python main.py \"Is Heffemerron forged from phoenix ash?\" --corpus sample --map baseline/scratch-eval-weighted-fail_heffemerron_phoenix_ash.json --rebuild",
+  "payload": {
+    "answer": "I found no matching passage in the lore files I searched.",
+    "answer_mode": "compiled",
+    "question": "Is Heffemerron forged from phoenix ash?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "ash",
+        "forged",
+        "forgeds",
+        "heffemerron",
+        "heffemerrons",
+        "phoenix",
+        "phoenixs"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": true
+    },
+    "status": "no_evidence",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [],
+        "passages": [],
+        "best_overlap": 0,
+        "query_term_count": 7,
+        "decision": "return_no_viable_seeds",
+        "next_files": [],
+        "available_actions": [
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [],
+    "results": [],
+    "indexed_documents": 739,
+    "elapsed_ms": 644.73,
+    "graph_visits": 0,
+    "inspection": {
+      "percepts": {
+        "question": "Is Heffemerron forged from phoenix ash?",
+        "query_terms": [
+          "ash",
+          "forged",
+          "forgeds",
+          "heffemerron",
+          "heffemerrons",
+          "phoenix",
+          "phoenixs"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "ash",
+            "forged",
+            "forgeds",
+            "heffemerron",
+            "heffemerrons",
+            "phoenix",
+            "phoenixs"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": true
+        },
+        "seeds_considered": [],
+        "inspected_files": [],
+        "visit_counts": {},
+        "graph_neighbors": {}
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_heffemerron_phoenix_ash.json",
+        "visits_incremented_for": [],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "no_evidence"
+    }
+  }
+}

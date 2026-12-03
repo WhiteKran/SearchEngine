@@ -1,0 +1,165 @@
+{
+  "case": {
+    "id": "obscure_jeff_orgamundy",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "Who is Jeff Orgamundy?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage calls him a washed-up child prodigy wizard",
+    "gold_terms": [
+      "prodigy",
+      "wizard"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+    ],
+    "notes": "Single-line PC stub."
+  },
+  "command": "python main.py \"Who is Jeff Orgamundy?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_jeff_orgamundy.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Jeff Orgamundy (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md (filename))\n- Washed up child prodigy wizard (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md, line 1)",
+    "answer_mode": "compiled",
+    "question": "Who is Jeff Orgamundy?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "jeff",
+        "jeffs",
+        "orgamundy",
+        "orgamundys"
+      ],
+      "seed_limit": 1,
+      "result_limit": null,
+      "round_limit": 8,
+      "identity_lookup": true,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md",
+            "line": -1,
+            "passage": "Jeff Orgamundy",
+            "overlap": 2,
+            "weight_bonus": 0.0,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md",
+            "line": 1,
+            "passage": "Washed up child prodigy wizard",
+            "overlap": 0,
+            "weight_bonus": 0.0,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 4,
+        "query_concept_count": 2,
+        "decision": "return_search_exhausted",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md",
+        "line": -1,
+        "passage": "Jeff Orgamundy",
+        "overlap": 2,
+        "weight_bonus": 0.0,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md",
+        "line": 1,
+        "passage": "Washed up child prodigy wizard",
+        "overlap": 0,
+        "weight_bonus": 0.0,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 654.76,
+    "graph_visits": 1,
+    "inspection": {
+      "percepts": {
+        "question": "Who is Jeff Orgamundy?",
+        "query_terms": [
+          "jeff",
+          "jeffs",
+          "orgamundy",
+          "orgamundys"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "jeff",
+            "jeffs",
+            "orgamundy",
+            "orgamundys"
+          ],
+          "seed_limit": 1,
+          "result_limit": null,
+          "round_limit": 8,
+          "identity_lookup": true,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md": []
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_jeff_orgamundy.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

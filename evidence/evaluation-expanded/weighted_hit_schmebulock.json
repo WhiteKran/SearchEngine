@@ -1,0 +1,790 @@
+{
+  "case": {
+    "id": "hit_schmebulock",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "Who is Schmebulock?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "status=found and cites the Schmebulock PC note",
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+    ]
+  },
+  "command": "python main.py \"Who is Schmebulock?\" --corpus sample --map baseline/scratch-eval-weighted-hit_schmebulock.json --rebuild",
+  "payload": {
+    "answer": "Retrieved lore passages\n\n- Schmebulock (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md (filename))\n- Schmebulock age 2000+??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 6)\n- Is Schmebulock really a Gnome? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 7)\n- Schmebulock true age??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 8)\n- Gruncle ford found my father and began experimenting on him causing him to draw more weirdness from bill cypher transforming an innocent gnome into a near god like snail capable chaos and when ford opens the interdimensional portal the council senses Gary as a threat to all mortals and exiles him to the astral plain with each attempt at escape he is punished with the loss of a memory becoming less himself years later small gnome appears out of nowhere during his punishment trial the two seem two know one another yet can\u2019t place each other Schmebulock senior now named Gary looks down at the gnome in confusion at what he is unknowing of his past life as a father. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 11)\n- Mean while Schmebulock, a child born before Gary's incarceration escaped the dying earth though the same interdimensional portal that Gary was sucked through. However, not having the same amount of power as his father he was not captured and imprisoned. He ended up being spat out on a war torn continent full of giant, and has been living on Falyimoar for thousands of years. He had no contact with his father until he stumbled upon a magical rock that transported him to the astral plane, where Gary was being tried for escaping his containment once again. Where he is unknowingly reunited with his father his memories stolen away by the council and his form changed drastically from his original. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 13)\n- **Onyx Angel Astor**, **Rune**. **Lucia**, **Amelia Blight** and **Vander Shrier** (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 1)\n- A small Gnome barbarian (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 2)\n- Is a bottom (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 3)\n- Has performance issues (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 4)\n- Only has half his wee wee wee (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 5)\n- Gary possible father??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 9)\n- Schmebulock, Rune. Lucia Blight, Onyx Angel Astor and Vander Shrier (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md, line 7)\n- Schmebulock, Rune. Lucia Blight, Amelia Blight and Vander Shrier (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md, line 5)\n- A undead copper dragonborn travelling with Schmebulock, Amelia Blight. Lucia Blight, Onyx Angel Astor and Vander Shrier (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md, line 1)\n- 5th-lvl Archon-Crystal-Dragonborn Wild Magic Sorcerer, son of Schmebulock (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md, line 1)\n- A party of travelers that consists of Rune, Onyx Angel Astor, Vander Shrier, Schmebulock, Amelia Blight, Lucia Blight, and Ingra Harrik. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md, line 1)\n- Schmebulock's Trial (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md, line 16)\n- The session begins with Schmebulock receiving a clue about Gary's whereabout, splitting from the party to pursue this information. The morning after the winter solstice Rune awakes to find Silver rocking back and forth while staring at the wall and muttering about saying not saying the right things to her father when she had the chance. A little while after dawn the party gathers, with Schmebulock still off on his own, and decide to leave town and make their way for Bunda before too much time passes, since the journey takes about a week by wagon. On the first night Lucia Blight kept watch and noticed some stone hands sticking out of the ground in the forest next to where they made camp. She approached them and investigated further, finding hands holding swords and a hand clutching a sizable clear gem. Deciding it is for the best to wait to investigate further she returned to camp as light snow began to fall. next for watch was Rune who was told about the hands by Lucia Blight and did not investigate them further, deciding to stay at the wagon as a the snow grew dense and difficult to see through. After Rune was Angel, who was not told about hands, and from the wagon saw a stone face that appeared to be screaming sticking out from the snow. Frightened by this face they stayed in the wagon, waiting for the snow to lighten. Finally was Silver. by the time she had been woken up the snow had subsided considerably and the tips of the stone fingers were barely visible. (Session Logs/1 2 2024.md, line 2)",
+    "answer_mode": "compiled",
+    "question": "Who is Schmebulock?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "schmebulock",
+        "schmebulocks"
+      ],
+      "seed_limit": 1,
+      "result_limit": null,
+      "round_limit": 8,
+      "identity_lookup": true,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": -1,
+            "passage": "Schmebulock",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 6,
+            "passage": "[[Schmebulock]] age 2000+???",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 7,
+            "passage": "Is [[Schmebulock]] really a [[gnomes|Gnome]]?",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 8,
+            "passage": "[[Schmebulock]] true age???",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 11,
+            "passage": "Gruncle ford found my father and began experimenting on him causing him to draw more weirdness from bill cypher transforming an innocent gnome into a near god like snail capable chaos and when ford opens the interdimensional portal the council senses [[Gary]] as a threat to all mortals and exiles him to the astral plain with each attempt at escape he is punished with the loss of a memory becoming less himself years later small gnome appears out of nowhere during his punishment trial the two seem two know one another yet can\u2019t place each other [[Schmebulock]] senior now named [[Gary]] looks down at the gnome in confusion at what he is unknowing of his past life as a father.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 13,
+            "passage": "Mean while [[Schmebulock]], a child born before Gary's incarceration escaped the dying earth though the same interdimensional portal that Gary was sucked through. However, not having the same amount of power as his father he was not captured and imprisoned. He ended up being spat out on a war torn continent full of giant, and has been living on Falyimoar for thousands of years. He had no contact with his father until he stumbled upon a magical rock that transported him to the astral plane, where Gary was being tried for escaping his containment once again. Where he is unknowingly reunited with his father his memories stolen away by the council and his form changed drastically from his original.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 1,
+            "passage": "**Onyx Angel Astor**, **Rune**. **Lucia**, **Amelia Blight** and **Vander Shrier**",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 2,
+            "passage": "A small [[gnomes|Gnome]] barbarian",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 3,
+            "passage": "Is a bottom",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 4,
+            "passage": "Has performance issues",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 5,
+            "passage": "Only has half his wee wee wee",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          },
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "line": 9,
+            "passage": "[[Gary]] possible father???",
+            "overlap": 0,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "line": 7,
+            "passage": "[[Schmebulock]], [[Rune]]. [[Lucia Blight]], [[Onyx Angel Astor]] and [[Vander Shrier]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "line": 5,
+            "passage": "[[Schmebulock]], [[Rune]]. [[Lucia Blight]], [[Amelia Blight]] and [[Vander Shrier]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 4,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "line": 1,
+            "passage": "A undead copper dragonborn travelling with [[Schmebulock]], [[Amelia Blight]]. [[Lucia Blight]], [[Onyx Angel Astor]] and [[Vander Shrier]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 5,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+            "line": 1,
+            "passage": "5th-lvl Archon-Crystal-Dragonborn Wild Magic Sorcerer, son of [[Schmebulock]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 6,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "line": 1,
+            "passage": "A party of travelers that consists of [[Rune]], [[Onyx Angel Astor]], [[Vander Shrier]], [[Schmebulock]], [[Amelia Blight]], [[Lucia Blight]], and [[Ingra Harrik]].",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Session Logs/1 2 2024.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 7,
+        "searched": [
+          "Session Logs/1 2 2024.md"
+        ],
+        "passages": [
+          {
+            "file": "Session Logs/1 2 2024.md",
+            "line": 2,
+            "passage": "The session begins with [[Schmebulock]] receiving a clue about [[Gary]]'s whereabout, splitting from the party to pursue this information. The morning after the winter solstice [[Rune]] awakes to find [[Silver]] rocking back and forth while staring at the wall and muttering about saying not saying the right things to her father when she had the chance. A little while after dawn the party gathers, with [[Schmebulock]] still off on his own, and decide to leave town and make their way for [[Bunda]] before too much time passes, since the journey takes about a week by wagon. On the first night [[Lucia Blight]] kept watch and noticed some stone hands sticking out of the ground in the forest next to where they made camp. She approached them and investigated further, finding hands holding swords and a hand clutching a sizable clear gem. Deciding it is for the best to wait to investigate further she returned to camp as light snow began to fall. next for watch was [[Rune]] who was told about the hands by [[Lucia Blight]] and did not investigate them further, deciding to stay at the wagon as a the snow grew dense and difficult to see through. After [[Rune]] was [[Onyx Angel Astor|Angel]], who was not told about hands, and from the wagon saw a stone face that appeared to be screaming sticking out from the snow. Frightened by this face they stayed in the wagon, waiting for the snow to lighten. Finally was [[Silver]]. by the time she had been woken up the snow had subsided considerably and the tips of the stone fingers were barely visible.",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 8,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "line": 16,
+            "passage": "[[Schmebulock's Trial]]",
+            "overlap": 1,
+            "weight_bonus": 0.08333333333333333,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 1,
+        "query_term_count": 2,
+        "query_concept_count": 1,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+      "Session Logs/1 2 2024.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": -1,
+        "passage": "Schmebulock",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "filename"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 6,
+        "passage": "[[Schmebulock]] age 2000+???",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 7,
+        "passage": "Is [[Schmebulock]] really a [[gnomes|Gnome]]?",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 8,
+        "passage": "[[Schmebulock]] true age???",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 11,
+        "passage": "Gruncle ford found my father and began experimenting on him causing him to draw more weirdness from bill cypher transforming an innocent gnome into a near god like snail capable chaos and when ford opens the interdimensional portal the council senses [[Gary]] as a threat to all mortals and exiles him to the astral plain with each attempt at escape he is punished with the loss of a memory becoming less himself years later small gnome appears out of nowhere during his punishment trial the two seem two know one another yet can\u2019t place each other [[Schmebulock]] senior now named [[Gary]] looks down at the gnome in confusion at what he is unknowing of his past life as a father.",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 13,
+        "passage": "Mean while [[Schmebulock]], a child born before Gary's incarceration escaped the dying earth though the same interdimensional portal that Gary was sucked through. However, not having the same amount of power as his father he was not captured and imprisoned. He ended up being spat out on a war torn continent full of giant, and has been living on Falyimoar for thousands of years. He had no contact with his father until he stumbled upon a magical rock that transported him to the astral plane, where Gary was being tried for escaping his containment once again. Where he is unknowingly reunited with his father his memories stolen away by the council and his form changed drastically from his original.",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 1,
+        "passage": "**Onyx Angel Astor**, **Rune**. **Lucia**, **Amelia Blight** and **Vander Shrier**",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 2,
+        "passage": "A small [[gnomes|Gnome]] barbarian",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 3,
+        "passage": "Is a bottom",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 4,
+        "passage": "Has performance issues",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 5,
+        "passage": "Only has half his wee wee wee",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+        "line": 9,
+        "passage": "[[Gary]] possible father???",
+        "overlap": 0,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+        "line": 7,
+        "passage": "[[Schmebulock]], [[Rune]]. [[Lucia Blight]], [[Onyx Angel Astor]] and [[Vander Shrier]]",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+        "line": 5,
+        "passage": "[[Schmebulock]], [[Rune]]. [[Lucia Blight]], [[Amelia Blight]] and [[Vander Shrier]]",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+        "line": 1,
+        "passage": "A undead copper dragonborn travelling with [[Schmebulock]], [[Amelia Blight]]. [[Lucia Blight]], [[Onyx Angel Astor]] and [[Vander Shrier]]",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+        "line": 1,
+        "passage": "5th-lvl Archon-Crystal-Dragonborn Wild Magic Sorcerer, son of [[Schmebulock]]",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+        "line": 1,
+        "passage": "A party of travelers that consists of [[Rune]], [[Onyx Angel Astor]], [[Vander Shrier]], [[Schmebulock]], [[Amelia Blight]], [[Lucia Blight]], and [[Ingra Harrik]].",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+        "line": 16,
+        "passage": "[[Schmebulock's Trial]]",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      },
+      {
+        "file": "Session Logs/1 2 2024.md",
+        "line": 2,
+        "passage": "The session begins with [[Schmebulock]] receiving a clue about [[Gary]]'s whereabout, splitting from the party to pursue this information. The morning after the winter solstice [[Rune]] awakes to find [[Silver]] rocking back and forth while staring at the wall and muttering about saying not saying the right things to her father when she had the chance. A little while after dawn the party gathers, with [[Schmebulock]] still off on his own, and decide to leave town and make their way for [[Bunda]] before too much time passes, since the journey takes about a week by wagon. On the first night [[Lucia Blight]] kept watch and noticed some stone hands sticking out of the ground in the forest next to where they made camp. She approached them and investigated further, finding hands holding swords and a hand clutching a sizable clear gem. Deciding it is for the best to wait to investigate further she returned to camp as light snow began to fall. next for watch was [[Rune]] who was told about the hands by [[Lucia Blight]] and did not investigate them further, deciding to stay at the wagon as a the snow grew dense and difficult to see through. After [[Rune]] was [[Onyx Angel Astor|Angel]], who was not told about hands, and from the wagon saw a stone face that appeared to be screaming sticking out from the snow. Frightened by this face they stayed in the wagon, waiting for the snow to lighten. Finally was [[Silver]]. by the time she had been woken up the snow had subsided considerably and the tips of the stone fingers were barely visible.",
+        "overlap": 1,
+        "weight_bonus": 0.08333333333333333,
+        "source_kind": "body"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 877.43,
+    "graph_visits": 8,
+    "inspection": {
+      "percepts": {
+        "question": "Who is Schmebulock?",
+        "query_terms": [
+          "schmebulock",
+          "schmebulocks"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "schmebulock",
+            "schmebulocks"
+          ],
+          "seed_limit": 1,
+          "result_limit": null,
+          "round_limit": 8,
+          "identity_lookup": true,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+          "Session Logs/1 2 2024.md",
+          "Session Logs/12 15 2023.md",
+          "Session Logs/12 29 2023.md",
+          "Session Logs/4 4 2024.md",
+          "Session Logs/9 30 2023.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+          "Session Logs/1 2 2024.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md": 1,
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md": 1,
+          "Session Logs/1 2 2024.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md": [
+            "Items/Contracts/Blood Pact of Non-Aggression.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Alador Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Amity Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Edric Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Emira Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Odalia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/The Blights.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Rules/Features/Panic Attack.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/Secrets Untold/Chapter 2 The Pact.md",
+            "Session Logs/Secrets Untold/Chapter 3 Sour Words.md",
+            "Session Logs/Secrets Untold/Chapter 4 Through the Dark.md",
+            "Session Logs/Secrets Untold/Chapter 5 The Giant Eye.md",
+            "Unfinished Loredrops/Nocedas.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md": [
+            "Items/Contracts/Blood Pact of Non-Aggression.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Nobility/Upper Nobles/Kings/King Typhos.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Local Festivals/Festival of the Sun's Rebirth.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/Misteltal.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Rules/Features/Panic Attack.md",
+            "Rules/Shorthand Terms/DC.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/12 15 2023.md",
+            "Session Logs/12 29 2023.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/Secrets Untold/Chapter 1 New Beginnings.md",
+            "Session Logs/Secrets Untold/Chapter 2 The Pact.md",
+            "Session Logs/Secrets Untold/Chapter 3 Sour Words.md",
+            "Session Logs/Secrets Untold/Chapter 4 Through the Dark.md",
+            "Session Logs/Secrets Untold/Chapter 7 Sweet Talks.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md": [
+            "Items/Contracts/Blood Pact of Non-Aggression.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Taspcell.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/12 15 2023.md",
+            "Session Logs/12 29 2023.md",
+            "Session Logs/Secrets Untold/Chapter 2 The Pact.md",
+            "Session Logs/Secrets Untold/Chapter 3 Sour Words.md",
+            "Session Logs/Secrets Untold/Chapter 6 Escape.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md": [
+            "Items/Lycanthrope Items/The Medallion of the Fallen Moon.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Inter-planar Beings/Gary.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Mommy Likey.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+            "Races/Humanoids/Mammals/Gnomes.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/12 15 2023.md",
+            "Session Logs/12 29 2023.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/9 30 2023.md",
+            "Session Logs/Schmebulock's Trial.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Rules/Ability Scores/Charisma.md",
+            "Rules/Ability Scores/Constitution.md",
+            "Rules/Shorthand Terms/HD.md",
+            "Rules/Shorthand Terms/HP.md",
+            "Rules/Skills/Arcana.md",
+            "Rules/Skills/History.md",
+            "Rules/Skills/Intimidation.md",
+            "Rules/Skills/Persuasion.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Ingra Harrik.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Session Logs/4 4 2024.md"
+          ],
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md": [
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Inkblight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Empires/Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Fallen/The Republic of Valstrom.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Burgdalin.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Galmoer.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Governments/Kingdoms/The Kingdom of Phantonis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/Plague of 1302.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Blood Moon Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Curse of Lycanthropy.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/The Splintering Schism.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Thorillking Archipelago.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Galmoer/Freihao.md",
+            "Session Logs/1 2 2024.md",
+            "Session Logs/12 15 2023.md",
+            "Session Logs/12 29 2023.md",
+            "Session Logs/4 4 2024.md",
+            "Session Logs/9 30 2023.md",
+            "Session Logs/Schmebulock's Trial.md"
+          ],
+          "Session Logs/1 2 2024.md": [
+            "Items/Clothing and Armor/Boots of Elven Kind.md",
+            "Items/Clothing and Armor/Boots of the Winterlands.md",
+            "Items/Weapons/Magical/Sun Blade.md",
+            "Items/Wondrous Items/Homebrew/Endless Chicken.md",
+            "Items/Wondrous Items/Homebrew/Equipment/The Bone Wand.md",
+            "Items/Wondrous Items/Homebrew/Equipment/The Parrot Necklace.md",
+            "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+            "Items/Wondrous Items/Non-homebrew/Gloves of Thievery.md",
+            "Items/Wondrous Items/Non-homebrew/Periapt of Health.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Ingra Harrik.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Reoccurring NPCs/Companion NPCs/Shiers/Vander Shrier.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Inter-planar Beings/Gary.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Silver.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Months/Primis.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/Captials/Bunda/Bunda.md",
+            "Magic/Spells/1st Level/Charm Person.md",
+            "Magic/Spells/1st Level/Identify.md",
+            "Magic/Spells/1st Level/Shape Water.md",
+            "Magic/Spells/3rd Level/Speak with Dead.md",
+            "Magic/Spells/5th Level/Contact Other Plane.md",
+            "Races/Humanoids/Reptilians/Dragonborn.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_schmebulock.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Onyx Angel Astor.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Rune.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Shmebulysses Q. Locke the IV.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/The Legion of Light.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Time/Timeline.md",
+          "Session Logs/1 2 2024.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}

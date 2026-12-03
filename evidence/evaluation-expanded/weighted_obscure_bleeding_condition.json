@@ -1,0 +1,368 @@
+{
+  "case": {
+    "id": "obscure_bleeding_condition",
+    "bucket": "obscure_probe",
+    "kind": "obscure_probe",
+    "question": "What happens each turn to a creature with the Bleeding condition, and how can it be stopped?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "gold hit if passage mentions damage dice or Medicine DC",
+    "gold_terms": [
+      "1d6",
+      "medicine"
+    ],
+    "gold_files": [
+      "Rules/Conditions/Bleeding.md"
+    ]
+  },
+  "command": "python main.py \"What happens each turn to a creature with the Bleeding condition, and how can it be stopped?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_bleeding_condition.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- A bleeding creature takes 1d6 slashing or piercing damage at the start of its turn and has disadvantage on constitution saving throws. (Rules/Conditions/Bleeding.md, line 2)\n- The bleeding condition is inflicted when a melee attack made with a slashing or piercing weapon deals its maximum damage. (Rules/Conditions/Bleeding.md, line 4)\n- Bleeding may be remedied with a successful DC 12 medicine check or by healing the creature. (Rules/Conditions/Bleeding.md, line 6)\n- Creatures without blood are immune to this condition. (Rules/Conditions/Bleeding.md, line 8)\n- Conditions (Rules/Conditions/Bleeding.md (folder: Conditions))\n\nThe strongest passage leaves these terms unresolved: condition, conditions, it, stopped, stoppeds.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What happens each turn to a creature with the Bleeding condition, and how can it be stopped?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "bleeding",
+        "bleedings",
+        "condition",
+        "conditions",
+        "creature",
+        "creatures",
+        "it",
+        "stopped",
+        "stoppeds",
+        "turn",
+        "turns"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "passages": [
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 2,
+            "passage": "A bleeding creature takes 1d6 slashing or piercing damage at the start of its turn and has disadvantage on constitution saving throws.",
+            "overlap": 3,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 4,
+            "passage": "The bleeding condition is inflicted when a melee attack made with a slashing or piercing weapon deals its maximum damage.",
+            "overlap": 2,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 6,
+            "passage": "Bleeding may be remedied with a successful DC 12 medicine check or by healing the creature.",
+            "overlap": 2,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 8,
+            "passage": "Creatures without blood are immune to this condition.",
+            "overlap": 2,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": -101,
+            "passage": "Conditions",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "folder"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": -1,
+            "passage": "Bleeding",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "filename"
+          },
+          {
+            "file": "Rules/Conditions/Bleeding.md",
+            "line": 1,
+            "passage": "**Bleeding**",
+            "overlap": 1,
+            "weight_bonus": 0.05,
+            "source_kind": "body"
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 11,
+        "query_concept_count": 6,
+        "decision": "search_neighbors",
+        "next_files": [
+          "Magic/Spells/Cantrips/Clot.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Magic/Spells/Cantrips/Clot.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Spells/Cantrips/Clot.md",
+            "line": 8,
+            "passage": "A wounded creature you rub the paste on stops [[bleeding]] from anywhere you applied the paste and the wound scabs over in an instant. The creature regains a number of [[hp|hit points]] equal to 1d4 + your [[spellcasting]] ability modifier.",
+            "overlap": 2,
+            "weight_bonus": 0.06666666666666667
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 11,
+        "query_concept_count": 6,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Magic/Schools/Transmutation.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Magic/Schools/Transmutation.md"
+        ],
+        "passages": [
+          {
+            "file": "Magic/Schools/Transmutation.md",
+            "line": 1,
+            "passage": "The [[Transmutation]] school of magic consisted of\u00a0spells that changed the physical properties of some creature, thing, or condition. The school was previously known as alteration. A wizard who specialized in [[Transmutation]] was known as a transmuter.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 3,
+        "query_term_count": 11,
+        "query_concept_count": 6,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      }
+    ],
+    "inspected": [
+      "Magic/Schools/Transmutation.md",
+      "Magic/Spells/Cantrips/Clot.md",
+      "Rules/Conditions/Bleeding.md"
+    ],
+    "results": [
+      {
+        "file": "Rules/Conditions/Bleeding.md",
+        "line": 2,
+        "passage": "A bleeding creature takes 1d6 slashing or piercing damage at the start of its turn and has disadvantage on constitution saving throws.",
+        "overlap": 3,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Conditions/Bleeding.md",
+        "line": 4,
+        "passage": "The bleeding condition is inflicted when a melee attack made with a slashing or piercing weapon deals its maximum damage.",
+        "overlap": 2,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Conditions/Bleeding.md",
+        "line": 6,
+        "passage": "Bleeding may be remedied with a successful DC 12 medicine check or by healing the creature.",
+        "overlap": 2,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Conditions/Bleeding.md",
+        "line": 8,
+        "passage": "Creatures without blood are immune to this condition.",
+        "overlap": 2,
+        "weight_bonus": 0.05,
+        "source_kind": "body"
+      },
+      {
+        "file": "Rules/Conditions/Bleeding.md",
+        "line": -101,
+        "passage": "Conditions",
+        "overlap": 1,
+        "weight_bonus": 0.05,
+        "source_kind": "folder"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 903.74,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What happens each turn to a creature with the Bleeding condition, and how can it be stopped?",
+        "query_terms": [
+          "bleeding",
+          "bleedings",
+          "condition",
+          "conditions",
+          "creature",
+          "creatures",
+          "it",
+          "stopped",
+          "stoppeds",
+          "turn",
+          "turns"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors",
+        "search_next_seed"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "bleeding",
+            "bleedings",
+            "condition",
+            "conditions",
+            "creature",
+            "creatures",
+            "it",
+            "stopped",
+            "stoppeds",
+            "turn",
+            "turns"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Rules/Conditions/Bleeding.md",
+          "Items/Lycanthrope Items/The Set of the Bear/Bear Set.md",
+          "Items/Lycanthrope Items/The Set of the Panther/Panther Set.md",
+          "Items/Lycanthrope Items/The Set of the Wolf/Wolf Set.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Bosses/Lich.md",
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Fauna/Vertebrates/Dragons/Red/Ancient Red Dragon.md",
+          "Magic/Spells/2nd Level/Lesser Restoration.md",
+          "Magic/Spells/2nd Level/Mikes Hard Lemonade.md",
+          "Magic/Spells/5th Level/Cloudkill.md",
+          "Magic/Spells/Cantrips/Chill Touch.md",
+          "Session Logs/12 15 2023.md",
+          "Rules/Conditions/Prone.md"
+        ],
+        "inspected_files": [
+          "Magic/Schools/Transmutation.md",
+          "Magic/Spells/Cantrips/Clot.md",
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "visit_counts": {
+          "Magic/Schools/Transmutation.md": 1,
+          "Magic/Spells/Cantrips/Clot.md": 1,
+          "Rules/Conditions/Bleeding.md": 1
+        },
+        "graph_neighbors": {
+          "Magic/Schools/Transmutation.md": [
+            "Magic/Magic in Agriculture.md",
+            "Magic/Spells/1st Level/Bloom.md",
+            "Magic/Spells/1st Level/Conjure Rain.md",
+            "Magic/Spells/1st Level/Degrease.md",
+            "Magic/Spells/1st Level/Flay.md",
+            "Magic/Spells/1st Level/Polish.md",
+            "Magic/Spells/1st Level/Season.md",
+            "Magic/Spells/1st Level/Shape Water.md",
+            "Magic/Spells/1st Level/Wax.md",
+            "Magic/Spells/2nd Level/Dehydrate.md",
+            "Magic/Spells/2nd Level/Levitate.md",
+            "Magic/Spells/3rd Level/Fly.md",
+            "Magic/Spells/3rd Level/Gaseous Form.md",
+            "Magic/Spells/3rd Level/Plant Growth.md",
+            "Magic/Spells/3rd Level/Water Breathing.md",
+            "Magic/Spells/5th Level/Reincarnate.md",
+            "Magic/Spells/8th Level/Control Weather.md",
+            "Magic/Spells/Cantrips/Carbonate.md",
+            "Magic/Spells/Cantrips/Clot.md",
+            "Magic/Spells/Cantrips/Knot.md",
+            "Magic/Spells/Cantrips/Soup.md"
+          ],
+          "Magic/Spells/Cantrips/Clot.md": [
+            "Magic/Schools/Transmutation.md",
+            "Rules/Combat/spellcasting.md",
+            "Rules/Conditions/Bleeding.md",
+            "Rules/Shorthand Terms/HP.md"
+          ],
+          "Rules/Conditions/Bleeding.md": [
+            "Items/Weapons/Magical/The Bleeding Edge.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Lists/Conditions List.md",
+            "Magic/Spells/Cantrips/Clot.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-obscure_bleeding_condition.json",
+        "visits_incremented_for": [
+          "Magic/Schools/Transmutation.md",
+          "Magic/Spells/Cantrips/Clot.md",
+          "Rules/Conditions/Bleeding.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

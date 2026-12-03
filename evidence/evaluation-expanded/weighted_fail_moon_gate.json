@@ -1,0 +1,258 @@
+{
+  "case": {
+    "id": "fail_moon_gate",
+    "bucket": "expected_failure",
+    "kind": "difficult_misleading",
+    "question": "What opens the Moon Gate?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "passage must mention Moon Gate and a key or opening mechanism; lexical distractors alone fail",
+    "gold_terms": [
+      "moon gate",
+      "key"
+    ],
+    "expect_success": false,
+    "notes": "No Moon Gate canon in sample/; Bag of Holding-style distractors are failures."
+  },
+  "command": "python main.py \"What opens the Moon Gate?\" --corpus sample --map baseline/scratch-eval-weighted-fail_moon_gate.json --rebuild",
+  "payload": {
+    "answer": "Partially supporting passages (low confidence)\n\n- Placing a bag of holding inside an extradimensional space created by a\u00a0Handy Haversack, Portable Hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Bag of Holding.md, line 5)\n- Placing the haversack inside an extradimensional space created by a\u00a0Bag of Holding,\u00a0Portable Hole,\u00a0or similar item instantly destroys both items and opens a gate to the\u00a0Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Handy Haversack.md, line 7)\n- Placing a portable hole inside an extradimensional space created by a\u00a0Bag of Holding, Handy Haversack or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Portable Hole.md, line 9)\n\nThe strongest passage leaves these terms unresolved: moon, moons.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
+    "answer_mode": "compiled",
+    "question": "What opens the Moon Gate?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "gate",
+        "gates",
+        "moon",
+        "moons",
+        "open",
+        "opens"
+      ],
+      "seed_limit": 1,
+      "result_limit": 5,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": false,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "partial_support",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+            "line": 5,
+            "passage": "Placing a bag of holding inside an extradimensional space created by a\u00a0[[Handy Haversack]], [[Portable Hole]], or similar item instantly destroys both items and opens a gate to the [[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the [[Astral Plane]]. The gate then closes. The gate is one-way only and can't be reopened.",
+            "overlap": 2,
+            "weight_bonus": 0.08333333333333333
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 6,
+        "query_concept_count": 3,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 2,
+        "searched": [
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+            "line": 7,
+            "passage": "Placing the haversack inside an extradimensional space created by a\u00a0[[Bag of Holding]],\u00a0[[Portable Hole]],\u00a0or similar item instantly destroys both items and opens a gate to the\u00a0[[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
+            "overlap": 2,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 6,
+        "query_concept_count": 3,
+        "decision": "follow_wikilink",
+        "next_files": [
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+        ],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors",
+          "search_next_seed"
+        ]
+      },
+      {
+        "round": 3,
+        "searched": [
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+        ],
+        "passages": [
+          {
+            "file": "Items/Wondrous Items/Non-homebrew/Portable Hole.md",
+            "line": 9,
+            "passage": "Placing a portable hole inside an extradimensional space created by a\u00a0[[Bag of Holding]], [[Handy Haversack]] or similar item instantly destroys both items and opens a gate to the [[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
+            "overlap": 2,
+            "weight_bonus": 0.05
+          }
+        ],
+        "best_overlap": 2,
+        "query_term_count": 6,
+        "query_concept_count": 3,
+        "decision": "return_round_limit",
+        "next_files": [],
+        "available_actions": [
+          "search_selected_files",
+          "return_evidence",
+          "return_partial_support",
+          "return_no_evidence",
+          "follow_wikilink",
+          "search_neighbors"
+        ]
+      }
+    ],
+    "inspected": [
+      "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+      "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+      "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+    ],
+    "results": [
+      {
+        "file": "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+        "line": 5,
+        "passage": "Placing a bag of holding inside an extradimensional space created by a\u00a0[[Handy Haversack]], [[Portable Hole]], or similar item instantly destroys both items and opens a gate to the [[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the [[Astral Plane]]. The gate then closes. The gate is one-way only and can't be reopened.",
+        "overlap": 2,
+        "weight_bonus": 0.08333333333333333
+      },
+      {
+        "file": "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+        "line": 7,
+        "passage": "Placing the haversack inside an extradimensional space created by a\u00a0[[Bag of Holding]],\u00a0[[Portable Hole]],\u00a0or similar item instantly destroys both items and opens a gate to the\u00a0[[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
+        "overlap": 2,
+        "weight_bonus": 0.05
+      },
+      {
+        "file": "Items/Wondrous Items/Non-homebrew/Portable Hole.md",
+        "line": 9,
+        "passage": "Placing a portable hole inside an extradimensional space created by a\u00a0[[Bag of Holding]], [[Handy Haversack]] or similar item instantly destroys both items and opens a gate to the [[Astral Plane]]. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened.",
+        "overlap": 2,
+        "weight_bonus": 0.05
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 723.8,
+    "graph_visits": 3,
+    "inspection": {
+      "percepts": {
+        "question": "What opens the Moon Gate?",
+        "query_terms": [
+          "gate",
+          "gates",
+          "moon",
+          "moons",
+          "open",
+          "opens"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "search_selected_files",
+        "return_evidence",
+        "return_partial_support",
+        "return_no_evidence",
+        "follow_wikilink",
+        "search_neighbors"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "gate",
+            "gates",
+            "moon",
+            "moons",
+            "open",
+            "opens"
+          ],
+          "seed_limit": 1,
+          "result_limit": 5,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": false,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+        ],
+        "inspected_files": [
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+        ],
+        "visit_counts": {
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md": 1,
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md": 1,
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md": 1
+        },
+        "graph_neighbors": {
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md": [
+            "Items/Wondrous Items/Homebrew/Equipment/Bag of Delivery.md",
+            "Items/Wondrous Items/Homebrew/Equipment/Guild Bags.md",
+            "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+            "Items/Wondrous Items/Non-homebrew/Portable Hole.md",
+            "Locations/Planes/Astral Plane.md",
+            "Session Logs/1 2 2024.md"
+          ],
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md": [
+            "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+            "Items/Wondrous Items/Non-homebrew/Portable Hole.md",
+            "Locations/Planes/Astral Plane.md"
+          ],
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md": [
+            "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+            "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+            "Locations/Planes/Astral Plane.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-fail_moon_gate.json",
+        "visits_incremented_for": [
+          "Items/Wondrous Items/Non-homebrew/Bag of Holding.md",
+          "Items/Wondrous Items/Non-homebrew/Handy Haversack.md",
+          "Items/Wondrous Items/Non-homebrew/Portable Hole.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "partial_support"
+    }
+  }
+}

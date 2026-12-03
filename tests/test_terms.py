@@ -40,6 +40,11 @@ class TermsTests(unittest.TestCase):
         self.assertEqual(concept_overlap(tokens, terms("Dragons")), 1)
         self.assertEqual(concept_overlap(tokens, terms("dragon coronation")), 2)
 
+    def test_attune_aligns_with_attunement(self):
+        query = terms("How many magic items can a creature attune to?")
+        title = terms("Attunement")
+        self.assertTrue(title <= query)
+
 
 if __name__ == "__main__":
     unittest.main()

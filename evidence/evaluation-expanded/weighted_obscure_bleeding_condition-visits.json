@@ -1,0 +1,9 @@
+{
+  "corpus": "sample",
+  "weighted": true,
+  "inspected_visits": {
+    "Magic/Schools/Transmutation.md": 1,
+    "Magic/Spells/Cantrips/Clot.md": 1,
+    "Rules/Conditions/Bleeding.md": 1
+  }
+}

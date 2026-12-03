@@ -1,0 +1,173 @@
+{
+  "case": {
+    "id": "hit_falyimoar_former_name",
+    "bucket": "expected_hit",
+    "kind": "ordinary_success",
+    "question": "What was the continent Falyimoar called before that name?",
+    "corpus": "sample",
+    "expected_status": "found",
+    "success_condition": "retrieved Phaedra/Falyimoar note establishing the former name",
+    "gold_terms": [
+      "phaedra"
+    ],
+    "gold_files": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+    ]
+  },
+  "command": "python main.py \"What was the continent Falyimoar called before that name?\" --corpus sample --map baseline/scratch-eval-weighted-hit_falyimoar_former_name.json --rebuild",
+  "payload": {
+    "answer": "Names from vault folders and filenames\n\n- Phaedra (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md (filename))",
+    "answer_mode": "compiled",
+    "question": "What was the continent Falyimoar called before that name?",
+    "plan": {
+      "action": "search",
+      "terms": [
+        "before",
+        "befores",
+        "called",
+        "calleds",
+        "continent",
+        "continents",
+        "falyimoar",
+        "falyimoars",
+        "name",
+        "names"
+      ],
+      "seed_limit": 1,
+      "result_limit": null,
+      "round_limit": 3,
+      "identity_lookup": false,
+      "rules_lookup": false,
+      "catalog_lookup": true,
+      "count_lookup": false,
+      "evaluate_lookup": false
+    },
+    "status": "found",
+    "rounds": [
+      {
+        "round": 1,
+        "searched": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+        ],
+        "passages": [
+          {
+            "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+            "line": -1,
+            "passage": "Phaedra",
+            "overlap": 4,
+            "weight_bonus": 0.0,
+            "source_kind": "filename",
+            "catalog_root": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar"
+          }
+        ],
+        "best_overlap": 4,
+        "query_term_count": 10,
+        "decision": "return_catalog",
+        "next_files": [],
+        "available_actions": [
+          "return_evidence"
+        ]
+      }
+    ],
+    "inspected": [
+      "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+    ],
+    "results": [
+      {
+        "file": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md",
+        "line": -1,
+        "passage": "Phaedra",
+        "overlap": 4,
+        "weight_bonus": 0.0,
+        "source_kind": "filename",
+        "catalog_root": "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar"
+      }
+    ],
+    "indexed_documents": 739,
+    "elapsed_ms": 480.6,
+    "graph_visits": 1,
+    "inspection": {
+      "percepts": {
+        "question": "What was the continent Falyimoar called before that name?",
+        "query_terms": [
+          "before",
+          "befores",
+          "called",
+          "calleds",
+          "continent",
+          "continents",
+          "falyimoar",
+          "falyimoars",
+          "name",
+          "names"
+        ],
+        "indexed_documents": 739,
+        "map_exists_before_query": true,
+        "rebuild_requested": true,
+        "weighted_ranking": true
+      },
+      "available_actions": [
+        "return_evidence"
+      ],
+      "relevant_state": {
+        "plan": {
+          "action": "search",
+          "terms": [
+            "before",
+            "befores",
+            "called",
+            "calleds",
+            "continent",
+            "continents",
+            "falyimoar",
+            "falyimoars",
+            "name",
+            "names"
+          ],
+          "seed_limit": 1,
+          "result_limit": null,
+          "round_limit": 3,
+          "identity_lookup": false,
+          "rules_lookup": false,
+          "catalog_lookup": true,
+          "count_lookup": false,
+          "evaluate_lookup": false
+        },
+        "seeds_considered": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+        ],
+        "inspected_files": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+        ],
+        "visit_counts": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md": 1
+        },
+        "graph_neighbors": {
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md": [
+            "Items/Divine Relics/The Phoenix Crown.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Burgdalin NPCs/Evil Guys/Sudim.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/Children of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Silver.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Cities/J\u00f6tniris.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Falyimoar.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/History/War of the Stars.md",
+            "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Regions/The Magical Exclusion Zone/Magical Exclusion Zone.md",
+            "Races/Gods/Dead/J\u00f6tnar.md",
+            "Races/Humanoids/Mammals/Clans/Goblinoids/Goblins.md",
+            "Races/Humanoids/Mammals/Eiser.md"
+          ]
+        }
+      },
+      "environment_effects": {
+        "map_path": "D:\\Senior_Year\\CS-4300\\Final\\baseline\\scratch-eval-weighted-hit_falyimoar_former_name.json",
+        "visits_incremented_for": [
+          "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
+        ],
+        "map_written": true,
+        "corpus_files_modified": false
+      },
+      "terminal_condition": "found"
+    }
+  }
+}
