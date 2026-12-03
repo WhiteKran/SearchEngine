@@ -16,7 +16,7 @@
       "Misc Lore/The Death of a Mortal.md"
     ]
   },
-  "command": "python main.py \"After a mortal dies, what path does the soul take before plane assignment?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_death_of_mortal.json --rebuild",
+  "command": "python main.py \"After a mortal dies, what path does the soul take before plane assignment?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_death_of_mortal.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -79,7 +79,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 536.81,
+    "elapsed_ms": 483.97,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

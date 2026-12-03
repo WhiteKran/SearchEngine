@@ -11,7 +11,7 @@
       "Rules/Skills/Stealth.md"
     ]
   },
-  "command": "python main.py \"What are the rules for stealth?\" --corpus sample --map baseline/scratch-eval-weighted-hit_stealth_rules.json --rebuild",
+  "command": "python main.py \"What are the rules for stealth?\" --corpus sample --map baseline/scratch-eval-weighted-hit_stealth_rules.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved rules excerpts\n\n- Stealth (Rules/Skills/Stealth.md (filename))\n- Make a Dexterity (Stealth) check when you attempt to conceal yourself from enemies, slink past guards, slip away without being noticed, or sneak up on someone without being seen or heard. (Rules/Skills/Stealth.md, line 1)\n- Skill (Rules/Skills/Stealth.md, line 3)\n- Dexterity (Rules/Skills/Stealth.md, line 4)",
     "answer_mode": "compiled",
@@ -126,7 +126,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 536.41,
+    "elapsed_ms": 535.05,
     "graph_visits": 1,
     "inspection": {
       "percepts": {

@@ -8,7 +8,7 @@
     "expected_status": "no_evidence",
     "success_condition": "status=no_evidence; Eclipse Concordat does not appear in the vault"
   },
-  "command": "python main.py \"Who signed the Eclipse Concordat?\" --corpus sample --map baseline/scratch-eval-weighted-fail_eclipse_concordat.json --rebuild",
+  "command": "python main.py \"Who signed the Eclipse Concordat?\" --corpus sample --map baseline/scratch-eval-weighted-fail_eclipse_concordat.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -55,7 +55,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 537.91,
+    "elapsed_ms": 497.07,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

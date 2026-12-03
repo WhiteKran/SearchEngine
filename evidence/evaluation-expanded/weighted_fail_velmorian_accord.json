@@ -8,7 +8,7 @@
     "expected_status": "no_evidence",
     "success_condition": "status=no_evidence; Velmorian does not appear in the vault"
   },
-  "command": "python main.py \"What are the terms of the Velmorian Accord?\" --corpus sample --map baseline/scratch-eval-weighted-fail_velmorian_accord.json --rebuild",
+  "command": "python main.py \"What are the terms of the Velmorian Accord?\" --corpus sample --map baseline/scratch-eval-weighted-fail_velmorian_accord.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -54,7 +54,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 536.52,
+    "elapsed_ms": 487.3,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

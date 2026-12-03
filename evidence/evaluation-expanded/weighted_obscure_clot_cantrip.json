@@ -15,7 +15,7 @@
       "Magic/Spells/Cantrips/Clot.md"
     ]
   },
-  "command": "python main.py \"What does the Clot cantrip do to bleeding wounds?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_clot_cantrip.json --rebuild",
+  "command": "python main.py \"What does the Clot cantrip do to bleeding wounds?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_clot_cantrip.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved lore passages\n\n- A wounded creature you rub the paste on stops bleeding from anywhere you applied the paste and the wound scabs over in an instant. The creature regains a number of hit points equal to 1d4 + your spellcasting ability modifier. (Magic/Spells/Cantrips/Clot.md, line 8)\n- Cantrips (Magic/Spells/Cantrips/Clot.md (folder: Cantrips))\n- Clot (Magic/Spells/Cantrips/Clot.md (filename))\n- _Cantrip Transmutation_ (Magic/Spells/Cantrips/Clot.md, line 1)\n- Cantrip (Magic/Spells/Cantrips/Clot.md, line 13)\n\nThe strongest passage leaves these terms unresolved: cantrip, cantrips.",
     "answer_mode": "compiled",
@@ -318,7 +318,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 710.93,
+    "elapsed_ms": 650.44,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

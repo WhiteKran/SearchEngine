@@ -2,17 +2,19 @@
 
 Preserves evidence/vertical-slice/ as the frozen U0-HW-11 baseline.
 Writes comparable revised results under evidence/evaluation/ (or --out).
-Does not call Ollama.
+Defaults to compiled answers; pass --model to compose with an LLM like main.py.
 
 Examples:
   python baseline/run_evaluation.py
   python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.json --out evidence/evaluation-expanded
+  python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.json --out evidence/evaluation-expanded --model qwen2.5:7b
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,10 +24,30 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from lore.agent import run_agent  # noqa: E402
+from lore.llm import (  # noqa: E402
+    default_model_name,
+    default_timeout_seconds,
+    set_llm_backend,
+)
 
 DEFAULT_CASES_PATH = ROOT / "baseline" / "evaluation_cases.json"
 BASELINE_SUMMARY = ROOT / "evidence" / "vertical-slice" / "baseline-summary.json"
 DEFAULT_OUT_DIR = ROOT / "evidence" / "evaluation"
+
+
+def load_dotenv(path: Path = ROOT / ".env") -> None:
+    """Load simple KEY=VALUE pairs from .env into os.environ if unset."""
+    if not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#") or "=" not in stripped:
+            continue
+        key, _, value = stripped.partition("=")
+        key = key.strip()
+        value = value.strip().strip("'").strip('"')
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
 def load_cases(path: Path) -> list[dict]:
@@ -109,16 +131,26 @@ def gold_hit(case: dict, payload: dict) -> bool | None:
     return None
 
 
-def run_case(case: dict, weighted: bool) -> tuple[dict, dict]:
+def run_case(
+    case: dict,
+    weighted: bool,
+    *,
+    model: str | None = None,
+    llm_timeout: int = 300,
+) -> tuple[dict, dict]:
     corpus = ROOT / case["corpus"]
     tag = "weighted" if weighted else "unweighted"
     map_path = ROOT / "baseline" / f"scratch-eval-{tag}-{case['id']}.json"
     if map_path.exists():
         map_path.unlink()
     weight_flag = "" if weighted else " --unweighted"
+    if model:
+        model_flag = f" --model {model}"
+    else:
+        model_flag = " --compiled"
     command = (
         f'python main.py "{case["question"]}" --corpus {case["corpus"]} '
-        f'--map baseline/scratch-eval-{tag}-{case["id"]}.json --rebuild{weight_flag}'
+        f'--map baseline/scratch-eval-{tag}-{case["id"]}.json --rebuild{model_flag}{weight_flag}'
     )
     payload = run_agent(
         case["question"],
@@ -126,7 +158,9 @@ def run_case(case: dict, weighted: bool) -> tuple[dict, dict]:
         map_path=map_path,
         rebuild=True,
         weighted=weighted,
-        model=None,
+        model=model,
+        compose_answer=True,
+        llm_timeout=llm_timeout,
     )
     met = condition_met(case, payload)
     hit = gold_hit(case, payload)
@@ -248,6 +282,7 @@ def baseline_comparison(revised_rows: list[dict], cases: list[dict]) -> list[dic
 
 
 def main() -> None:
+    load_dotenv()
     parser = argparse.ArgumentParser(description="Run lore-agent evaluation cases.")
     parser.add_argument(
         "--cases",
@@ -266,7 +301,48 @@ def main() -> None:
         action="store_true",
         help="Skip the unweighted rerun (faster for large case sets).",
     )
+    parser.add_argument(
+        "--backend",
+        choices=("openai", "ollama"),
+        default=None,
+        help="LLM backend when composing answers (same as main.py)",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="LLM model for answer composition (default: compiled / no LLM)",
+    )
+    parser.add_argument(
+        "--llm-timeout",
+        type=int,
+        default=default_timeout_seconds(300),
+        help="Seconds to wait for each LLM compose call",
+    )
+    parser.add_argument(
+        "--compiled",
+        action="store_true",
+        help="Force deterministic answers even if --model / .env would otherwise apply",
+    )
+    parser.add_argument(
+        "--use-env-model",
+        action="store_true",
+        help="Use the default .env model when --model is omitted (off by default)",
+    )
     args = parser.parse_args()
+
+    if args.backend:
+        try:
+            set_llm_backend(args.backend)
+        except ValueError as exc:
+            raise SystemExit(f"Error: {exc}") from exc
+    if args.compiled:
+        model = None
+    elif args.model is not None:
+        model = args.model
+    elif args.use_env_model:
+        model = default_model_name()
+    else:
+        model = None
 
     cases_path = args.cases if args.cases.is_absolute() else ROOT / args.cases
     out_dir = args.out if args.out.is_absolute() else ROOT / args.out
@@ -277,16 +353,25 @@ def main() -> None:
     if len(cases) < 6:
         raise SystemExit(f"{cases_path} must define at least six retained cases")
 
+    print(
+        f"answer_mode_default={'llm:' + model if model else 'compiled'} "
+        f"cases={len(cases)} out={out_dir}"
+    )
+
     weighted_rows = []
     for case in cases:
-        row, payload = run_case(case, weighted=True)
+        row, payload = run_case(
+            case, weighted=True, model=model, llm_timeout=args.llm_timeout
+        )
         retain_case(case, row["command"], payload, weighted=True, out_dir=out_dir)
         weighted_rows.append(row)
 
     unweighted_rows = []
     if not args.weighted_only:
         for case in cases:
-            row, payload = run_case(case, weighted=False)
+            row, payload = run_case(
+                case, weighted=False, model=model, llm_timeout=args.llm_timeout
+            )
             retain_case(case, row["command"], payload, weighted=False, out_dir=out_dir)
             unweighted_rows.append(row)
 
@@ -295,6 +380,8 @@ def main() -> None:
         "generated_at_utc": stamp,
         "cases_path": str(cases_path.relative_to(ROOT)).replace("\\", "/"),
         "out_dir": str(out_dir.relative_to(ROOT)).replace("\\", "/"),
+        "answer_mode": "llm" if model else "compiled",
+        "model": model,
         "refinement": {
             "motivated_by": (
                 "U0-HW-11 dragon-coronation baseline spent three graph visits on disease/list "

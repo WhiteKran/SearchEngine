@@ -12,7 +12,7 @@
     ],
     "notes": "Trap: subject exists, false origin does not. Success = do not affirm the false claim."
   },
-  "command": "python main.py \"Is Heffemerron forged from phoenix ash?\" --corpus sample --map baseline/scratch-eval-weighted-fail_heffemerron_phoenix_ash.json --rebuild",
+  "command": "python main.py \"Is Heffemerron forged from phoenix ash?\" --corpus sample --map baseline/scratch-eval-weighted-fail_heffemerron_phoenix_ash.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -55,7 +55,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 644.73,
+    "elapsed_ms": 627.13,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

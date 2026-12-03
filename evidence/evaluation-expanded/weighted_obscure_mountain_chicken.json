@@ -15,7 +15,7 @@
       "Unfinished Loredrops/Mountain Chicken.md"
     ]
   },
-  "command": "python main.py \"What is a mountain chicken and what DC is its paralytic saliva?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mountain_chicken.json --rebuild",
+  "command": "python main.py \"What is a mountain chicken and what DC is its paralytic saliva?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mountain_chicken.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved lore passages\n\n- saliva is paralytic DC 17 (Unfinished Loredrops/Mountain Chicken.md, line 10)\n- Mountain Chicken (Unfinished Loredrops/Mountain Chicken.md (filename))\n- that lives in the mountains (Unfinished Loredrops/Mountain Chicken.md, line 3)\n- tastes like chicken (Unfinished Loredrops/Mountain Chicken.md, line 4)\n- lures in chickens predators to prey upon (Unfinished Loredrops/Mountain Chicken.md, line 6)",
     "answer_mode": "compiled",
@@ -369,7 +369,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 765.49,
+    "elapsed_ms": 683.57,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

@@ -15,7 +15,7 @@
       "Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md"
     ]
   },
-  "command": "python main.py \"How does the Mouravertar affect concentration while played?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mouravertar.json --rebuild",
+  "command": "python main.py \"How does the Mouravertar affect concentration while played?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mouravertar.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- This magical instrument can change into any instrument you are proficient in, and allows you to cast two concentration spells at the same time, and make a **Performance**. While playing this instrument you have +2 to **Performance**. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 5)\n- Mouravertar (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md (filename))\n- A mystical flute fabled to have been played by the legendary bard Aria Shadowsong as she traveled across the world with a circus. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 3)\n- A the beginning of each of your turns you must succeed a **Performance** or concentration check to maintain concentration on both spells. (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 7)\n- Requires **Attunement** (Items/Wondrous Items/Homebrew/Equipment/Mouravertar.md, line 1)\n\nThe strongest passage leaves these terms unresolved: affect, affects, played, playeds.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -242,7 +242,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 694.83,
+    "elapsed_ms": 579.15,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

@@ -15,7 +15,7 @@
       "Materials/Heffemerron.md"
     ]
   },
-  "command": "python main.py \"What is Heffemerron made from?\" --corpus sample --map baseline/scratch-eval-weighted-hit_heffemerron.json --rebuild",
+  "command": "python main.py \"What is Heffemerron made from?\" --corpus sample --map baseline/scratch-eval-weighted-hit_heffemerron.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved lore passages\n\n- An ornate mace engraved with ancient magic that is wielded by the head of The Titan's Mind as a ceremonial weapon. The Mind Breaker grants its wielder the ability to see into the thoughts of another person, however to do so they must first crack open the victim's skull. When someone's head is bashed in the wielder of The Mind Breaker can see that person's thoughts from the last day play out in front of them over the span of a few minutes. Its believed that the leader of The Titan's Mind uses this weapon to peer into the Titan's scattered thoughts, and find clues to their resurrection. The mace itself was crafted from shards of the Titan's skull to form the head, and Heffemerron made from the Titan's bone marrow to form the shaft. (Items/Divine Relics/The Mind Breaker.md, line 1)",
     "answer_mode": "compiled",
@@ -81,7 +81,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 564.85,
+    "elapsed_ms": 545.37,
     "graph_visits": 1,
     "inspection": {
       "percepts": {

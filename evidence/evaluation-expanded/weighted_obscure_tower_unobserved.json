@@ -16,7 +16,7 @@
     ],
     "notes": "Mid-paragraph cosmology detail."
   },
-  "command": "python main.py \"What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_tower_unobserved.json --rebuild",
+  "command": "python main.py \"What happens to the luminescent tower from the ancient inter-planar message when nobody is watching it?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_tower_unobserved.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -73,7 +73,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 525.76,
+    "elapsed_ms": 480.2,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

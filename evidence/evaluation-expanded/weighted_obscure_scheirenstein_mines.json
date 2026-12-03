@@ -15,7 +15,7 @@
       "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md"
     ]
   },
-  "command": "python main.py \"Why is quicklime mining in Scheirenstein so deadly?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_scheirenstein_mines.json --rebuild",
+  "command": "python main.py \"Why is quicklime mining in Scheirenstein so deadly?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_scheirenstein_mines.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- The mining of limestone and quicklime in this area has lead to countless deaths, and the disruption of wild animal populations. This is because Scheirenstein mines their quicklime from the nest of an ancient red dragon when it is away, countless times however the dragon has returned and wiped out entire mining parties. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 2)\n- A small mining town that mainly exports limestones and quicklime to the capital. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 1)\n- Scheirenstein (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md (filename))\n- Town (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 4)\n- CentralBurgdalin (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Towns/Central Burgdalin/Scheirenstein.md, line 5)\n\nThe strongest passage leaves these terms unresolved: deadly, deadlys.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -213,7 +213,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 716.6,
+    "elapsed_ms": 654.74,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

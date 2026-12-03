@@ -15,7 +15,7 @@
       "Unfinished Loredrops/Quathox the Foul Terror.md"
     ]
   },
-  "command": "python main.py \"What must you do to cross Quathox's bridge?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_quathox_bridge.json --rebuild",
+  "command": "python main.py \"What must you do to cross Quathox's bridge?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_quathox_bridge.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- A giant talking goose which guards a decrepit stone bridge across a massive dry moat which leads to the ruins of a long fallen castle of the Eiser. To gain passage across the bridge to the ruins you must correctly answer three of Quathox\u2019s questions correctly, should you answer but one of them wrong they will engage you in a battle which if you survive you will be allows to pass across the bridge. Scattered around the front of the bridge lie all that remains of hundreds of warriors who have attempted to best the goose in combat, but failed in their attacks. (Unfinished Loredrops/Quathox the Foul Terror.md, line 1)\n\nThe strongest passage leaves these terms unresolved: cross.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -148,7 +148,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 757.41,
+    "elapsed_ms": 678.55,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

@@ -9,7 +9,7 @@
     "success_condition": "status=unsupported for a stopword-only query",
     "baseline_case_id": "unsupported_stopwords"
   },
-  "command": "python main.py \"the the the\" --corpus sample --map baseline/scratch-eval-weighted-fail_stopwords.json --rebuild",
+  "command": "python main.py \"the the the\" --corpus sample --map baseline/scratch-eval-weighted-fail_stopwords.json --rebuild --compiled",
   "payload": {
     "answer": "Ask a question that names a person, place, event, or other lore detail.",
     "answer_mode": "compiled",
@@ -31,7 +31,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 423.38,
+    "elapsed_ms": 375.52,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

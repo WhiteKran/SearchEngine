@@ -16,7 +16,7 @@
       "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/Religious/The Cult of the Blind Sun.md"
     ]
   },
-  "command": "python main.py \"What is The Cult of the Blind Sun trying to accomplish regarding Solaris?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_cult_blind_sun.json --rebuild",
+  "command": "python main.py \"What is The Cult of the Blind Sun trying to accomplish regarding Solaris?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_cult_blind_sun.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -69,7 +69,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 540.44,
+    "elapsed_ms": 478.14,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

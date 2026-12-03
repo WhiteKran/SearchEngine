@@ -15,7 +15,7 @@
       "Magic/Animate Memories.md"
     ]
   },
-  "command": "python main.py \"What triggers Animate Memories illusions to appear?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_animate_memories.json --rebuild",
+  "command": "python main.py \"What triggers Animate Memories illusions to appear?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_animate_memories.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- Animate Memories (Magic/Animate Memories.md (filename))\n- A strange phenomena which splits a memory from someone's mind and causes it to act out the memory as an ethereal illusion. This illusion only ends when the memory continues past its conclusion, if it cannot do so it will continue to occur seemingly indefinitely. It is unclear why this phenomena occurs, but it seems to occur around those who are either gravely ill, and those who believe they are about to die. (Magic/Animate Memories.md, line 1)\n- Day 295 (Magic/Animate Memories.md, line 3)\n- Homebrew (Magic/Animate Memories.md, line 5)\n- A traveling circus with three conductors that work in tandem to perform stage performances, miraculous feats, and illusions. The first conductor, Rawn Cuebey controls a great many beasts which seem to manifest themselves upon his command, disappearing once again when be so pleases. The second conductor, Jet Rokhe, displays immense control over his environment, creating mesmerizing visuals that create a feeling as though you are amongst the stars, a mere speck of stardust floating through an expansive void, with the only object to affix your gaze upon being the performers. The third conductor, Drack Yogins, is a master of the acrobatic arts, leading his own troupe of acrobats to perform a multitude of routines one after the other. This troupe seems to appear spontaneously, and would always stay in town for 6 days, suddenly disappearing along side many children from the town they were visiting, though these children were usually uncared for or lived in an orphanage, and would go unmissed by the townsfolk. The Circus would accept anyone who wished to join them, so long as they were willing learn to do labor for them until they found a permanent role in the circus. Many of those who join are street urchins and those looking to escape their circumstances. One such urchin being a young member of the Umihito whose parents would leave him upon the shores with an elderly friend of theirs while they traveled the seas of Crimson Fog. That was until his parents never returned, rumored to have been lost in The Crimson Fog. Their friend supported the young Astriel Sandon for as long as they could, but passed away when he was only 9 years old, joining The Stardust Trinity when he turned 11 years old. Quickly becoming an apprentice of Jet Rokhe due to his natural talent for the arcane arts. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Stardust Trinity.md, line 1)\n\nThe strongest passage leaves these terms unresolved: appear, appears, illusion, illusions, trigger, triggers.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -207,7 +207,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 773.59,
+    "elapsed_ms": 599.53,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

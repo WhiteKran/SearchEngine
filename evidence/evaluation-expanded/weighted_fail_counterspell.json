@@ -8,7 +8,7 @@
     "expected_status": "no_evidence",
     "success_condition": "status=no_evidence; no Counterspell note exists in the vault"
   },
-  "command": "python main.py \"How does Counterspell work when cast as a reaction in this rules set?\" --corpus sample --map baseline/scratch-eval-weighted-fail_counterspell.json --rebuild",
+  "command": "python main.py \"How does Counterspell work when cast as a reaction in this rules set?\" --corpus sample --map baseline/scratch-eval-weighted-fail_counterspell.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved rules excerpts\n\n- Reactions (Rules/Combat/Actions/Reactions.md (filename))\n\nThe strongest passage leaves these terms unresolved: cast, casts, counterspell, counterspells, set, work, works.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -81,7 +81,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 631.4,
+    "elapsed_ms": 564.45,
     "graph_visits": 1,
     "inspection": {
       "percepts": {

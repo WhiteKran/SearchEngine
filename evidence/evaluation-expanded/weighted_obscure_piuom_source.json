@@ -16,7 +16,7 @@
     ],
     "notes": "Buried under Burgdalin/Drugs/; ceremony/auction lore is easy to miss."
   },
-  "command": "python main.py \"What is Piuom derived from, and where are the largest reserves kept?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_piuom_source.json --rebuild",
+  "command": "python main.py \"What is Piuom derived from, and where are the largest reserves kept?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_piuom_source.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- A somewhat rare but highly addictive substance derived from crushed and dried Frost Rose petals. Because of the source of this drug, the largest reserves of this drug are in Misteltal, but is not commonly used, being reserved for special ceremonies because it is only harvested once a year on the anniversary of the battle which created The Field of Frozen Roses. Consequentially however, this drug is a highly coveted resource throughout Falyimoar, particularly in Devlutte where it most  often sells for hundred gold pieces per dose. There are few locations when Frost Roses can be obtained, and the locations which they can be found in are heavily controlled. How Piuom actually makes it into the open market is unknown, but it is suspected by those who pedal it that Burgdalin secretly sells large amounts of it in auctions to fund their military. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 1)\n- Piuom (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md (filename))\n- Day 297 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 3)\n- Homebrew (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 5)\n- Loredrop (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Drugs/Piuom.md, line 6)\n\nThe strongest passage leaves these terms unresolved: kept, kepts.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -224,7 +224,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 693.95,
+    "elapsed_ms": 620.78,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

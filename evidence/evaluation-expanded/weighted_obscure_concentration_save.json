@@ -16,7 +16,7 @@
     ],
     "notes": "Note has typos (Concentation) that may hurt lexical match."
   },
-  "command": "python main.py \"What Constitution save or check ends concentration when the caster is damaged?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_concentration_save.json --rebuild",
+  "command": "python main.py \"What Constitution save or check ends concentration when the caster is damaged?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_concentration_save.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- A Concentration check occurs whenever something occurs to threaten the caster's focus, for example taking damage. Concetration checks require a successfulConstitution Saving Throw, or else Concentration is lost. (Magic/Concentration.md, line 11)\n- - An individual can only cast and maintain a single spell requiring Concentration at a time. If a second spell requiring Concentation is cast while another is being concentrated on, then the first spell ends and the new spell is cast. (Magic/Concentration.md, line 4)\n- Constitution (Rules/Ability Scores/Constitution.md (filename), Rules/Ability Scores/Constitution.md, line 1)\n- Concentration (Magic/Concentration.md (filename))\n\nThe strongest passage leaves these terms unresolved: damaged, damageds, end, ends, save, saves.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -272,7 +272,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 899.46,
+    "elapsed_ms": 774.8,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

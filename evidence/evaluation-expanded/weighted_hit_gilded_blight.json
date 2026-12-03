@@ -15,7 +15,7 @@
       "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md"
     ]
   },
-  "command": "python main.py \"What does Gilded Blight do to a victim's body?\" --corpus sample --map baseline/scratch-eval-weighted-hit_gilded_blight.json --rebuild",
+  "command": "python main.py \"What does Gilded Blight do to a victim's body?\" --corpus sample --map baseline/scratch-eval-weighted-hit_gilded_blight.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- A strange disease that gradually transforms the afflicted's bones into solid gold. Despite this they do not often suffer adverse effects from this disease until a few years after the blight has begun to spread through their body. Gilded Blight is most common amongst wizards, particularly those that practice Necromancy. How this disease spreads is unknown, but legends of its origins tell of an ancient king named Sudim who was driven made with the desire for wealth, going so far as to prolong his life so he may keep hold of his treasure. Soon enough simply having his hoard was not enough. He sought to *become* one with his hoard; gathering his hoard together he fused it to his soul into it, enriching his former body with gilded bones, ordained with massive gemstones, while cursing any who sought to steal from his hoard, to one day become one with it. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 1)\n- Gilded Blight (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md (filename))\n- Gilded Blight increases proficiency with spellcasting at the cost of a shorter life (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 5)\n- Day 132 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 3)\n- Disease (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Diseases/Gilded Blight.md, line 7)\n\nThe strongest passage leaves these terms unresolved: victim, victims.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -224,7 +224,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 647.22,
+    "elapsed_ms": 608.71,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

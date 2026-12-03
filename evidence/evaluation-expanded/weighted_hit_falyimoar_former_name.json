@@ -15,7 +15,7 @@
       "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md"
     ]
   },
-  "command": "python main.py \"What was the continent Falyimoar called before that name?\" --corpus sample --map baseline/scratch-eval-weighted-hit_falyimoar_former_name.json --rebuild",
+  "command": "python main.py \"What was the continent Falyimoar called before that name?\" --corpus sample --map baseline/scratch-eval-weighted-hit_falyimoar_former_name.json --rebuild --compiled",
   "payload": {
     "answer": "Names from vault folders and filenames\n\n- Phaedra (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Phaedra.md (filename))",
     "answer_mode": "compiled",
@@ -85,7 +85,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 480.6,
+    "elapsed_ms": 476.5,
     "graph_visits": 1,
     "inspection": {
       "percepts": {

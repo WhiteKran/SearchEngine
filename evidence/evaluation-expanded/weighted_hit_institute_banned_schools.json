@@ -16,7 +16,7 @@
       "Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md"
     ]
   },
-  "command": "python main.py \"Which schools of magic are banned at The Grand Institute for Mystical Arts?\" --corpus sample --map baseline/scratch-eval-weighted-hit_institute_banned_schools.json --rebuild",
+  "command": "python main.py \"Which schools of magic are banned at The Grand Institute for Mystical Arts?\" --corpus sample --map baseline/scratch-eval-weighted-hit_institute_banned_schools.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- The Grand Institute for Mystical Arts (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md (filename))\n- This is an institute run and owned by the Empire of Burgdalin. Housing itself in the central districts of Eagris, this institute is a school where nobles and those with particularly high aptitudes for magic gather to study the arcane arts. This institution however only offers instruction in the following schools: Abjuration, Conjuration, Divination, Enchantment, and Transmutation, while outright banning the study of Necromancy, Chronurgy(time magic), and Graviturgy (gravity magic), and disallowing the practice or study of Illusion magic on institute grounds, but not banning students from learning it elsewhere. (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 1)\n- Day 51 (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 3)\n- Loredrop (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 5)\n- Guild (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/Organizations/The Grand Institute for Mystical Arts.md, line 6)\n\nThe strongest passage leaves these terms unresolved: banned, banneds, magic, magics, school, schools.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -223,7 +223,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 754.87,
+    "elapsed_ms": 694.28,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

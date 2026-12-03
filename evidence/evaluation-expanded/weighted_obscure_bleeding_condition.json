@@ -15,7 +15,7 @@
       "Rules/Conditions/Bleeding.md"
     ]
   },
-  "command": "python main.py \"What happens each turn to a creature with the Bleeding condition, and how can it be stopped?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_bleeding_condition.json --rebuild",
+  "command": "python main.py \"What happens each turn to a creature with the Bleeding condition, and how can it be stopped?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_bleeding_condition.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- A bleeding creature takes 1d6 slashing or piercing damage at the start of its turn and has disadvantage on constitution saving throws. (Rules/Conditions/Bleeding.md, line 2)\n- The bleeding condition is inflicted when a melee attack made with a slashing or piercing weapon deals its maximum damage. (Rules/Conditions/Bleeding.md, line 4)\n- Bleeding may be remedied with a successful DC 12 medicine check or by healing the creature. (Rules/Conditions/Bleeding.md, line 6)\n- Creatures without blood are immune to this condition. (Rules/Conditions/Bleeding.md, line 8)\n- Conditions (Rules/Conditions/Bleeding.md (folder: Conditions))\n\nThe strongest passage leaves these terms unresolved: condition, conditions, it, stopped, stoppeds.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -234,7 +234,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 903.74,
+    "elapsed_ms": 822.51,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

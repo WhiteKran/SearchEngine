@@ -16,7 +16,7 @@
     ],
     "notes": "Single-line stub with wikilink chain."
   },
-  "command": "python main.py \"Where did Schmebulock get the Medallion of the Fallen Moon?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_medallion_fallen_moon.json --rebuild",
+  "command": "python main.py \"Where did Schmebulock get the Medallion of the Fallen Moon?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_medallion_fallen_moon.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved lore passages\n\n- The Medallion of the Fallen Moon (Items/Lycanthrope Items/The Medallion of the Fallen Moon.md (filename))\n- Schmebulock (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md (filename))\n- Schmebulock age 2000+??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 6)\n- Is Schmebulock really a Gnome? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 7)\n- Schmebulock true age??? (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Schmebulock.md, line 8)\n\nThe strongest passage leaves these terms unresolved: get, schmebulock, schmebulocks.",
     "answer_mode": "compiled",
@@ -283,7 +283,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 725.57,
+    "elapsed_ms": 633.32,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

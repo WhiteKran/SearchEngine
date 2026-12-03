@@ -17,7 +17,7 @@
     ],
     "notes": "Filename omits apostrophe; may still be an easy lexical hit."
   },
-  "command": "python main.py \"What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mikes_hard_lemonade.json --rebuild",
+  "command": "python main.py \"What does Mike's Hard Lemonade do if the target fails three Charisma saves within an hour?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_mikes_hard_lemonade.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- You raise your bottle and shout \"Cheers, Bro!\" to a target creature you can see within range and can understand you, then a bottle of a slightly alcoholic beverage magically appears within its reach. The target must then roll a Charisma saving throw, and does so with advantage if you are fighting it. On a fail, it must use its next action to consume the slightly alcoholic beverage and receives disadvantage on Charisma Saving Throws until the end of its next turn. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 10)\n- So long as you are still within range and can see the target, you may use your bonus action to reapply the spell. If the target fails 3 saving throws this way within 1 hour, it becomes Poisoned and Charmed for the duration. The Charmed creature regards everyone as a friendly acquaintance, unless persuaded otherwise. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 12)\n- Mikes Hard Lemonade (Magic/Spells/2nd Level/Mikes Hard Lemonade.md (filename))\n- This spell was created by a conman that only ever went to as \"Mike\" to any who ask his name. He would infamously travel around the Central Planes, boasting himself a warrior that would aid any village with a festival hunt so long as he received a portion of the feast. Once he found the wealthiest in the town during the festival he would charm them with a drink, often making his way into their homes by the end of the night. When dawn would come he would have vanished, along side all their most valuable possessions, leaving only a bottle of lemonade in front of their door. Sightings of \"Mike\" have decrease significantly over the last 100 years, with the last report of him being seen dating back almost 10 years. Strangely, when ever he has been sighted he has always been described as a human man appearing to be in his early thirties, ever since the first report of his theft almost 300 years ago. (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 16)\n- Duration: 6 hours (Magic/Spells/2nd Level/Mikes Hard Lemonade.md, line 5)\n\nThe strongest passage leaves these terms unresolved: hour, hours, save, saves, three, threes.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -343,7 +343,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 991.54,
+    "elapsed_ms": 868.21,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

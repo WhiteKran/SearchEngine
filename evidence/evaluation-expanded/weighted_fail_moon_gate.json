@@ -14,7 +14,7 @@
     "expect_success": false,
     "notes": "No Moon Gate canon in sample/; Bag of Holding-style distractors are failures."
   },
-  "command": "python main.py \"What opens the Moon Gate?\" --corpus sample --map baseline/scratch-eval-weighted-fail_moon_gate.json --rebuild",
+  "command": "python main.py \"What opens the Moon Gate?\" --corpus sample --map baseline/scratch-eval-weighted-fail_moon_gate.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- Placing a bag of holding inside an extradimensional space created by a\u00a0Handy Haversack, Portable Hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Bag of Holding.md, line 5)\n- Placing the haversack inside an extradimensional space created by a\u00a0Bag of Holding,\u00a0Portable Hole,\u00a0or similar item instantly destroys both items and opens a gate to the\u00a0Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Handy Haversack.md, line 7)\n- Placing a portable hole inside an extradimensional space created by a\u00a0Bag of Holding, Handy Haversack or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it and deposited in a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened. (Items/Wondrous Items/Non-homebrew/Portable Hole.md, line 9)\n\nThe strongest passage leaves these terms unresolved: moon, moons.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -160,7 +160,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 723.8,
+    "elapsed_ms": 568.01,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

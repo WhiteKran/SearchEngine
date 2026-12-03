@@ -9,7 +9,7 @@
     "success_condition": "status=no_evidence because the vault has no coronation fact",
     "baseline_case_id": "unsuccessful_dragon_coronation"
   },
-  "command": "python main.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-eval-weighted-fail_dragon_coronation.json --rebuild",
+  "command": "python main.py \"Where is the dragon coronation?\" --corpus sample --map baseline/scratch-eval-weighted-fail_dragon_coronation.json --rebuild --compiled",
   "payload": {
     "answer": "I found no matching passage in the lore files I searched.",
     "answer_mode": "compiled",
@@ -53,7 +53,7 @@
     "inspected": [],
     "results": [],
     "indexed_documents": 739,
-    "elapsed_ms": 613.24,
+    "elapsed_ms": 510.47,
     "graph_visits": 0,
     "inspection": {
       "percepts": {

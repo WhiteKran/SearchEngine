@@ -15,7 +15,7 @@
       "Items/Divine Relics/The Chalice of Revitalization.md"
     ]
   },
-  "command": "python main.py \"What must happen to restore The Chalice of Revitalization after one use?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_chalice_restore.json --rebuild",
+  "command": "python main.py \"What must happen to restore The Chalice of Revitalization after one use?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_chalice_restore.json --rebuild --compiled",
   "payload": {
     "answer": "Partially supporting passages (low confidence)\n\n- An ornate crimson chalice that possessed the ability to purify and heal ones body if they drink freshly spilt blood from it. In a matter of minutes of drinking from The Chalice of Revitalization the drinker's wounds will mend themselves, and their body will become more like that of their prime. The Chalice of Revitalization looses its effectiveness after one use and must be restored through a blessing performed by the leader of The Heart of the Titan in private. The chalice itself is covered in intricate grooves that lead to the bottom of the cup. When the cup is filled with blood it will flow through the grooves all over the chalice, but through some enchantment of sorts it never spills. (Items/Divine Relics/The Chalice of Revitalization.md, line 1)\n- The Chalice of Revitalization (Items/Divine Relics/The Chalice of Revitalization.md (filename))\n- Day 232 (Items/Divine Relics/The Chalice of Revitalization.md, line 3)\n- Homebrew (Items/Divine Relics/The Chalice of Revitalization.md, line 6)\n- Loredrop (Items/Divine Relics/The Chalice of Revitalization.md, line 7)\n\nThe strongest passage leaves these terms unresolved: restore, restores.\n\nThese passages only partially cover the query terms. Treat them as leads, not as a complete answer.",
     "answer_mode": "compiled",
@@ -234,7 +234,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 1051.91,
+    "elapsed_ms": 882.57,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

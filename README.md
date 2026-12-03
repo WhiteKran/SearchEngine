@@ -53,9 +53,12 @@ Expanded 40-case criteria (10 expected hits, 10 expected failures, 20 obscure pr
 
 ```powershell
 python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.json --out evidence/evaluation-expanded --weighted-only
+python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.json --out evidence/evaluation-expanded --weighted-only --model qwen2.5:7b
 ```
 
-Case catalog: `baseline/evaluation_cases_expanded.md`. Retained JSON lives under `evidence/evaluation/` (HW-12) or `evidence/evaluation-expanded/`. The HW-11 slice under `evidence/vertical-slice/` is left unchanged. The Markdown report is `werner-daniel-project-evaluation.md` (compile to PDF yourself).
+Default evaluation is compiled (no LLM). Pass `--model`, `--backend`, or `--use-env-model` to compose answers like `main.py`.
+
+Case catalog: `baseline/evaluation_cases_expanded.md`. Retained JSON lives under `evidence/evaluation/` (HW-12) or `evidence/evaluation-expanded/`. The HW-11 slice under `evidence/vertical-slice/` is left unchanged. The polished Markdown report is `werner-daniel-project-evaluation.md` (compile to PDF yourself). `baseline/make_evaluation_md.py` refreshes live metrics in that report from `evidence/evaluation-expanded/` and syncs an identical copy to `werner-daniel-project-evaluation.generated.md`.
 
 ## Live vault-graph exploration
 

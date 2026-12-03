@@ -16,7 +16,7 @@
     ],
     "notes": "Single-line PC stub."
   },
-  "command": "python main.py \"Who is Jeff Orgamundy?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_jeff_orgamundy.json --rebuild",
+  "command": "python main.py \"Who is Jeff Orgamundy?\" --corpus sample --map baseline/scratch-eval-weighted-obscure_jeff_orgamundy.json --rebuild --compiled",
   "payload": {
     "answer": "Retrieved lore passages\n\n- Jeff Orgamundy (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md (filename))\n- Washed up child prodigy wizard (Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Jeff Orgamundy.md, line 1)",
     "answer_mode": "compiled",
@@ -98,7 +98,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 654.76,
+    "elapsed_ms": 520.9,
     "graph_visits": 1,
     "inspection": {
       "percepts": {
