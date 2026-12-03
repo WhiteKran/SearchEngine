@@ -1,0 +1,1 @@
+Hit points, commonly abbreviated HP, are a number measuring the amount of damage a creature, character, or object can take before being killed, disabled or destroyed.

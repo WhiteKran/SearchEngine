@@ -1,0 +1,3 @@
+A dark-haired [[Morihito]] woman who has been traveling around [[Falyimoar]] for roughly 150 years, but has long since lost count of how long it has been since she first left home. On her travels she has witnessed the rise and fall of kings, and has even served under them at some points. She is currently being employed as a hired hand to protect the merchant **Min** who has been traveling across [[The Kingdom of Galmoer]] to gather and sell their wares. Before working for **Min**, [[Briar Grithail]] had been employed as a guard working for the crown in [[Bunda]] for roughly thirty years, but eventually left for unknown reasons. Popped (dom)
+ 
+Day 167

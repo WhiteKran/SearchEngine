@@ -1,0 +1,1 @@
+This ring appears to be made entirely of diamond, with 5 large diamonds inlayed into it. 

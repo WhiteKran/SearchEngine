@@ -1,0 +1,1 @@
+When you have disadvantage you roll 2d20 and take the lower of the two rolls.

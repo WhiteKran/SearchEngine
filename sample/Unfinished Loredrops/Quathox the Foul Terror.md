@@ -1,0 +1,3 @@
+A giant talking goose which guards a decrepit stone bridge across a massive dry moat which leads to the ruins of a long fallen castle of the [[Eiser]]. To gain passage across the bridge to the ruins you must correctly answer three of [[Quathox the Foul Terror|Quathox]]’s questions correctly, should you answer but one of them wrong they will engage you in a battle which if you survive you will be allows to pass across the bridge. Scattered around the front of the bridge lie all that remains of hundreds of warriors who have attempted to best the goose in combat, but failed in their attacks. 
+
+Day 252

@@ -1,0 +1,1 @@
+Former capital of [[The Republic of Valstrom]]

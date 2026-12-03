@@ -1,0 +1,3 @@
+A golden hued sweet grain that requires lower than average temperatures, lots of water and low light for optimal growth. These requirements limit the locations that this plant can grow to the colder regions of [[Falyimoar]] natively, such as [[The Wailing Steeps]], The [[Eisige Mountain Range]] and [[The Fractal Caverns]].  When ground into flour, it produces a fine, fine powder that forms the basis of many local dishes, such as breads, pies, pastries and confections. 
+
+Day 112

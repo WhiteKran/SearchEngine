@@ -1,0 +1,1 @@
+Damage dealt by a poisonous, toxic, or venomous source.

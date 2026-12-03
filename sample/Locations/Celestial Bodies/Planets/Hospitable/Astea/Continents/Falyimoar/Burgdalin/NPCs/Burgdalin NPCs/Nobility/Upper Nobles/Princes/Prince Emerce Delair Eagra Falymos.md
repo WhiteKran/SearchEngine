@@ -1,0 +1,11 @@
+[[Prince Emerce Delair Eagra Falymos]] is the first born son of [[Emperor Charles]] and heir the [[Burgdalin|Burgian Empire]]. He is notorious throughout [[Eagris]] as an arrogant man who does not give any respect to anyone but his parents. He frequently goes out to bars and taverns and gets extremely drunk, which often leads to him getting into a conflict with another drunk. Whenever these fights happen any damage caused is billed to the [[Burgdalin|Empire]] itself, however these charges rarely get paid. [[Emperor Charles]] has royal guards and a high ranked cleric that carries multiple diamonds accompany the prince at all times to prevent him from staying dead should he be slain, which has occurred a few times so far. Whenever some kills or attacks the prince unprovoked they get charged with treason immediately and are sentenced to death, usually being dispatched by one of the prince's guards moments after the offense. The guards that accompany the prince are constantly being changed out because of an unwillingness to guard him, distain for the prince leading to them becoming a possible threat to the prince's safety.
+
+Day 103
+
+# Prince Emerce Delair Eagra Falymos Pt 2
+Born to the late [[Empress Jizzmean Borinmor Delair Eagra Falymos]], [[Prince Emerce Delair Eagra Falymos|Emerce]] fell into a coma for five years during the assassination of his mother, awaking at the age of fourteen.  Since her death his father has become cold to him since he acts as a constant reminder of her death, instead choosing to focus his attention on his new wife and children. Isolated from his family, but still the heir [[Prince Emerce Delair Eagra Falymos|Emerce]] turned to researching his mothers studies in search of finding a connection to the people who killed her. Over the years while out investigating he developed a habit of going out to drink whenever he didn't find anything out, which happened quite frequently leading to his unsavory reputation. When drunk he often ends up believing that many of those around him are related to his mothers death leading him to attacking them trying to get information, usually ending in either his or their death, and to their revival. 
+
+Day 328
+
+#Loredrop 
+#GoodNPC 

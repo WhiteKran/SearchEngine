@@ -1,0 +1,5 @@
+[[Darkvision]]
+[[Superior Darkvision]]
+[[Blindsight]]
+[[Tremorsense]]
+[[Truesight]]

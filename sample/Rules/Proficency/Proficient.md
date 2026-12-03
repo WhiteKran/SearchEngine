@@ -1,0 +1,1 @@
+When you are proficient in an ability, skill or item you add your [[Proficiency Bonus]] to the rolls made for that ability/skill/item.

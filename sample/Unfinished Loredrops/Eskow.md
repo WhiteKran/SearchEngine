@@ -1,0 +1,1 @@
+A race of small humanoids who are completely covered in fur. (Ewoks basically)

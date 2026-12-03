@@ -1,0 +1,1 @@
+Creator of [[The Witching Hat]], and daughter of [[King Charles Delair Falymos, The Scarlet King]]

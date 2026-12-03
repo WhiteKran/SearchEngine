@@ -1,0 +1,3 @@
+Following being cast into the [[Nine Hells]] as divine punishment, some souls manage to become [[Devils]], while other become trapped as disembodied souls that will be consumed, be it by the [[Nine Hells]] itself or by its inhabitants. [[Devils]], like [[Angels]] can rise from their damnation and change, should they become redeemed, except they can only rise to divinity if they perish on their home plane after being redeemed. In this case a mortal born soul will travel again through judgement once again, while a true [[Devils|Devil]] will travel through it for the first time, before finally arriving in the [[Upper Planes]]. 
+
+Day 130

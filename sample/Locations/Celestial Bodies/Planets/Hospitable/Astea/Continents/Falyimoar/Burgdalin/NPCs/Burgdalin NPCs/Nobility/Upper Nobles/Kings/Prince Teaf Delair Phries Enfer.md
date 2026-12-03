@@ -1,0 +1,1 @@
+Dead twin brother to [[King Phillip Delair Phries Enfer]] who was murdered so [[King Phillip Delair Phries Enfer]] may inherit the throne by their father's chief adviser who believed [[Prince Teaf Delair Phries Enfer]] was unfit to hold the throne.

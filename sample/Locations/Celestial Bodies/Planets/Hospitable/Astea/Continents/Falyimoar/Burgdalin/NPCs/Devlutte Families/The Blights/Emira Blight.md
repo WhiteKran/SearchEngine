@@ -1,0 +1,1 @@
+Older sister of [[Edric Blight]], [[Amelia Blight]], [[Amity Blight]] and daughter of [[Odalia Blight]] and [[Alador Blight]]

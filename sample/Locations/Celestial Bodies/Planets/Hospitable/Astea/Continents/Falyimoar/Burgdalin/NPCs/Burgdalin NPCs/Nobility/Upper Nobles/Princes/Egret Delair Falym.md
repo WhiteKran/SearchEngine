@@ -1,0 +1,1 @@
+Firstborn son of [[King Charles Delair Terre, First King of Burgdalin]], and Crown Prince to the Kingdom of Burgdalin. Best friend of [[Heron]]

@@ -1,0 +1,6 @@
+# Messages from Beyond
+The multiverse; a system overlapping and intersecting planes of existence. Where did it come from? None know for certain but some purpose that the worlds began with an infinitesimal spark of existence in an infinite nothingness that grew into the first god, who forged the realms using the flames from the spark. Some believe this spark is still burning, ever growing. Many scholars claim to have found traces of an ancient message being sent through every plane regularly. Where this message is coming from is a curiosity to all, because it appears to originate from inside every plane, and outside of them all at the same time. Those who have attempted to brave the journey to the origin of this signal have found themself unsuccessful so far. All who have gotten close to the origin of the message have found themselves faced with a imposing luminescent tower. This tower occasionally disappears when not being observed, returning with dust on it that doesn't resemble that of its own environment. 
+
+Day 131
+
+Tower travels to every plane, but only exists on one at a time. This tower occasionally travels to the location of the sender and the spark of existence.

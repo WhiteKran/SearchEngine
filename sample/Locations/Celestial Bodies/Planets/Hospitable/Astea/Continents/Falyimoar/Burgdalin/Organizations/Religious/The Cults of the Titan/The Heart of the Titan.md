@@ -1,0 +1,9 @@
+A religious sect that worships the "titan", a fallen god ([[Jötnar]]) whose body was left discarded on [[Astea]] during the [[War of the Stars]]. Their organization lies deep within the [[The Catacombs of Aedrikz]], laying claim to the arteries and heart of the titan's corpse. The titan's arteries serve as a means of transit throughout most of the body, with many rooms carved from its petrified flesh. When the titan was felled most of their blood was expelled from their body, spraying all across [[Falyimoar]], causing many creatures that were once mundane to become powerful, and monstrous. The titan's blood is responsible for many strange phenomena across the land and sea, such as [[The Crimson Fog]] where his blood fell like rain, carried by the winds it still lingers in the eastern air as thick red fog, filled with unimaginable horrors empowered by the fog. On the borders of [[The Crimson Fog]] lie scattered islands which are home to powerful beasts, and a rare mushroom called [[Blutpilz]] that is said to contain a concentrated form of [[The Crimson Fog]]. Deep within [[The Catacombs of Aedrikz]] lies the heart of the titan, where pools of liquid blood can still be found by those who search for it. [[The Heart of the Titan]]'s goal is to ultimately resurrect the titan by gathering relics containing his power, and building him a new body. They believe that the world is unfit to exist in its current state, and needs the titan's judgment to cleanse it. 
+
+Day 191
+
+(both [[The Heart of the Titan]] and [[The Titan's Mind]] are partially correct about the titan, the titan is dead, physically, and needs a new body, but its soul is also fragmented and scattered across [[Falyimoar]])
+
+#Loredrop 
+#Homebrew  
+#Cult 

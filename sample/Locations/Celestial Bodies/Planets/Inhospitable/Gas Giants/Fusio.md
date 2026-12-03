@@ -1,0 +1,17 @@
+| Name:                                 | **Fusio**                                                                                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Type:                                 | Gas Giant                                                                                                                                                           |
+| Sky Color:                            | Magenta                                                                                                                                                             |
+| Large moons: 5  <br>(Total Moons: 73) | (1) Niov \| (2) Regeh \| (3) Khruesun \| (4) Gli \| (5) Onashu                                                                                                      |
+| **Planet Stats**                      |                                                                                                                                                                     |
+| Size:                                 | 9 x Earth                                                                                                                                                           |
+| Radius:                               | 35,629 miles / 57,339 km                                                                                                                                            |
+| Gravity:                              | 37 x Earth's gravity                                                                                                                                                |
+| Temperature range:                    | Low: 323 °C / 613.4 °F  <br>High: 619 °C / 1146.2 °F                                                                                                                |
+| Average surface temperature:          | 471 °C / 879.8 °F                                                                                                                                                   |
+| Water Prevelance:                     | **N/A**                                                                                                                                                             |
+| Earth life:                           | Impossible for Earth-based life: No solid surface. Ultra high pressure. Extreme temperatures; the temperature can reach several thousand degrees the deeper you go. |
+| **Planet Motion**                     |                                                                                                                                                                     |
+| Length of Day:                        | 53 Earth days                                                                                                                                                       |
+| Length of Year:                       | 68 Earth years                                                                                                                                                      |
+| Seasonal variations:                  | **None:** Iam's circular orbit means temperature variations are caused by the day/night cycle only.                                                                 |

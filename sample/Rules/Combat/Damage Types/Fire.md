@@ -1,0 +1,1 @@
+Damage dealt by fire or other hot sources.

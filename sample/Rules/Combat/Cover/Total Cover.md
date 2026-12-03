@@ -1,0 +1,1 @@
+A target has [[Total Cover]] if it is completely concealed by an obstacle. A target with [[Total Cover]] can't be targeted directly by an attack or a spell, although some smells can reach such a target by including it in an [[AOE|area of effect]].

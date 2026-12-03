@@ -1,0 +1,1 @@
+Blunt force attacks—hammers, [[Falling]], constriction, and the like—deal bludgeoning damage.

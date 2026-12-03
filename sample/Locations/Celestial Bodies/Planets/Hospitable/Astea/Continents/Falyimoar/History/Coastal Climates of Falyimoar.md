@@ -1,0 +1,1 @@
+There exist many different coastal climates across [[Falyimoar]]'s coastline. The northeastern coast of [[The Kingdom of Thaed]] is wet and cold, drawing cold winds from the northern icecap down to the land masses. 

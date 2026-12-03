@@ -1,0 +1,1 @@
+Necrotic damage, dealt by certain undead and a spell such as [[Chill Touch]]_, withers matter and even the soul.

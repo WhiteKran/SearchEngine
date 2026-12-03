@@ -1,0 +1,5 @@
+A city of scholars and sailors built up on the back of an [[Ancient Dragon Turtle]] that is roughly the size of a large island. In return for harboring them, they supply the [[Ancient Dragon Turtle]] with sustenance, keeping it alive, and protect it from disease, parasites and attackers. The [[Ancient Dragon Turtle]] is known as [[Larkos the Gracious]], reflecting their generous and forgiving nature. Many seek out a chance to learn from the wise [[Larkos the Gracious|Larkos]], some traveling all across the world hoping for a chance to speak with about the ways of the world. The island upon [[Larkos the Gracious|Larkos']] back is bountiful, with diverse ecology not found anywhere else on [[Astea]]. [[Larkos the Gracious|Larkos]] is tens of thousands of years old, and has seen the rise and fall of many civilizations throughout the millenniums.
+
+Day 127
+
+#City

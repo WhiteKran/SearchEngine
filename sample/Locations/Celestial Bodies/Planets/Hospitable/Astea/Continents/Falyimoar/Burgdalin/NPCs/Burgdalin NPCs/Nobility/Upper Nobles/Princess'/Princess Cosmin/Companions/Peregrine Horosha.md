@@ -1,0 +1,3 @@
+  A light-haired elven woman that was raised by the [[Sorahito]] as an orphan, after she was found as a child wandering alone through the ruins of [[Themvest]], the capital city of the fallen [[The Republic of Valstrom|Republic]] of Valstrom in 1061, just after the usurping of [[Archon Sirgeti Mongoc]]. She was taken in by the [[Sorahito]], whom she lives with for just over 150 years before she first ventured away from the cliffs. For many years she travels around [[Misteltal]] and [[Falyimoar]], but has yet to go back to the ruins of her homeland. In recent years she has come under the employ of a traveling merchant named [[Princess Cosmin Delair Phries Enfer|Min]], aiding them through protection, and the wisdom of an experienced traveler. (sub)
+
+Day 168

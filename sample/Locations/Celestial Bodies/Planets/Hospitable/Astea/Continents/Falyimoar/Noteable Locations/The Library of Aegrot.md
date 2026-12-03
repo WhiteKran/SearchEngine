@@ -1,0 +1,6 @@
+An ancient library that exists in a demi-plane that lies outside of space and time which was created by the god of knowledge [[Aegrot]]. This library has entrances all across the [[Material Plane]], that appear and disappear seemingly at random. Entry to the library is barred to any who cannot give an offering of wisdom which does not yet exist in the library, be it a grimoire, a method of harvesting plants or simply a poem. Those who have found themself in the library say that it contains a single librarian, though no one can ever seem to agree on what they look like. This ever-growing library contains the knowledge of countless generations, and is a heavily sought after location to visit by scholars who seek to expand their studies. Throughout the library skeletons, corpses and ghosts can be found wandering its halls, looking for their next book to read. With their souls trapped within the demi-plane until they are freed, many ancient scholars simply possess or manipulate their own dead bodies so that they may continue their research, some going so far as to kill themselves long before the end of their natural lifespan, so that they need not worry about eating or sleeping.
+
+Day 200
+
+#Loredrop 
+#Homebrew 

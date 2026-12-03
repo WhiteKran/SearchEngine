@@ -1,0 +1,3 @@
+Across [[Astea]] there exists 6 gates to the [[Nine Hells]] that appear as great chasms filled with eternal flame, though many remain undiscovered by the inhabitants of [[Astea]]. According to the tales of sailors who escaped [[The Crimson Fog]] tell tales of one such chasm lying in wait behind its fog/. This chasm is fabled to be one of the sources of [[The Styx|The River Styx]], which snakes its way all through the [[Nine Hells]].
+
+Day 125

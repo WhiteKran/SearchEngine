@@ -1,0 +1,7 @@
+[[King Phillip Delair Phries Enfer|King Phillip the 2nd]] rules over [[The Kingdom of Galmoer|Galmoer]] as their king 
+Under sworn fealty to the [[Burgdalin|Empire of Burgalin]] under the rule of [[Emperor Charles|Emperor Charles the VII]]
+
+
+Founded in the year 516 and ruled by [[King Phillip Delair Phries Enfer|King Phillip the 2nd]], [[The Kingdom of Galmoer]] is a vassal state of [[Burgdalin|Empire of Burgalin]] and has been for the past 671 years, since it came under empirical rule in 705. [[The Kingdom of Galmoer]] resides in the south eastern reaches of [[Falyimoar]], and serves as a major trade route between [[Devlutte]] and the rest of the continent. It's capital, [[Bunda]], is in the northern flatlands, and resides in the center of the countries grain production. In its south western border resides a a large river that flows up into the central plains of the continent, allowing ships to travel up its banks and deliver commodities to and from [[Devlutte]].  [[The Kingdom of Galmoer]]'s landscape is comprised of three main biomes, the northern flatlands, the central forests and the southern mountains. The forests and mountains are largely unsettled due to harsh wildlife and living conditions, especially near the mountains where an ancient dragon nests. 
+
+Day 332

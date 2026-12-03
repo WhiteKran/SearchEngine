@@ -1,0 +1,1 @@
+Damage dealt by holy or celestial sources. Sometimes also by intense light and or radioactive sources.

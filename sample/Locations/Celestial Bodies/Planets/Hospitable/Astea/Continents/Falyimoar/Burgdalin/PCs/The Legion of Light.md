@@ -1,0 +1,1 @@
+A party of travelers that consists of [[Rune]], [[Onyx Angel Astor]], [[Vander Shrier]], [[Schmebulock]], [[Amelia Blight]], [[Lucia Blight]], and [[Ingra Harrik]].

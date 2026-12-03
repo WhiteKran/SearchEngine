@@ -1,0 +1,5 @@
+A mystical well that sits boarded up at the base of a hill outside [[Bunda]], near the ruins of a city called [[Freihao]] abandoned by its inhabitants. To most this well simply appears as any other, but should you gaze into its depths you will become compelled to dive into them. Should you do so you will become engulfed in memories long buried within your mind, memories often better left forgotten. In the ruins of [[Freihao]] lives but one inhabitant, an old woman in a two story house that atop the hill lies near the well, which she has boarded up and claims that her twin sister drowned in, despite no one ever recovering a body from the well.
+
+Day 178
+
+If someone goes into the well they will recall traumatic, intense, and forgotten memories, which they must overcome, mentally or physically if they want to get back out. The landscape of the wells water morphs to match the scene in which the memory occurred, and appears to melt into the next memories landscape when one is overcome. 

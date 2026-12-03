@@ -1,0 +1,1 @@
+Damage dealt by corrosive sources, such as acids and bases.

@@ -1,0 +1,7 @@
+A physically imposing and ruggedly built race that are born deep within the depths of [[The Fractal Caverns]] from stalagmites. When a [[Shaertoul]] is born they are alone, with no parents to guide them. Eventually after wandering the dark caverns with their stony body they will begin to feel the vibrations of [[Chromplipids]] silently shaking the ground beneath them. Drawn to this new impulse they search for its source, eventually finding their way to a [[Chromplipids|Chromplipid]] city. Most [[Shaertoul]] stick around these cities for the first few decades of their lives, learning languages, traditions and cultures, while acting as guardians for the cities in exchange. While growing into adulthood a [[Shaertoul]]'s appearance will change dramatically, going from a fragile and rough to resilient and polished, with intricate carvings etched into their body that pulse with an otherworldly light. Once a [[Shaertoul]] has reached adulthood they join with a section of the city they have grown with, and depart with it to settle a new region of the caverns. These guardians can rarely be found journeying through [[The Fractal Caverns]] with a colony of [[Chromplipids]] riding upon their back.
+
+Day 184
+
+#races 
+#Homebrew 
+#Loredrop 

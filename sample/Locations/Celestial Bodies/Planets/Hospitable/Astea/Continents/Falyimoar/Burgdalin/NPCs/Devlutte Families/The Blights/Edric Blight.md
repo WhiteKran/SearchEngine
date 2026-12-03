@@ -1,0 +1,1 @@
+Younger brother of [[Emira Blight]], older brother of [[Amelia Blight]] and [[Amity Blight]]. Son of [[Odalia Blight]] and [[Alador Blight]] 

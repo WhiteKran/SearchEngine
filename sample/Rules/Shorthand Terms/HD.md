@@ -1,0 +1,1 @@
+"Hit dice" is defined as an abbreviation for "hit point dice". The term represents both the dice rolled to determine a character or creature's [[HP|hit points]], and a new [[Short Rest|short-rest]] hit point recovery mechanic. Hit Die.

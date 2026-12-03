@@ -1,0 +1,3 @@
+[[Smumbeet]] is a bizarre iridescent plant that thrives in the depths of forested wetlands surrounding [[Beefton]], where the air is heavy and carries a sense of unease. [[Smumbeet]] massive plant of intertwined networks that resembles a vibrant coral reef sprawled across the damp soil. The main body [[Smumbeet]] consists of thick, sinewy stalks with intricate tendrils that excrete a viscus glowing ooze from bulbous pulsating orbs, trapping anything that comes into contact with it. After dusk these bulbs illuminate the underbrush, shedding light unto your path, should you avoid overpowering their glow. 
+
+Day 113

@@ -1,0 +1,1 @@
+A target with [[Three-quarters Cover]] has a +5 bonus to [[AC]] and [[Dexterity]] [[Saving Throws]]. A target has [[Three-quarters Cover]] if about three-quarters of it is covered by an obstacle.

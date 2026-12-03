@@ -1,0 +1,3 @@
+The group of people who comprise the majority of the [[The Order of Rachelis]]'s clergy. [[Rhaelites]] typically have a malformation of the skin that causes it to have intense light and dark patches from birth, as the first prophet of [[Rachelis]], [[King Charles Delair Falymos Propheta]] did. In the time of its infancy, [[The Order of Rachelis]] consisted of but a few members lead by the first king of [[Burgdalin]]'s son during the early years of his adult life before his father's passing. [[Rhaelites]] primarily inhabit [[The Theocracy of Rachelis]], and [[Eagris]], often living in churches or buildings owned by [[The Order of Rachelis]]. 
+
+Day 218

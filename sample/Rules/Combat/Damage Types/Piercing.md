@@ -1,0 +1,1 @@
+Damage dealt by puncturing and impaling attacks.

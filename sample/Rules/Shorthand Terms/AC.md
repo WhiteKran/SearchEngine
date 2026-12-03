@@ -1,0 +1,1 @@
+[[Dexterity]] + Armor bonus + 10 = Armor Class

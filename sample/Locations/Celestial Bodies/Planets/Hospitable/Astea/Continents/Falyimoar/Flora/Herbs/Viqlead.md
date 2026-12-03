@@ -1,0 +1,3 @@
+A small magical shrub which has small seed pods that grow out of its stalk rather than flowering. When they reach maturity these seed pods resemble small lead beads and that when heated build immense pressure with in their body, and eventually exploded violently. These plants grow through out the [[Sadrust|Sadrust Desert]], and uses the explosions of its pods to launch its seeds extremely far distances, some times making it as far as several miles away from the original plant. The seeds then become buried in the sand over time, and self fertilize, sprouting with even the slightest amount of moisture even after years without any, allowing them to go nearly extinct during a draught, only to bounce back years later. 
+
+Day 56

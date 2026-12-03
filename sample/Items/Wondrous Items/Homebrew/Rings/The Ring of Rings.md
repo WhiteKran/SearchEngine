@@ -1,0 +1,1 @@
+Once equipped this cursed ring cannot be removed without first being dispelled. When worn any ring put onto the same finger will be absorbed by the ring of rings and cannot be freed until the ring of rings is dispelled. 

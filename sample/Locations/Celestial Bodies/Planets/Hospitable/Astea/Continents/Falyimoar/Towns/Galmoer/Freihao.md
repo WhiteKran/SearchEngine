@@ -1,0 +1,6 @@
+A was a small city roughly 10 miles away from [[Bunda]] that was abandoned 56 years ago in the year 1320 by the remnants of its population after a plague of [[Inkblight]] wiped out most of its inhabitants. When the plague broke out the [[Inkblight]] quickly overtook the city in a matter of days, and soon became too widespread for the clerics of who lived there to handle. Not willing to risk the infection spreading to the capital [[King Phillip Delair Phries Enfer]]'s father, [[King Ambrose Delair Phries Enfer]], ordered for the quarantine of [[Freihao]] in hopes of staving off the epidemic. Trade routes were closed and no-one was allowed in or out of the city for over a year without the accompaniment of a cleric who must cure them before they were allowed to travel away, which resulted in only the wealthy escaping the plague. Being sat atop a hill near the forest, [[Adora Lovat]]'s home was isolated from the city, and consequently was not reached by the plague, as the [[Lovats]] lived off a small farm and scavenging in the woods for berries, mushrooms, wild vegetables and wild fruit. By 1328, [[Freihao]] was nearly abandoned except for the [[Lovats]], with almost all of its inhabitants either having died, or fled. 
+
+Day 179
+
+#Loredrop 
+#Homebrew 

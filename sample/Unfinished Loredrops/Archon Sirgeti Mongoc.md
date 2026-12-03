@@ -1,0 +1,1 @@
+Last ruler of [[The Republic of Valstrom]]

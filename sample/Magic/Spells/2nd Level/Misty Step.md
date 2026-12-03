@@ -1,0 +1,15 @@
+
+Misty Step
+_2nd-level [[Conjuration]]_
+Casting Time: 1 bonus action
+Range: Self
+Target: Self
+Components: V
+Duration: Instantaneous
+Classes: Sorcerer, Warlock, Wizard
+
+Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.
+
+
+#Spells
+#2ndLevelSpell

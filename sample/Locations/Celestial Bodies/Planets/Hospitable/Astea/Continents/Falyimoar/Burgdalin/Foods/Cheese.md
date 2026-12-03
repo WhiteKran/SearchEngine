@@ -1,0 +1,3 @@
+Cheese is primarily consumed by the denizens the central plains, and serves as a major export for [[The Theocracy of Rachelis]]. Hard cheeses are a particularly popular food amongst travelers because of its longevity and high calorie density, while softer cheeses are most popular in villages that farm cattle and amongst the aristocracy of large cities that can afford to have natural or magically created ice during the warmer months to keep it from spoiling. 
+
+Day 84

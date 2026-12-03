@@ -1,0 +1,1 @@
+Damage dealt in the form of a slash, gash or long cut. 

@@ -1,0 +1,3 @@
+- **Clear water**, bright light**:  60-foot visibility.
+- **Clear water, dim light**:     30-foot visibility.
+- **Murky water or no light**: 10-foot visibility.

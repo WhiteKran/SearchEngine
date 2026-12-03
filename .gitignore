@@ -14,7 +14,7 @@ vault-map.json
 .env
 .env.*
 evidence/manual-scores.jsonl
-sample/
+sample/Session Logs
 pdfs/
 instructions/
 extracted/

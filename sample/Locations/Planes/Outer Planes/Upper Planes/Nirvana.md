@@ -1,0 +1,2 @@
+
+[[Nirvana]] was the plane of [lawful neutral](https://forgottenrealms.fandom.com/wiki/Lawful_neutral "Lawful neutral"). It consisted of only one layer where everything was in perfect order: equal parts light and dark, heat and cold, and equal measures of the four elements. The entire plane was filled with interlocking wheels 1,000 miles (1,600 kilometers) or more in diameter slowly turning in synchronicity. Each disk had its own gravity extending in a sphere around it, enabling the surface(s) of the wheel to be inhabited.

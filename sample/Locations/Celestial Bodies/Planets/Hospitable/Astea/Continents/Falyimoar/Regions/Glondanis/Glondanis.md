@@ -1,0 +1,1 @@
+The land of the [[Goblins|Goblin Clans]], taking up the northeastern region of [[Falyimoar]] north of [[The Kingdom of Phantonis]] but south of the [[The Kingdom of Thaed]]. 

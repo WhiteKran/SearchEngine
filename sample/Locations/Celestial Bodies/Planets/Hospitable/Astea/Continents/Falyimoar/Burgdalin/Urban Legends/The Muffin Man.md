@@ -1,0 +1,7 @@
+In [[The Kingdom of Thaed]] there is an urban legend, spun from a serial killer that would prey on children. This man ran a local bakery on the city of [[Mulbury]], by all accounts he was a trust worthy member of the community, who would often give away the days extra pastries to the children of the city, when their was only one child left in his shop he would feign that he had ran out of pastries to give them, and would tell them they could come wait in the back of his shop and that he would bake them a some fresh muffins to give them since they missed out. Most of the time he would do just as he said, he would make them a few fresh muffins and send them on their way. However on moonless nights he would walk the child to their home, asking them about their room as they walked. After departing he would walk around, before returning to the child's home, breaking into their room and snatching them from their bed. He was eventually caught after killing tens of children and hung in the town center. But now, decades after his hanging, on moonless nights children have once again begun to disappear from their beds in the dead of night, with only a fresh muffin left in their place.
+
+Day 62
+
+#Loredrop 
+#Homebrew 
+#UrbanLegend

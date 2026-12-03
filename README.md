@@ -58,7 +58,15 @@ python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.jso
 
 Default evaluation is compiled (no LLM). Pass `--model`, `--backend`, or `--use-env-model` to compose answers like `main.py`.
 
-Case catalog: `baseline/evaluation_cases_expanded.md`. Retained JSON lives under `evidence/evaluation/` (HW-12) or `evidence/evaluation-expanded/`. The HW-11 slice under `evidence/vertical-slice/` is left unchanged. The polished Markdown report is `werner-daniel-project-evaluation.md` (compile to PDF yourself). `baseline/make_evaluation_md.py` refreshes live metrics in that report from `evidence/evaluation-expanded/` and syncs an identical copy to `werner-daniel-project-evaluation.generated.md`.
+Case catalog: `baseline/evaluation_cases_expanded.md`. Retained JSON lives under `evidence/evaluation/` (HW-12) or `evidence/evaluation-expanded/`. The HW-11 slice under `evidence/vertical-slice/` is left unchanged. The polished Markdown report is `werner-daniel-project-evaluation.md`. `baseline/make_evaluation_md.py` refreshes live metrics in that report from `evidence/evaluation-expanded/` and syncs `werner-daniel-project-evaluation.generated.md`.
+
+Final submission PDF (rubric deliverable):
+
+```powershell
+python baseline/make_final_pdf.py
+```
+
+Writes `werner-daniel-final-agent-project.pdf` from live evaluation metrics plus [werner-daniel-final-agent-project.md](werner-daniel-final-agent-project.md).
 
 ## Live vault-graph exploration
 

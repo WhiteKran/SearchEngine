@@ -1,0 +1,1 @@
+Attacks using weapons that are not magical, enchanted or under the effect of a spell.

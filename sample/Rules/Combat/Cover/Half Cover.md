@@ -1,0 +1,1 @@
+A target with [[Half Cover]] has a +2 bonus to [[AC]] and [[Dexterity]] [[Saving Throws]]. A target has [[Half Cover]] if and obstacle blocks at least half of its body.

@@ -1,0 +1,28 @@
+{
+	"nodes":[
+		{"id":"dc158f59ea7e9b6e","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/The Blights.md","x":-280,"y":-280,"width":400,"height":400},
+		{"id":"fae155dfdec9e0c8","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Odalia Blight.md","x":-560,"y":200,"width":400,"height":200},
+		{"id":"98665079359fe550","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Alador Blight.md","x":0,"y":200,"width":400,"height":200},
+		{"id":"ed2e3810c330684b","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Amelia Blight.md","x":-280,"y":880,"width":400,"height":400},
+		{"id":"c3ec5b22b5fbf81d","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Edric Blight.md","x":-720,"y":880,"width":400,"height":400},
+		{"id":"736407697beeaba4","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Emira Blight.md","x":-1160,"y":880,"width":400,"height":400},
+		{"id":"82349ce3fbcdaa5e","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/NPCs/Devlutte Families/The Blights/Amity Blight.md","x":600,"y":880,"width":400,"height":400},
+		{"id":"f5f9a565439ca50e","type":"file","file":"Dnd/Locations/Celestial Bodies/Planets/Hospitable/Astea/Continents/Falyimoar/Burgdalin/PCs/Lucia Blight.md","x":160,"y":880,"width":400,"height":400}
+	],
+	"edges":[
+		{"id":"9aa1c7ad4c472b87","fromNode":"fae155dfdec9e0c8","fromSide":"right","toNode":"98665079359fe550","toSide":"left"},
+		{"id":"b33e1c21e84ade46","fromNode":"dc158f59ea7e9b6e","fromSide":"bottom","toNode":"fae155dfdec9e0c8","toSide":"top"},
+		{"id":"83f6363e07ed9cf5","fromNode":"dc158f59ea7e9b6e","fromSide":"bottom","toNode":"98665079359fe550","toSide":"top"},
+		{"id":"07ad49831368df49","fromNode":"98665079359fe550","fromSide":"left","toNode":"fae155dfdec9e0c8","toSide":"right"},
+		{"id":"6dcd1fc90a87435a","fromNode":"fae155dfdec9e0c8","fromSide":"bottom","toNode":"736407697beeaba4","toSide":"top"},
+		{"id":"8498d2d5efe52822","fromNode":"fae155dfdec9e0c8","fromSide":"bottom","toNode":"c3ec5b22b5fbf81d","toSide":"top"},
+		{"id":"85b7c17156e26613","fromNode":"f5f9a565439ca50e","fromSide":"left","toNode":"ed2e3810c330684b","toSide":"right"},
+		{"id":"d9e3d5500f678716","fromNode":"ed2e3810c330684b","fromSide":"right","toNode":"f5f9a565439ca50e","toSide":"left"},
+		{"id":"d1b13636475e4777","fromNode":"fae155dfdec9e0c8","fromSide":"bottom","toNode":"ed2e3810c330684b","toSide":"top"},
+		{"id":"0e17edaf4ff16b04","fromNode":"fae155dfdec9e0c8","fromSide":"bottom","toNode":"82349ce3fbcdaa5e","toSide":"top"},
+		{"id":"9ba344beb16ed992","fromNode":"98665079359fe550","fromSide":"bottom","toNode":"736407697beeaba4","toSide":"top"},
+		{"id":"09d41f24471e2d7d","fromNode":"98665079359fe550","fromSide":"bottom","toNode":"c3ec5b22b5fbf81d","toSide":"top"},
+		{"id":"4039fb8c93b7a413","fromNode":"98665079359fe550","fromSide":"bottom","toNode":"ed2e3810c330684b","toSide":"top"},
+		{"id":"84840530a343b59e","fromNode":"98665079359fe550","fromSide":"bottom","toNode":"82349ce3fbcdaa5e","toSide":"top"}
+	]
+}

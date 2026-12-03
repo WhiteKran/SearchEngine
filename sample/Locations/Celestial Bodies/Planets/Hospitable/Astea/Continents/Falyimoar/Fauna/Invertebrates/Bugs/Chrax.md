@@ -1,0 +1,3 @@
+A species of large grasshopper like insects that can become about the size of a [[Humans]] hand. They are present throughout [[Burgdalin|The Central Planes]], and are commonly considered a scourge upon the land that arises a few days after heavy rainfall in the warmer seasons, threatening to devour all they come in contact with, flesh and fiber alike. Often after heavy storms farmers and townsfolk will contact the nearest branch of [[The Adventure's Guild]] to file a request for extra hands fighting off the insects, or conscript traveling adventurers of mercenaries to their aid, rewarding them with payment, meals, shelter while their help.  
+
+Day 119

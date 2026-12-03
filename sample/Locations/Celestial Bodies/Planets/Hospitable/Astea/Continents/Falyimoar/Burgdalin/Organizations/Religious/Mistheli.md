@@ -1,0 +1,5 @@
+Contrary to the [[Children of the Stars]], it was the [[Mistheli]]’s plan to slay the children of Sun and Moon, and one day, eliminate the gods to take power and mold the world into a better place for the mortals who had to live in it. The [[Mistheli]] often come into conflict with [[The Cult of the Blind Sun]] over [[Divine Relics]] in there pursuit to obtain the power of the gods. Over hundreds of years of their shared existence thousands have perished in battle over these relics, and hundreds more have been caught in the crossfire. This constant back and forth has ultimately kept both the [[Mistheli]] and [[The Cult of the Blind Sun]] from reaching their potential. Recently however the skirmishes between these groups has been decreasing, the leaders of these groups have decided that with the appearance of the [[Sun Child]] and [[Moon Child]], they should work together to reshape the world.
+
+Day 79
+
+#Loredrop 

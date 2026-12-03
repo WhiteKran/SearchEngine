@@ -1,0 +1,1 @@
+Father of [[Vander Shrier]], husband of [[Tsukihito Kaguya]], older brother of [[Vivian Shrier]], is a [[The Curse of Lycanthropy|Werewolf]] 

@@ -1,0 +1,1 @@
+[[The Kingdom of Galmoer]]'s decline began with the [[Plague of 1302]] 

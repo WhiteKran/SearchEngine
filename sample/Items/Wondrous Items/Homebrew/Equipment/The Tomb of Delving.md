@@ -1,0 +1,6 @@
+A magical tomb that belonged to [[Yuklos Urbok]], who lived in the northern regions of [[Falyimoar]] before [[The Splintering Schism]]. This tomb appears blank when viewed on its own, but when read whilst being lain upon novel or fantastical tomb of legend, [[The Tomb of Delving]] will draw moving images upon its pages with inscriptions that describe the scene being shown, mysteriously these inscriptions can be read by anyone, even those who do not know how to read any language. Before long the words and images on the page will being to change, incorporating the reader into its story. Once the reader realizes this their soul will be sucked from their body into [[The Tomb of Delving]], leaving their body comatose. The only way to escape from the imprisonment within the tomb is to reach the end of the story, but should one perish within [[The Tomb of Delving]] the connection between their soul and body will be snipped, reasoning their soul to wander the [[Ethereal Plane]]. 
+
+Day 147
+
+#Homebrew 
+#WonderousItem

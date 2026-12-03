@@ -1,0 +1,3 @@
+After someone dies their soul is released to journey to the [[Astral Sea]] and make their way to the [[City of Judgement]], where their soul will be weighed any they will be cast into a plane befitting their weight. After passing through judgement there is a group of celestials representing various gods who escort souls to their particular planes. A worshipper of one of these gods will be able to tell innately which representative belongs to their god, and may choose to accompany the representative, or face judgement. 
+
+Day 128

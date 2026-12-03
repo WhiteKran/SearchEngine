@@ -1,0 +1,1 @@
+Ruler of the [[Avermect Duchey]] under [[King Varsi Shadobein]]

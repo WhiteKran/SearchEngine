@@ -1,0 +1,3 @@
+A bright pink and red grass that grows throughout [[Falyimoar]], though particularly common around the nests of [[Red Dragons]]. This grass thrives in locations that have recently burned, sprouting new life after just a few weeks. Due to the nature of rising from the ashes of desolated lands this plant is often associated with the god of rebirth [[Lathander]], as the phoenix grass brings new live to the land. Because of this connection with rebirth, phoenix grass is commonly used in salves, and healing potions, supposedly being particularly affective and healing burns.
+
+Day 44

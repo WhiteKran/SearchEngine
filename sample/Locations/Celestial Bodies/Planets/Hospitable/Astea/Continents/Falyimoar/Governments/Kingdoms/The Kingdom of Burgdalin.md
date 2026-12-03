@@ -1,0 +1,1 @@
+Became a part of the empire of [[Burgdalin]] in 705. Eventually become the Empire of [[Burgdalin]]

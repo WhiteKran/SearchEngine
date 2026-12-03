@@ -1,0 +1,1 @@
+is a [[The Curse of Lycanthropy|Werewolf]] 

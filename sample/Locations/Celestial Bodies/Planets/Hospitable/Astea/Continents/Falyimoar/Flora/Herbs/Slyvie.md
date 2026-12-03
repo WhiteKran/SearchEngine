@@ -1,0 +1,3 @@
+Slyvie is a common pink flower that through a lengthy series of processes can be turned into an extremely potent poison, that when inhailed induces extreme halucinations, anxiety, and aggression. In small doses this poison known as "Sorex" can be used to induce feeling if intense euphoria. relaxation and halucinations. This drug is highly addictive and quickly leads to dependency accompanied by extreme withdrawal symptoms. Because of its addictive nature it is one of the major products of crime syndicates, being especially popular in the underbellies of major cities. 
+
+Day 111

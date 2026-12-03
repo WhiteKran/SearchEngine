@@ -1,0 +1,8 @@
+(Nor-ch-ee-ah)
+The birthplace of [[Humans|Humanity]], and one of the five populated continents that make up [[Astea]]. In the millennia that [[humans|Humanity]] evolved on [[Nortia]] they did so largely in isolation from other species until [[Sylfwood Groves]] began to appear across the continent as the [[War of the Stars]] was being waged on [[Falyimoar]]. These groves brought with them many creatures that appeared similar to [[Humans]], but with them they carried powerful magic which was often used for trickery and pranks, leading to [[Humans]] distrusting the foreign beings. As the [[War of the Stars]] waged on the appearances of these groves only grew, and eventually massive groves appeared in the north of [[Nortia]] and the south [[Falyimoar]], connecting them for a time. To travel between the continents you had to enter a gigantic tree that appeared in both locations which contained a magical circle which would transport you to the [[Feywild]], from there you would travel across the land to another tree, which when passed through would bring you to the other continent. After the [[Gods]] power was hidden away after the [[War of the Stars]] concluded these portals became disenchanted, with the gods no longer fighting the large tears between the realms mended themselves, with the only passage into the [[Feywild]] being be accident, or with powerful magic. [[Nortia]] is divided into many different countries, with most of them falling under the rule or kings and queens. 
+
+Day 233
+
+#Loredrop 
+#Continent
+#Homebrew 

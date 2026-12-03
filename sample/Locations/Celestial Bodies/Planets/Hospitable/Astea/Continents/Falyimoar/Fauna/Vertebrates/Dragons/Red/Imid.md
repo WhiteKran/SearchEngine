@@ -1,0 +1,3 @@
+An [[Ancient Red Dragon]] that nests in the magma chamber of the volcano that [[Emberstead]] rests upon. Imid has caved out many chambers in the volcano to store his hoard, feed and spawn hatchlings, consequently increasing the volcanic activity in the area. The denizens of [[Emberstead]] pay tribute to [[Imid]] once per decade to revitalize the protective barrier that protects them from the volcanos frequent eruptions. These tributes come in the form of offerings of gold, jewels, knowledge, livestock, and under exteme circumstances, people.
+
+Day 126

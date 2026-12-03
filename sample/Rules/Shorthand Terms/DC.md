@@ -1,0 +1,1 @@
+Difficulty Class ([[DC]]): This is the numerical threshold that a player must meet or exceed on a d20 roll to succeed at an action or resist a spell or effect. [[DC]] is determined by the Dungeon Master (DM) based on the complexity or danger of the task or effect.

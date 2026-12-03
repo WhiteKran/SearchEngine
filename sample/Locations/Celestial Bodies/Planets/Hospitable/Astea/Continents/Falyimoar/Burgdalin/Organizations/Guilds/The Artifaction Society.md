@@ -1,0 +1,6 @@
+A group of magical craftsmen that collaborate and research the nature of magic, and its applications. This organization spans much of the [[Burgdalin|Empire]] and its sworn states, though it's membership is located most heavily in the eastern regions of the [[Burgdalin|Empire]]. Members of [[The Artifaction Society]] typically went to [[The Grand Institute for Mystical Arts]] before joining, but anyone with sufficient magical ability and the proper certification may join. [[Burgdalin]] invests quite heavily into promising members of [[The Artifaction Society]] because of their invaluable skills which can massively strengthen their military might. Members of [[The Artifaction Society]] typically do not have to present their work to the organization, and are free to do their work for whoever they please, which has resulted in a great number of nobles employing members of [[The Artifaction Society]] to create magical armor, weapons and items for them such as potions or a stove that will light itself upon command. 
+
+Day 202
+
+#Loredrop 
+#Guild

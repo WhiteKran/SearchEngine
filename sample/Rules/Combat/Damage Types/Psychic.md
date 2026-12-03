@@ -1,0 +1,1 @@
+Damage dealt to the targets mind.

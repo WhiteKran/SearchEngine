@@ -1,0 +1,3 @@
+[[The Gilded Dwarf]] is a smithy in the commercial district of [[Bunda]] that focuses primarily on decorative armaments for ceremonial use by the nobility of [[The Kingdom of Galmoer]], though they will take work from anyone, so long as they can pay the price. For an additional fee many items can be enchanted with magical effects during the forging process, with the price often being lowered if you provide the materials required for the enchanting alongside your payment.
+
+Day 117

@@ -211,7 +211,7 @@
       }
     ],
     "indexed_documents": 739,
-    "elapsed_ms": 714.98,
+    "elapsed_ms": 653.27,
     "graph_visits": 3,
     "inspection": {
       "percepts": {

@@ -1,0 +1,1 @@
+King Typhos rules over [[The Kingdom of Phantonis]]

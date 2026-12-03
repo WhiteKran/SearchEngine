@@ -1,0 +1,1 @@
+Damage dealt by electrical discharges carrying high voltage, such as a lighting strike.
