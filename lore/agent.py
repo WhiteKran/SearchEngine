@@ -68,6 +68,8 @@ def run_agent(
     model=None,
     compose_answer=True,
     llm_timeout=300,
+    on_round=None,
+    step_delay=0.0,
 ):
     """Run one complete planner-explorer loop for a question.
 
@@ -79,7 +81,7 @@ def run_agent(
         validate corpus dir and map path (map must stay outside corpus)
         plan = Planner.plan(question, mode)
         explorer = Explorer(corpus, map, rebuild)
-        result = Planner.run(plan, explorer, weighted)
+        result = Planner.run(plan, explorer, weighted, on_round, step_delay)
         explorer.save()
         if compose_answer:
             answer = LLM compose if model and evidence else deterministic compose
@@ -95,7 +97,13 @@ def run_agent(
     planner = Planner()
     plan = planner.plan(question, mode)
     explorer = Explorer(corpus, map_path, rebuild)
-    result = planner.run(plan, explorer, weighted=weighted)
+    result = planner.run(
+        plan,
+        explorer,
+        weighted=weighted,
+        on_round=on_round,
+        step_delay=step_delay,
+    )
     explorer.save()
     composer = AnswerComposer()
     answer_mode = "compiled"

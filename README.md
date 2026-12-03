@@ -57,6 +57,24 @@ python baseline/run_evaluation.py --cases baseline/evaluation_cases_expanded.jso
 
 Case catalog: `baseline/evaluation_cases_expanded.md`. Retained JSON lives under `evidence/evaluation/` (HW-12) or `evidence/evaluation-expanded/`. The HW-11 slice under `evidence/vertical-slice/` is left unchanged. The Markdown report is `werner-daniel-project-evaluation.md` (compile to PDF yourself).
 
+## Live vault-graph exploration
+
+Watch the agent walk the note graph in real time:
+
+```powershell
+python vault_graph.py vault-map.json --serve --corpus sample
+python vault_graph.py vault-map.json --serve --corpus sample --model qwen2.5:7b
+python vault_graph.py vault-map.json --serve --corpus sample --backend openai --model gpt-4o-mini
+```
+
+Open the shown URL, type a question, click **Trace**. Visited notes, frontier targets, and path edges update as each planner round finishes. Check **Use LLM** (and set the model) to compose the answer the same way as `main.py`; leave it off for compiled answers only. Use `--step-delay 0.7` to slow the animation, or `--compiled` to default the UI to non-LLM mode.
+
+Static HTML export (no live tracing):
+
+```powershell
+python vault_graph.py vault-map.json
+```
+
 ## Representative runs
 
 ```powershell

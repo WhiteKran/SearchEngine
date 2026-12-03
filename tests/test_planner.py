@@ -106,6 +106,20 @@ class PlannerTests(unittest.TestCase):
             self.assertEqual(result["rounds"][0]["decision"], "return_absent_query_concepts")
             self.assertIn("coronation", result["rounds"][0]["absent_concepts"])
 
+    def test_on_round_callback_emits_events(self):
+        events = []
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "corpus"
+            root.mkdir()
+            (root / "Gate.md").write_text("The moon gate opens with a silver key.\n", encoding="utf-8")
+            (root / "Key.md").write_text("A silver key for the moon gate.\n", encoding="utf-8")
+            explorer = Explorer(root, Path(tmp) / "map.json", rebuild=True)
+            plan = Planner().plan("What opens the moon gate?")
+            Planner().run(plan, explorer, weighted=False, on_round=events.append)
+        self.assertTrue(events)
+        self.assertTrue(any(ev.get("event") == "round" for ev in events))
+        self.assertEqual(events[-1].get("event"), "terminal")
+
     def test_no_viable_seeds_when_all_concepts_present_but_weak(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "corpus"

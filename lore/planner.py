@@ -1,6 +1,7 @@
 """Planner: decide how to search and when to stop."""
 
 import re
+import time
 from pathlib import Path
 
 from lore.structure import normalize_question
@@ -162,7 +163,7 @@ class Planner:
             actions.append("search_next_seed")
         return actions
 
-    def run(self, plan, explorer, weighted):
+    def run(self, plan, explorer, weighted, on_round=None, step_delay=0.0):
         """Execute the explore loop until a terminal decision.
 
         Purpose:
@@ -183,14 +184,23 @@ class Planner:
                         return_round_limit | follow_wikilink |
                         search_neighbors | search_next_seed
                 record round trace
+                optionally call on_round(event) for live graph tracing
                 stop if decision starts with return_
                 else files = next_files
             record visits for inspected files
             return found, partial_support, or no_evidence with results and trace
         """
         tokens = set(plan["terms"])
+
+        def emit(event):
+            if on_round is None:
+                return
+            on_round(event)
+            if step_delay and step_delay > 0:
+                time.sleep(step_delay)
+
         if not tokens:
-            return {
+            result = {
                 "status": "unsupported",
                 "rounds": [],
                 "inspected": [],
@@ -198,6 +208,18 @@ class Planner:
                 "available_actions": ["reject_unsupported_query"],
                 "seeds": [],
             }
+            emit(
+                {
+                    "event": "terminal",
+                    "status": "unsupported",
+                    "searched": [],
+                    "next_files": [],
+                    "from_files": [],
+                    "decision": "reject_unsupported_query",
+                    "round": 0,
+                }
+            )
+            return result
 
         query_concepts = concepts(tokens)
         accept = min(2, len(query_concepts))
@@ -226,7 +248,7 @@ class Planner:
             present = explorer.corpus_concepts(tokens)
             absent = sorted(query_concepts - present)
             if absent:
-                return {
+                result = {
                     "status": "no_evidence",
                     "rounds": [
                         {
@@ -247,13 +269,26 @@ class Planner:
                     "available_actions": ["return_no_evidence"],
                     "seeds": [],
                 }
+                emit(
+                    {
+                        "event": "round",
+                        "round": 1,
+                        "searched": [],
+                        "from_files": [],
+                        "next_files": [],
+                        "decision": "return_absent_query_concepts",
+                        "status": "no_evidence",
+                        "absent_concepts": absent,
+                    }
+                )
+                return result
 
         if plan.get("catalog_lookup"):
             catalog = explorer.catalog(tokens)
             if catalog:
                 inspected = sorted({row["file"] for row in catalog})
                 explorer.record_visits(inspected)
-                return {
+                result = {
                     "status": "found",
                     "rounds": [
                         {
@@ -272,6 +307,18 @@ class Planner:
                     "available_actions": ["return_evidence"],
                     "seeds": inspected[:12],
                 }
+                emit(
+                    {
+                        "event": "round",
+                        "round": 1,
+                        "searched": inspected[:12],
+                        "from_files": [],
+                        "next_files": [],
+                        "decision": "return_catalog",
+                        "status": "found",
+                    }
+                )
+                return result
 
         def named(name):
             # Filename stem or Obsidian front-matter alias covered by the query.
@@ -312,7 +359,7 @@ class Planner:
             if row["overlap"] >= accept or strong_subject(row["file"])
         ]
         if not seeds:
-            return {
+            result = {
                 "status": "no_evidence",
                 "rounds": [
                     {
@@ -331,10 +378,23 @@ class Planner:
                 "available_actions": ["return_no_evidence"],
                 "seeds": [],
             }
+            emit(
+                {
+                    "event": "round",
+                    "round": 1,
+                    "searched": [],
+                    "from_files": [],
+                    "next_files": [],
+                    "decision": "return_no_viable_seeds",
+                    "status": "no_evidence",
+                }
+            )
+            return result
         files = seeds[: plan["seed_limit"]]
         inspected = set()
         evidence = []
         rounds = []
+        previous_files = []
         for number in range(1, plan["round_limit"] + 1):
             rows = explorer.search(
                 files, tokens, weighted, plan["identity_lookup"], plan["rules_lookup"]
@@ -420,23 +480,70 @@ class Planner:
             else:
                 decision = frontier
             continuing = not decision.startswith("return_")
-            rounds.append(
+            round_row = {
+                "round": number,
+                "searched": list(files),
+                "passages": rows,
+                "best_overlap": best,
+                "query_term_count": len(tokens),
+                "query_concept_count": len(query_concepts),
+                "decision": decision,
+                "next_files": next_files if continuing else [],
+                "available_actions": self.available_actions(
+                    plan, inspected, seeds, explorer
+                ),
+            }
+            rounds.append(round_row)
+            path_edges = []
+            seen_edges = set()
+
+            def linked(src, dst):
+                return dst in explorer.edges.get(src, set()) or dst in explorer.wiki_targets.get(
+                    src, set()
+                )
+
+            def add_edge(src, dst):
+                key = (src, dst) if src <= dst else (dst, src)
+                if key in seen_edges or src == dst:
+                    return
+                if linked(src, dst):
+                    seen_edges.add(key)
+                    path_edges.append({"source": src, "target": dst})
+
+            # Connect this round's files back to any already-visited neighbor.
+            # Neighbor picks can come from earlier inspected notes, not only
+            # previous_files (e.g. Crown -> Divine Relics while standing on Phoenix).
+            prior = set(previous_files) | (inspected - set(files))
+            for dst in files:
+                for src in prior:
+                    add_edge(src, dst)
+            # Frontier edges: prefer current files, else any inspected link.
+            if continuing:
+                for dst in next_files:
+                    matched = False
+                    for src in files:
+                        if linked(src, dst):
+                            add_edge(src, dst)
+                            matched = True
+                    if not matched:
+                        for src in inspected:
+                            add_edge(src, dst)
+            emit(
                 {
+                    "event": "round",
                     "round": number,
-                    "searched": files,
-                    "passages": rows,
-                    "best_overlap": best,
-                    "query_term_count": len(tokens),
-                    "query_concept_count": len(query_concepts),
+                    "searched": list(files),
+                    "from_files": list(previous_files),
+                    "next_files": list(next_files) if continuing else [],
                     "decision": decision,
-                    "next_files": next_files if continuing else [],
-                    "available_actions": self.available_actions(
-                        plan, inspected, seeds, explorer
-                    ),
+                    "path_edges": path_edges,
+                    "best_overlap": best,
+                    "inspected": sorted(inspected),
                 }
             )
             if not continuing:
                 break
+            previous_files = list(files)
             files = next_files
         explorer.record_visits(inspected)
 
@@ -471,7 +578,7 @@ class Planner:
                     row["line"] if isinstance(row["line"], int) else 10**9,
                 ),
             )
-        return {
+        result = {
             "status": status,
             "rounds": rounds,
             "inspected": sorted(inspected),
@@ -479,3 +586,17 @@ class Planner:
             "available_actions": self.available_actions(plan, inspected, seeds, explorer),
             "seeds": seeds[:12],
         }
+        emit(
+            {
+                "event": "terminal",
+                "status": status,
+                "searched": list(files),
+                "from_files": list(previous_files),
+                "next_files": [],
+                "decision": rounds[-1]["decision"] if rounds else "return_no_evidence",
+                "round": rounds[-1]["round"] if rounds else 0,
+                "inspected": sorted(inspected),
+                "top_files": [row["file"] for row in results[:5]],
+            }
+        )
+        return result
